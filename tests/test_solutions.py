@@ -1,5 +1,7 @@
 """Tests for the aquasol.solutions module."""
 
+import math
+
 import numpy as np
 
 from aquasol.solutions import activity_coefficient
@@ -105,32 +107,83 @@ def test_aw_4():
     assert round(aw, 2) == 0.76
 
 
-def test_aw_5():
-    aw = water_activity('LiCl', m=6)  # same for LiCl
+def test_aw_LiCl_6m_25C():
+    # LiCl default is now the BRGM model (Lassin et al. 2015, model 2)
+    aw = water_activity('LiCl', m=6)  # LiCl, 6 mol/kg, 25°C
     assert round(aw, 2) == 0.68
 
 
-def test_aw_6():
-    aw = water_activity('LiCl', m=6, T=70)  # same for LiCl at 70°C
+def test_aw_LiCl_6m_70C():
+    aw = water_activity('LiCl', m=6, T=70)  # LiCl, 6 mol/kg, 70°C
     assert round(aw, 2) == 0.70
 
 
-def test_aw_7():
-    aw = water_activity('LiCl', 293, 'K', m=6)  # same for LiCl at 293K.
+def test_aw_LiCl_6m_293K():
+    aw = water_activity('LiCl', 293, 'K', m=6)  # LiCl, 6 mol/kg, 293 K
     assert round(aw, 2) == 0.68
 
 
-def test_aw_8():
+def test_aw_LiCl_temperature_unit_consistency():
+    # 298.15 K and 25°C must give the same result
+    aw_C = water_activity('LiCl', T=25, m=6)
+    aw_K = water_activity('LiCl', 298.15, 'K', m=6)
+    assert abs(aw_C - aw_K) < 1e-12
+
+
+def test_aw_LiCl_infinite_dilution_raoult():
+    """Raoult's law limit: a_w -> 1 at infinite dilution.
+
+    Regression test: the former Conde (2004) LiCl formula gave a_w -> 0.9959
+    instead of 1 at w -> 0. The BRGM Pitzer model is exact at dilution.
+    """
+    aw = water_activity('LiCl', m=1e-6)
+    assert round(aw, 3) == 1.0
+
+
+def test_aw_LiCl_1m_BRGM():
+    """BRGM model 2 value at 1 mol/kg, 25°C (Lassin et al. 2015)."""
+    aw = water_activity('LiCl', m=1)
+    assert round(aw, 3) == 0.964
+
+
+def test_aw_LiCl_monotonic_and_high_m():
+    # a_w decreases monotonically with molality; very low at 40 mol/kg
+    aws = water_activity('LiCl', m=[1, 6, 12, 20, 30])
+    assert np.all(np.diff(aws) < 0)
+    assert round(water_activity('LiCl', m=20), 2) == 0.12
+    assert water_activity('LiCl', m=40) < 0.05
+
+
+def test_aw_LiCl_250C_smoke():
+    """High-temperature smoke test: a_w must stay finite and in (0, 1) at the
+    upper validity limit of the model (250°C). Guards against numerical
+    blow-up of the Pitzer terms / A_phi extrapolation."""
+    aw = water_activity('LiCl', m=6, T=250)
+    assert np.isfinite(aw)
+    assert 0.0 < aw < 1.0
+
+
+def test_aw_LiCl_m_c_consistency():
+    """water_activity must be invariant under m -> c conversion (same density
+    used both ways)."""
+    m = 6.0
+    c = convert(m, 'm', 'c', 'LiCl')
+    aw_m = water_activity('LiCl', m=m)
+    aw_c = water_activity('LiCl', c=c)
+    assert abs(aw_m - aw_c) < 1e-4
+
+
+def test_aw_CaCl2_50C_iterable():
     aw = water_activity(solute='CaCl2', T=50, m=[2, 4, 6])  # iterable conc.
     assert round(aw[2], 2) == 0.45
 
 
-def test_aw_9():
+def test_aw_KCl_3m():
     aw = water_activity(solute='KCl', m=3)  # KCl
     assert round(aw, 2) == 0.90
 
 
-def test_aw_10():
+def test_aw_Na2SO4_sources_consistent():
     """Check different formulas are consistent"""
     aw1 = water_activity(solute='Na2SO4', m=4, source='Clegg')
     aw2 = water_activity(solute='Na2SO4', m=4, source='Steiger 2005')
@@ -140,13 +193,13 @@ def test_aw_10():
     assert round(aw3, 2) == 0.85
 
 
-def test_aw_11():
+def test_aw_CaCl2_w01():
     """Check CaCl2"""
     aw = water_activity('CaCl2', w=0.1)  # CaCl2
     assert round(aw, 2) == 0.94
 
 
-def test_aw_12():
+def test_aw_glycerol_w02_20C():
     """Check glycerol"""
     aw = water_activity('glycerol', w=0.2, T=20)
     assert round(aw, 3) == 0.947
@@ -163,6 +216,27 @@ def test_osmotic_pressure():
 def test_osmotic_coefficient():
     phi = osmotic_coefficient(w=0.27)
     assert round(phi, 1) == 1.3
+
+
+def test_osmotic_coefficient_LiCl_aw_consistency():
+    """For LiCl the osmotic coefficient must satisfy ln a_w = -2 m Mw phi."""
+    m = 6.0
+    phi = osmotic_coefficient('LiCl', m=m)
+    aw = water_activity('LiCl', m=m)
+    assert abs(-math.log(aw) / (2 * m * 0.01801528) - phi) < 1e-5
+
+
+def test_aw_LiCl_arrays_m_and_T():
+    """Concentration may be an array (via @make_array_method on calculate);
+    like the rest of the package, m and T are not passed as arrays at the
+    same time (array T is covered for solubility, see test_solubility_6)."""
+    aw = water_activity('LiCl', m=[1, 6, 12], T=25)
+    assert len(aw) == 3 and round(aw[1], 2) == 0.68
+    # scalar == array element
+    assert aw[1] == water_activity('LiCl', m=6, T=25)
+    # temperature still works as scalar at several T (loop, not array)
+    awT = [water_activity('LiCl', m=6, T=T) for T in [0, 25, 50, 70]]
+    assert round(awT[1], 2) == 0.68 and round(awT[3], 2) == 0.70
 
 
 # =============================== Test density ===============================
@@ -385,12 +459,90 @@ def test_solubility_7():
     assert round(m_sat_40, 2) == 6.22
 
 
-def test_solubility_8():
-    """Must correspond to CRC Handbook values"""
-    m_sat_10 = solubility('LiCl', T=10)
-    m_sat_25 = solubility('LiCl', T=25)
+def test_solubility_LiCl_CRC():
+    """LiCl solubility, CRC Handbook values (explicit source)"""
+    m_sat_10 = solubility('LiCl', T=10, source='CRC Handbook')
+    m_sat_25 = solubility('LiCl', T=25, source='CRC Handbook')
     assert round(m_sat_10, 3) == 19.296
     assert round(m_sat_25, 3) == 19.935
+
+
+def test_solubility_LiCl_BRGM_phases():
+    """LiCl solubility with the BRGM model (Lassin et al. 2015, model 2).
+
+    There is no phase dispatcher in aquasol: the crystal phase must be stated
+    explicitly. Plain 'LiCl' means anhydrous LiCl(cr) at any T.
+    Model values: ~17.8 mol/kg at 10°C (LiCl.2H2O), ~20.2 mol/kg at 25°C
+    (LiCl.H2O); experimental values are 17.4 and 19.9 mol/kg respectively.
+    """
+    m_sat_10 = solubility('LiCl,2H2O', T=10)  # explicit dihydrate phase
+    m_sat_25 = solubility('LiCl,H2O', T=25)   # explicit monohydrate phase
+    assert 17.0 < m_sat_10 < 18.5
+    assert 20.0 < m_sat_25 < 21.0
+    # plain 'LiCl' = anhydrous LiCl(cr), even below its stability zone
+    assert 23.0 < solubility('LiCl', T=10) < 24.0
+
+
+def test_solubility_LiCl_CRC_vs_BRGM():
+    """CRC Handbook (experimental) vs Lassin BRGM model 2 solubility at 25°C.
+
+    CRC gives 19.935 mol/kg; model 2 gives ~20.2 mol/kg (+1.2%), the expected
+    offset of the fitted model (paper's solubility fit scatter sigma ~ 0.2).
+    Lassin model 1 would give 19.93 m but is limited to < 37 mol/kg and
+    < 220°C and its saturation a_w is ~13% below experiment (Table 6), so
+    model 2 remains the default. Use source='CRC Handbook' when the
+    experimental value is needed.
+    """
+    m_crc = solubility('LiCl', T=25, source='CRC Handbook')
+    m_brgm = solubility('LiCl,H2O', T=25)  # explicit monohydrate phase
+    assert round(m_crc, 3) == 19.935
+    assert 20.0 < m_brgm < 21.0
+    assert m_brgm > m_crc  # model 2 runs slightly high at 25°C
+
+
+def test_aw_saturated_LiCl_vs_experimental_DRH():
+    """Saturation a_w of LiCl at 25°C. Lassin Table 6 model 2 gives DRH =
+    11.68% (a_w = 0.1168), experimental DRH is 11.05-11.3% (0.1105-0.113);
+    this implementation reproduces the paper's model-2 value. Model 1 gives
+    0.0958, further from experiment. For the measured value, use 0.1105-0.113.
+    """
+    aw = aw_saturated('LiCl,H2O', T=25)  # explicit monohydrate phase
+    assert abs(aw - 0.1168) < 0.005  # paper Table 6, model 2
+    assert 0.11 < aw < 0.13
+
+
+def test_solubility_LiCl_hydrate_phase_transitions():
+    """Phase transitions of LiCl hydrates. The formula domains use the actual
+    meeting points of the implemented curves: 19.78°C / 19.88 mol/kg for
+    LiCl.2H2O(cr) -> LiCl.H2O(cr) and 98.08°C / 30.14 mol/kg for
+    LiCl.H2O(cr) -> LiCl(cr). References: calculated in Lassin et al. (2015)
+    Table 4 (model 2): 20.94°C / 19.875 mol/kg and 96.97°C / 30.03 mol/kg;
+    experimental (Kirgintsev et al. 1972): 19.4°C and 96.0°C.
+    """
+    # no dispatcher: each phase is requested explicitly (even outside its
+    # stability zone). At the meeting point both phases give the same m_sat.
+    T1 = 19.78
+    s1 = solubility('LiCl,2H2O', T=T1)
+    s2 = solubility('LiCl,H2O', T=T1)
+    assert abs(s1 - s2) < 0.05
+    assert abs(s1 - 19.88) < 0.05
+
+    T2 = 98.08
+    s3 = solubility('LiCl,H2O', T=T2)
+    s4 = solubility('LiCl', T=T2)
+    assert abs(s3 - s4) < 0.05
+    assert abs(s4 - 30.14) < 0.05
+    # anhydrous LiCl(cr) above the transition, m_sat ~ 33 mol/kg at 150°C
+    assert 32.0 < solubility('LiCl', T=150) < 35.0
+
+
+def test_solubility_LiCl_hydrate_values():
+    """BRGM model 2 solubility of the individual hydrate phases."""
+    assert 16.0 < solubility('LiCl,2H2O', T=0) < 17.5    # ~16.6 mol/kg
+    assert 17.0 < solubility('LiCl,2H2O', T=10) < 18.5   # ~17.8 mol/kg
+    assert 20.0 < solubility('LiCl,H2O', T=25) < 21.0    # ~20.2 mol/kg
+    assert 21.5 < solubility('LiCl,H2O', T=50) < 22.5    # ~21.9 mol/kg
+    assert 29.5 < solubility('LiCl', T=96.97) < 30.5     # ~30.1 mol/kg
 
 
 def test_solubility_KCl():
@@ -449,11 +601,140 @@ def test_aw_saturated_KCl():
     assert round(100 * aw_sat_10) == 87
 
 
-def test_aw_saturated_4():
-    aw_sat_25 = aw_saturated('LiCl')        # LiCl at 25°C
-    aw_sat_10 = aw_saturated('LiCl', T=10)  # LiCl at 10°C
-    assert round(100 * aw_sat_25) == 11
-    assert round(100 * aw_sat_10) == 10
+def test_aw_saturated_LiCl_DRH_trend():
+    """DRH of saturated LiCl has a minimum near the dihydrate/monohydrate
+    transition (meeting point of the curves at 19.78°C; paper Table 4:
+    20.94°C): model 2 values ~0.125 at 10°C, ~0.116 at 25°C,
+    ~0.130 at 50°C, so it is NOT monotonic in T."""
+    aw10 = aw_saturated('LiCl,2H2O', T=10)   # explicit dihydrate phase
+    aw25 = aw_saturated('LiCl,H2O', T=25)    # explicit monohydrate phase
+    aw50 = aw_saturated('LiCl,H2O', T=50)
+    assert aw25 < aw10
+    assert aw25 < aw50
+    assert 0.11 < aw25 < 0.13
+
+
+def test_aw_saturated_LiCl_BRGM():
+    """LiCl saturated solution, BRGM model 2 default.
+
+    Lassin et al. (2015) Table 6: model 2 DRH = 11.68% at 25°C
+    (experimental: 11.05-11.3%); this implementation gives ~11.6%.
+    """
+    aw_sat_25 = aw_saturated('LiCl,H2O')        # LiCl.H2O at 25°C
+    aw_sat_10 = aw_saturated('LiCl,2H2O', T=10)  # LiCl.2H2O at 10°C
+    assert 0.11 < aw_sat_25 < 0.13
+    assert 0.12 < aw_sat_10 < 0.14
+
+    # consistency with water_activity at the solubility limit
+    m_sat = solubility('LiCl,H2O', T=25)
+    assert abs(aw_sat_25 - water_activity('LiCl', m=m_sat)) < 1e-6
+
+
+# ============ Test Lassin BRGM formula module (formulas.solutions) ==========
+
+from aquasol.formulas.solutions.lassin import (
+    A_phi, logKsp, logK_LiCl0, Mw,
+    phi_model1, aw_model1, aw_model2, speciation_model2, ln_gamma_pm,
+)
+from aquasol.formulas.solutions.solubility.lassin import (
+    Solubility_LiCl_2H2O_BRGM_Base,
+    Solubility_LiCl_H2O_BRGM_Base,
+    Solubility_LiCl_BRGM_Base,
+)
+
+
+def test_lassin_A_phi():
+    # Debye-Hueckel slope, calibrated at 298.15 K (Bradley & Pitzer 1979;
+    # Pitzer et al. 1984, as used in Lassin et al. 2015)
+    assert round(A_phi(298.15), 4) == 0.3915
+    assert round(A_phi(273.15), 3) == 0.377
+
+
+def test_lassin_logK_eq6_table3():
+    # eq. (6), Table 3 model 2, T in K; dissolution LiCl.nH2O(cr) = Li+ + Cl- + n H2O
+    assert round(logKsp("LiCl,H2O", 298.15), 3) == 5.148
+    assert round(logKsp("LiCl,2H2O", 273.15), 3) == 4.400
+    assert round(logKsp("LiCl", 523.15), 3) == 3.249
+    # Li+ + Cl- = LiCl0(aq) association constant
+    assert round(logK_LiCl0(298.15), 3) == -5.538
+
+
+def test_lassin_aw_model1_vs_model2():
+    # at 6 mol/kg, 25°C the two parameterizations agree (paper Fig. 2)
+    assert round(float(aw_model1(6, 298.15)), 2) == 0.68
+    assert round(float(aw_model2(6, 298.15)), 2) == 0.68
+
+
+def test_lassin_aw_limits_guards_and_monotonic():
+    # formula functions are scalar; array support comes from
+    # @make_array_method on the wrapper classes (see test_aw_LiCl_arrays_m_and_T)
+    assert float(aw_model2(1e-6, 298.15)) > 0.9999     # Raoult limit
+    assert phi_model1(0, 298.15) == 1.0                # m = 0 guard
+    assert speciation_model2(0, 298.15) == (1.0, 1.0)  # m = 0 guard
+    aws = [float(aw_model2(m, 298.15)) for m in [0.1, 1, 6, 12, 20, 30]]
+    assert all(aws[i] > aws[i + 1] for i in range(len(aws) - 1))  # monotonic
+    assert round(aws[2], 2) == 0.68
+
+
+def test_lassin_association_increases_with_m():
+    # LiCl0(aq) ion pair: nearly fully dissociated at 6 m, associated at 20 m
+    _, a6 = speciation_model2(6, 298.15)
+    _, a20 = speciation_model2(20, 298.15)
+    assert a6 > 0.999
+    assert 0.8 < a20 < 0.9
+
+
+def test_lassin_phi_aw_consistency():
+    # ln a_w = -nu m Mw phi with nu = 2 (definition used for Table 6 DRH)
+    m = 20.17  # m_sat at 25°C
+    phi, _ = speciation_model2(m, 298.15)
+    aw = float(aw_model2(m, 298.15))
+    assert abs(-math.log(aw) / (2 * m * Mw) - phi) < 1e-6
+
+
+def test_lassin_table6_model1_saturation():
+    # Lassin et al. (2015) Table 6, 298.15 K, saturated LiCl-H2O, model 1:
+    # phi^s = 3.265, a_w^s = 0.09576 at m_sat = 19.93 mol/kg
+    assert round(phi_model1(19.93, 298.15), 2) == 3.26
+    assert round(float(aw_model1(19.93, 298.15)), 3) == 0.096
+
+
+def test_lassin_model1_diverges_beyond_37m():
+    """Model 1 (4-parameter, no LiCl0(aq)) is only valid below ~37 mol/kg and
+    485 K (paper conclusion): above that it diverges from model 2."""
+    aw1 = float(aw_model1(40, 298.15))
+    aw2 = float(aw_model2(40, 298.15))
+    assert abs(aw1 - aw2) > 0.005
+
+
+def test_lassin_IAP_equals_Ksp_at_saturation():
+    """At the computed solubility the ion activity product must equal Ksp
+    (eq. 6, Table 3): (alpha m gamma_pm)^2 a_w^n = 10^logKsp."""
+    from scipy.optimize import brentq
+    Tk = 298.15
+    K = 10 ** logKsp("LiCl,H2O", Tk)
+
+    def f(m):
+        phi, a = speciation_model2(m, Tk)
+        return ((a * m * np.exp(ln_gamma_pm(a * m, Tk))) ** 2
+                * np.exp(-2 * Mw * m * phi) - K)
+
+    m_sat = brentq(f, 1e-6, 45)
+    phi, a = speciation_model2(m_sat, Tk)
+    IAP = (a * m_sat * np.exp(ln_gamma_pm(a * m_sat, Tk))) ** 2 \
+        * np.exp(-2 * Mw * m_sat * phi)
+    assert abs(IAP / K - 1) < 1e-9
+
+
+def test_lassin_solubility_domains_use_curve_meeting_points():
+    # formula domains use the actual meeting points of the implemented
+    # solubility curves (19.78°C and 98.08°C), not the paper's calculated
+    # (Table 4: 20.94°C / 96.97°C) nor the experimental ones (19.4°C / 96.0°C,
+    # Kirgintsev et al. 1972)
+    assert Solubility_LiCl_2H2O_BRGM_Base.temperature_range == (0, 19.78)
+    assert Solubility_LiCl_H2O_BRGM_Base.temperature_range == (19.78, 98.08)
+    assert Solubility_LiCl_BRGM_Base.temperature_range == (98.08, 250.0)
+
 
 # =============================== Test convert ===============================
 
@@ -503,6 +784,14 @@ def test_convert_9():
     assert round(m, 2) == 6
 
 
+def test_convert_LiCl_roundtrip():
+    # m -> w -> m round trip for LiCl at high concentration
+    m0 = 17.0
+    w = convert(m0, 'm', 'w', 'LiCl')
+    m1 = convert(w, 'w', 'm', 'LiCl')
+    assert abs(m1 - m0) < 1e-8
+
+
 # # ========================= Test Inverse Functions ===========================
 
 
@@ -516,9 +805,19 @@ def test_ac_2():                # in terms of molality
     assert round(m[1], 1) == 6.2
 
 
-def test_ac_3():                # in terms of mass ratio, for LiCl, at 50°C
+def test_aw_to_conc_LiCl_aw011_50C():  # in terms of mass ratio, for LiCl, at 50°C
+    # BRGM model 2: a_w = 0.11 at 50°C corresponds to m ~ 24 mol/kg,
+    # i.e. a mass ratio r = m * M(LiCl) ~ 1.0 (near the solubility limit)
     r = aw_to_conc(0.11, 'r', 'LiCl', T=50)
-    assert round(r, 2) == 0.92
+    assert round(r, 1) == 1.0
+
+
+def test_aw_to_conc_LiCl_roundtrip():
+    # a_w -> m -> a_w round trip for LiCl with the BRGM model
+    m0 = 8.0
+    aw = water_activity('LiCl', m=m0)
+    m1 = aw_to_conc(aw, out='m', solute='LiCl')
+    assert abs(m1 - m0) < 1e-6
 
 
 # ============================ Test Debye length =============================
@@ -537,6 +836,16 @@ def test_Debye_2():
 def test_Debye_3():
     ldebye = debye_length('Na2SO4', c=3000, T=10)  # sodium sulfate at 3M
     assert round(ldebye / 1e-9, 1) == 0.1          # 1 Angström
+
+
+def test_Debye_LiCl():
+    # Debye length decreases with concentration for LiCl too (c in mol/m^3)
+    l1 = debye_length('LiCl', c=100)     # 0.1 M  -> ~1 nm
+    l2 = debye_length('LiCl', c=1000)    # 1 M    -> ~0.3 nm
+    l3 = debye_length('LiCl', c=0.1)     # 0.1 mM -> ~30 nm
+    assert l2 < l1 < l3
+    assert round(l1 / 1e-9, 0) == 1       # ~1 nm at 0.1 M
+    assert round(l3 / 1e-9, 0) == 30      # ~30 nm at 0.1 mM
 
 
 # ======================== Test solutions.pores module =======================

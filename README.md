@@ -208,12 +208,16 @@ with an additional parameter `relative=False` where applicable.
 
 Note that the solubility has a slightly different call:
 ```python
-data = solubility(solute='NaCl', T=25, unit='C', source=None, density_source=None, out='m')
+data = solubility(crystal='NaCl', T=25, unit='C', source=None, density_source=None, out='m')
 ```
 
 *Inputs*
 
 - `solute` (str): solute name, default 'NaCl'
+- `crystal` (str, for `solubility` and `aw_saturated`): crystal name, default 'NaCl'. For salts with several
+  crystalline phases (e.g. LiCl, LiBr, NaCl, Na2SO4), the phase must be named explicitly, e.g.
+  `'LiCl,2H2O'`, `'LiCl,H2O'`, `'LiCl'` — there is no automatic phase dispatcher, even outside the
+  phase's stability zone.
 - `T` (float): temperature (default 25)
 - `unit` (str, default 'C'): 'C' for Celsius, 'K' for Kelvin
 - `source` (str, default None) : Source for the used equation, if None then
@@ -244,6 +248,8 @@ from aquasol.solutions import ionic_strength, debye_length
 water_activity(x=0.1)            # NaCl solution, mole fraction 10%, 25°C
 water_activity(r=0.3)           # solution when mixing 55g NaCl with 100g H2O
 water_activity('LiCl', w=0.3, T=70)  # LiCl solution, 30% weight fraction, 70°C
+water_activity('LiCl', m=6)     # 0.68 at 25°C, Lassin et al. 2015 model 2 (default for LiCl)
+water_activity('LiCl', m=6, source='Conde')  # Conde 2004 fit, still available
 water_activity(solute='CaCl2', m=[2, 4, 6])  # for several molalities (mol/kg)
 
 # Other ways to express water activity:
@@ -278,16 +284,30 @@ electrical_conductivity('KCl', T=[0, 25, 50], m=1)  # various mole fractions
 solubility()       # NaCl at 25°C
 solubility(T=10)   # NaCl at 10°C
 solubility('KCl')  # KCl, 25°C
-solubility('Na2SO4,10H20', T=10)  # Mirabilite at T=10°C
+solubility('Na2SO4,10H2O', T=10)  # Mirabilite at T=10°C
+
+# LiCl hydrates: name the crystal phase explicitly (no dispatcher) -----------
+solubility('LiCl,2H2O', T=10)   # dihydrate (Lassin), ~17.8 mol/kg
+solubility('LiCl,H2O', T=25)    # monohydrate (Lassin), ~20.2 mol/kg
+solubility('LiCl', T=25, source='CRC Handbook')  # experimental, 19.935 mol/kg
+solubility('LiCl', T=150, source='Lassin')      # anhydrous LiCl(cr), ~33 mol/kg
 
 # Other ways to express solubility:
 aw_saturated()        # Activity of saturated NaCl solution = 0.753
-aw_saturated('LiCl')  # etc.
+aw_saturated('LiCl,H2O')  # DRH of saturated LiCl at 25°C, ~0.117 (Lassin, Table 6)
 
 # Debye length and ionic strength
 debye_length('Na2SO4', c=100)  # sodium sulfate at 100mM
 ionic_strength('KCl', m=2)     # molal ionic strength
 ```
+
+Note on the Lassin LiCl formulas (source 26): the solubility `temperature_range` of each
+phase uses the meeting point of the implemented curves (19.78 °C and 98.08 °C). Reference
+values: calculated in the paper (Table 4, model 2): 20.94 °C / 19.875 mol/kg and
+96.97 °C / 30.03 mol/kg; experimental (Kirgintsev et al. 1972): 19.4 °C and 96.0 °C.
+The LiCl water activity default is Lassin model 2 (Pitzer + LiCl0(aq) association), valid to
+40 mol/kg and 250 °C; the older Conde (2004) fit remains available with `source='Conde'`
+but is only reliable at low concentration.
 
 ### Attributes & Methods
 
@@ -396,7 +416,7 @@ Sorted by alphabetical order. When available, the sources are written in parenth
 | KCl      |     (8,13)     |     (8,13)      |    (13)    |
 | KI       |                |                 |            |
 | LiBr     |    (19,20)     |      (20)       |    (18)    |
-| LiCl     |   (1,19,20)    |      (20)       |    (17)    |
+| LiCl     |  (1,19,20,26)  |    (20)         |  (17,26)   |
 | MgCl2    |                |                 |            |
 | Na2SO4   |   (2,12,13)    |    (12,13)      |    (13)    |
 | NaCl     | (2,8,12,13,20) |  (8,12,13,20)   | (13,16,17) |
@@ -470,6 +490,9 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 (24) Mao, S. & Duan, Z. *The Viscosity of Aqueous Alkali-Chloride Solutions up to 623 K, 1,000 bar, and High Ionic Strength*. Int J Thermophys 30, 1510–1523 (2009).
 
 (25) Takamura, K., Fischer, H. & Morrow, N. R. *Physical properties of aqueous glycerol solutions*. Journal of Petroleum Science and Engineering 98–99, 50–60 (2012).
+
+(26) Lassin, A., Christov, C., André, L. & Azaroual, M. *A thermodynamic model of aqueous electrolyte solution behavior and solid-liquid equilibrium in the Li-H-Na-K-Cl-OH-H2O system to very high concentrations (40 molal) and from 0 to 250 °C*. American Journal of Science, 315 (2015).
+
 
 
 
@@ -548,38 +571,8 @@ Contributors
 License
 -------
 
-CeCILL v.2.1 (equivalent to GNU GPL, see https://cecill.info/)
-See LICENSE file.
+CeCILL v.2.1 (equivalent to GNU GPL). The full license text is in the `LICENSE` file
+of this repository, and at https://cecill.info/
 
 Copyright Olivier Vincent (2020-2024)
 (ovinc.py@gmail.com)
-
-This software is a computer program whose purpose is to provide the
-properties of water and aqueous solutions as a function of temperature
-and/or concentration (along with other useful tools).
-
-This software is governed by the CeCILL license under French law and
-abiding by the rules of distribution of free software. You can  use,
-modify and/ or redistribute the software under the terms of the CeCILL
-license as circulated by CEA, CNRS and INRIA at the following URL
-"http://www.cecill.info".
-
-As a counterpart to the access to the source code and rights to copy,
-modify and redistribute granted by the license, users are provided only
-with a limited warranty  and the software's author, the holder of the
-economic rights, and the successive licensors have only limited
-liability.
-
-In this respect, the user's attention is drawn to the risks associated
-with loading, using, modifying and/or developing or reproducing the
-software by the user in light of its specific status of free software,
-that may mean that it is complicated to manipulate, and that also
-therefore means that it is reserved for developers and experienced
-professionals having in-depth computer knowledge. Users are therefore
-encouraged to load and test the software's suitability as regards their
-requirements in conditions enabling the security of their systems and/or
-data to be ensured and, more generally, to use and operate it in the
-same conditions as regards security.
-
-The fact that you are presently reading this means that you have had
-knowledge of the CeCILL license and that you accept its terms.

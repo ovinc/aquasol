@@ -225,10 +225,16 @@ T_KCl = np.linspace(0, 50)
 T_LiCl = np.linspace(10, 25)
 
 sol_KCl = solubility('KCl', T=T_KCl)
-sol_LiCl = solubility('LiCl', T=T_LiCl)
+sol_LiCl_handbook = solubility('LiCl', T=T_LiCl, source='CRC Handbook')
 
 ax.plot(T_KCl, sol_KCl, '-', c=COLORS['KCl'], label='KCl')
-ax.plot(T_LiCl, sol_LiCl, '-', c=COLORS['LiCl'], label='LiCl')
+ax.plot(T_LiCl, sol_LiCl_handbook, '--', c=COLORS['LiCl'], label='LiCl (CRC Handbook)')
+
+for crystal in 'LiCl,2H2O', 'LiCl,H2O', 'LiCl':
+    Tmin, Tmax = solubility.formulas[crystal]['Lassin'].temperature_range
+    TT = np.linspace(Tmin, Tmax)
+    ss = solubility(crystal=crystal, T=TT, source='Lassin')
+    ax.plot(TT, ss, '-', c=COLORS['LiCl'], label='LiCl (Lassin)')
 
 
 # NaCl --------------

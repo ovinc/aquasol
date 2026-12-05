@@ -14,7 +14,7 @@ from ...general import SolutionFormula
 
 
 def aw_conde(w, T, coeffs):
-    """General formula for surface tension accorging to Conde IJTS 2004.
+    """General formula for water activity accorging to Conde IJTS 2004.
 
     Inputs
     ------
@@ -39,26 +39,25 @@ def aw_conde(w, T, coeffs):
     """
     pi0, pi1, pi2, pi3, pi4, pi5, pi6, pi7, pi8, pi9 = coeffs
 
-    a = 2 - (1 + (w / pi0)**pi1)**pi2
-    b = (1 + (w / pi3)**pi4)**pi5 - 1
+    a = 2 - (1 + (w / pi0) ** pi1) ** pi2
+    b = (1 + (w / pi3) ** pi4) ** pi5 - 1
 
     t = T / Tc
 
     f = a + b * t
-    pi25 = 1 - (1 + (w / pi6)**pi7)**pi8 - pi9 * np.exp(-(w - 0.1)**2 / 0.005)
+    pi25 = 1 - (1 + (w / pi6) ** pi7) ** pi8 - pi9 * np.exp(-((w - 0.1) ** 2) / 0.005)
 
     return f * pi25
 
 
 class WaterActivity_Conde_Base(SolutionFormula):
+    source = "Conde"
+    solute = "CaCl2"
 
-    source = 'Conde'
-    solute = 'CaCl2'
+    temperature_unit = "C"
+    temperature_range = (0, 100)  # Deduced from data presented in Fig. 3
 
-    temperature_unit = 'C'
-    temperature_range = (0, 100)   # Deduced from data presented in Fig. 3
-
-    concentration_unit = 'w'
+    concentration_unit = "w"
 
     with_water_reference = False
 
@@ -70,14 +69,14 @@ class WaterActivity_Conde_Base(SolutionFormula):
 
 
 class WaterActivity_CaCl2_Conde_Base(WaterActivity_Conde_Base):
-        solute = 'CaCl2'
-        # Approximative, actually depends on temperature. Conde not defined in w=0 ...
-        concentration_range = (1e-9, 0.6)
-        coeffs = [0.31, 3.698, 0.6, 0.231, 4.584, 0.49, 0.478, -5.20, -0.4, 0.018]
+    solute = "CaCl2"
+    # Approximative, actually depends on temperature. Conde not defined in w=0 ...
+    concentration_range = (1e-9, 0.6)
+    coeffs = [0.31, 3.698, 0.6, 0.231, 4.584, 0.49, 0.478, -5.20, -0.4, 0.018]
 
 
 class WaterActivity_LiCl_Conde_Base(WaterActivity_Conde_Base):
-        solute = 'LiCl'
-        # Approximative, actually depends on temperature. Conde not defined in w=0 ...
-        concentration_range = (1e-9, 0.55)
-        coeffs = [0.28, 4.30, 0.6, 0.21, 5.1, 0.49, 0.362, -4.75, -0.4, 0.03]
+    solute = "LiCl"
+    # Approximative, actually depends on temperature. Conde not defined in w=0 ...
+    concentration_range = (1e-9, 0.55)
+    coeffs = [0.28, 4.30, 0.6, 0.21, 5.1, 0.49, 0.362, -4.75, -0.4, 0.03]

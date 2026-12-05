@@ -59,7 +59,6 @@ class Solubility_Steiger_Base(SaturatedSolutionFormula):
 
         return K_s * K_w
 
-
     @make_array_method
     def calculate(self, T):
         """Make array because the inversion needs to be made at each temperature."""
