@@ -409,31 +409,32 @@ pore_aw_from_drop_conc(m=0.944, drop_volume=1, pore_volume=0.2)
 ## Available Solutes and Formulas
 
 Sorted by alphabetical order. When available, the sources are written in parentheses.
+*Italics* indicate default source for that solute/property, if several are available.
 
-|  Solute  | Water Activity | Activity Coeff. | Solubility |
-|:--------:|:--------------:|:---------------:|:----------:|
-| CaCl2    |      (1)       |                 |            |
-| KCl      |     (8,13)     |     (8,13)      |    (13)    |
-| KI       |                |                 |            |
-| LiBr     |    (19,20)     |      (20)       |    (18)    |
-| LiCl     |  (1,19,20,26)  |    (20)         |  (17,26)   |
-| MgCl2    |                |                 |            |
-| Na2SO4   |   (2,12,13)    |    (12,13)      |    (13)    |
-| NaCl     | (2,8,12,13,20) |  (8,12,13,20)   | (13,16,17) |
-| Glycerol |       (22)     |                 |            |
+|  Solute  |  Water Activity  | Activity Coeff. |  Solubility  |
+|:--------:|:----------------:|:---------------:|:------------:|
+|  CaCl2   |       (1)        |                 |              |
+|   KCl    |     (8,*13*)     |    (8,*13*)     |     (13)     |
+|    KI    |                  |                 |              |
+|   LiBr   |    (19,*20*)     |      (20)       |     (18)     |
+|   LiCl   |  (1,19,20,*26*)  |    (20,*26*)    |  (17,*26*)   |
+|  MgCl2   |                  |                 |              |
+|  Na2SO4  |   (2,12,*13*)    |    (12,*13*)    |     (13)     |
+|   NaCl   | (2,8,12,*13*,20) | (8,12,*13*,20)  | (*13*,16,17) |
+| Glycerol |       (22)       |                 |              |
 
 
-|  Solute  |      Density      | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
-|:--------:|:-----------------:|:---------------:|:-----------:|:--------------:|:----------|
-| CaCl2    |     (1,3,14)      |      (1,6)      |     (7)     |                |           |
-| KCl      |     (3,14,21)     |       (6)       |    (7,21)   |       (9)      |   (24)    |
-| KI       |      (3,14)       |                 |             |                |           |
-| LiBr     |                   |                 |             |                |           |
-| LiCl     |      (1,14)       |       (1)       |             |                |   (24)    |
-| MgCl2    |      (3,14)       |       (6)       |             |                |           |
-| Na2SO4   |    (10,14,15)     |       (6)       |     (21)    |                |           |
-| NaCl     | (3,4,5,11,14,15)  |      (6,11)     |    (7,21)   |                |   (24)    |
-| Glycerol |       (23)        |                 |             |                |   (25)    |
+|  Solute  |      Density       | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
+|:--------:|:------------------:|:---------------:|:-----------:|:--------------:|:---------:|
+|  CaCl2   |     (1,*3*,14)     |     (1,*6*)     |     (7)     |                |           |
+|   KCl    |    (*3*,14,21)     |       (6)       |  (*7*,21)   |      (9)       |   (24)    |
+|    KI    |      (*3*,14)      |                 |             |                |           |
+|   LiBr   |                    |                 |             |                |           |
+|   LiCl   |      (*1*,14)      |       (1)       |             |                |   (24)    |
+|  MgCl2   |      (*3*,14)      |       (6)       |             |                |           |
+|  Na2SO4  |    (*10*,14,15)    |       (6)       |    (21)     |                |           |
+|   NaCl   | (3,4,*5*,11,14,15) |    (*6*,11)     |  (*7*,21)   |                |   (24)    |
+| Glycerol |        (23)        |                 |             |                |   (25)    |
 
 (*) Solutes with no density data cannot use conversion to/from molarity ('c') but all other conversions work. They are noted with - instead of X.
 

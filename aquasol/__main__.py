@@ -60,13 +60,16 @@ water_properties = (
 
 
 def plot_all_sources(ppty, ax, norm=1):
-    """Plot all available sources for a given property
+    """Plot all available sources for a given property.
 
-    Inputs
-    ------
-    ppty: property object/function (e.g. surface_tension, vapor_pressure etc.)
-    ax: Matplotlib axes in which to plot the data
-    norm (float): normalization factor for plotting the property (default 1)
+    Parameters
+    ----------
+    ppty : property object (callable)
+        Property to plot, e.g. surface_tension, vapor_pressure.
+    ax : matplotlib.axes.Axes
+        Axes in which to plot the data.
+    norm : float, optional
+        Normalization factor applied to the data (default 1).
     """
     for source, linestyle in zip(ppty.sources, LINESTYLES):
 
@@ -138,21 +141,36 @@ def plot_all_sources_conc(
     ctype='m',
     ax=None,
     norm=1,
+    relative=False,
+    logy=False,
     linestyle=None,
     color=None,
 ):
-    """Plot all available sources for a given property/solute as a function of concentration
+    """Plot all available sources for a given property/solute vs. concentration.
 
-    Inputs
-    ------
-    ppty: property object/function (e.g. surface_tension, density etc.)
-    solute (str): name of solute (e.g. 'NaCl')
-    T, unit : temperature and temperature unit
-    ctype: unit of concentration to plot the data (e.g. 'x', 'm', 'c' etc.)
-    relative (bool): if True, use the relative option when applicable
-    ax: Matplotlib axes in which to plot the data
-    norm (float): normalization factor for plotting the property (default 1)
-    linestyle, color: if not None, override default COLORS/LINESTYLES
+    Parameters
+    ----------
+    ppty : property object (callable)
+        Property to plot, e.g. surface_tension, density.
+    solute : str
+        Name of solute (e.g. 'NaCl').
+    T : float, optional
+        Temperature (default 25).
+    unit : str, optional
+        Temperature unit, 'C' or 'K' (default 'C').
+    ctype : str, optional
+        Concentration unit to plot, e.g. 'x', 'm', 'c', 'w', 'r' (default 'm').
+    ax : matplotlib.axes.Axes, optional
+        Axes in which to plot the data.
+    norm : float, optional
+        Normalization factor applied to the data (default 1).
+    relative : bool, optional
+        If True, use the relative option of the property when applicable
+        (default False).
+    logy : bool, optional
+        If True, use a logarithmic y-axis (default False).
+    linestyle, color : optional
+        If not None, override the default LINESTYLES / COLORS.
     """
     for source, ls in zip(ppty.sources[solute], LINESTYLES):
         formula = ppty.get_formula(solute=solute, source=source)
@@ -183,6 +201,7 @@ def plot_all_sources_conc(
             'T': T,
             'unit': unit,
             'source': source,
+            'relative': relative,
             ctype: cc,
         }
 
@@ -196,10 +215,15 @@ def plot_all_sources_conc(
 
         ax.plot(cc, data * norm, **plot_kwargs)
 
+    if logy:
+        ax.set_yscale('log')
     ax.legend()
     ax.grid()
     ax.set_xlabel(f'concentration ({ctype})')
-    ax.set_ylabel(f'{ppty.quantity.capitalize()} {ppty.unit}')
+    if relative:
+        ax.set_ylabel(f'{ppty.quantity.capitalize()} relative to water [-]')
+    else:
+        ax.set_ylabel(f'{ppty.quantity.capitalize()} {ppty.unit}')
 
 
 for ppty in solution_properties:
@@ -207,6 +231,10 @@ for ppty in solution_properties:
     fig.suptitle('Solutions')
     for solute in ppty.solutes:
         kwargs = {'ctype': CONCENTRATION_UNIT, 'ax': ax, 'norm': 1}
+        if ppty.quantity == 'viscosity':
+            kwargs.update({'relative': True})
+        if ppty.quantity in ('activity coefficient', 'viscosity'):
+            kwargs.update({'logy': True})
         plot_all_sources_conc(ppty, solute, **kwargs)
         if ppty.quantity == 'electrical conductivity':
             plot_all_sources_conc(ppty, solute, T=0, linestyle=':', **kwargs)
@@ -230,11 +258,14 @@ sol_LiCl_handbook = solubility('LiCl', T=T_LiCl, source='CRC Handbook')
 ax.plot(T_KCl, sol_KCl, '-', c=COLORS['KCl'], label='KCl')
 ax.plot(T_LiCl, sol_LiCl_handbook, '--', c=COLORS['LiCl'], label='LiCl (CRC Handbook)')
 
-for crystal in 'LiCl,2H2O', 'LiCl,H2O', 'LiCl':
+crystals = 'LiCl,2H2O', 'LiCl,H2O', 'LiCl'
+symbols = ':', '-', ':'
+
+for crystal, symbol in zip(crystals, symbols):
     Tmin, Tmax = solubility.formulas[crystal]['Lassin'].temperature_range
     TT = np.linspace(Tmin, Tmax)
     ss = solubility(crystal=crystal, T=TT, source='Lassin')
-    ax.plot(TT, ss, '-', c=COLORS['LiCl'], label='LiCl (Lassin)')
+    ax.plot(TT, ss, symbol, c=COLORS['LiCl'], label=f'{crystal} (Lassin)')
 
 
 # NaCl --------------
