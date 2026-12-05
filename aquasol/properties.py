@@ -16,18 +16,18 @@ class Property:
     unit = None
 
     def __repr__(self):
-        return f'{self.quantity.capitalize()} {self.unit} (default: {self.default_source})'
+        return (
+            f"{self.quantity.capitalize()} {self.unit} (default: {self.default_source})"
+        )
 
 
 class WaterProperty(Property):
     """Generic class for a property that can have various sources."""
 
     def __init__(self):
-
         self.formulas = {}  # dict source_name: formula object
 
         for Formula in self.Formulas:
-
             formula = Formula()
             source = formula.source
             self.formulas[source] = formula
@@ -37,7 +37,7 @@ class WaterProperty(Property):
 
         self.sources = tuple(self.formulas)  # only the source names
 
-    def __call__(self, T=25, unit='C', source=None):
+    def __call__(self, T=25, unit="C", source=None):
         """Calculate water property as a function of temperature.
 
         Parameters
@@ -75,7 +75,7 @@ class WaterProperty(Property):
             unit_out=formula.temperature_unit,
         )
 
-        formula.check_validity_range('temperature', value=T)
+        formula.check_validity_range("temperature", value=T)
         result = formula.calculate(T)
         return format_output_type(result)
 
@@ -85,7 +85,7 @@ class WaterProperty(Property):
             return self.default_source
         if source in self.sources:
             return source
-        raise ValueError(f'Source can only be one of {self.sources}')
+        raise ValueError(f"Source can only be one of {self.sources}")
 
     def get_formula(self, source=None):
         """Return formula corresponding to source."""
@@ -105,7 +105,7 @@ class SolutionProperty_Base(Property):
     # See e.g. here: https://stackoverflow.com/questions/35321744/python-function-as-class-attribute-becomes-a-bound-method
     converter = None
 
-    def _set_formulas(self, component_type='solute'):
+    def _set_formulas(self, component_type="solute"):
         """Set formulas for the given component type.
 
         Parameters
@@ -115,14 +115,13 @@ class SolutionProperty_Base(Property):
             Default is 'solute'.
         """
         components = self._get_available_components(component_type)
-        setattr(self, f'{component_type}s', components)
+        setattr(self, f"{component_type}s", components)
 
         self.formulas = {component: {} for component in components}
         self.sources = {}
         self.default_sources = {}
 
         for Formula in self.Formulas:
-
             formula = Formula()
             source = formula.source
             component = getattr(formula, component_type)
@@ -135,7 +134,7 @@ class SolutionProperty_Base(Property):
             # only the source names
             self.sources[component] = tuple(self.formulas[component])
 
-    def _get_available_components(self, component_type='solute'):
+    def _get_available_components(self, component_type="solute"):
         """Get available components for the given component type.
 
         Parameters
@@ -160,13 +159,13 @@ class SolutionProperty(SolutionProperty_Base):
     """Generic class for a property of solutions as a function of T/c."""
 
     # Change in subclasses if needed (e.g. if NaCl not available)
-    default_solute = 'NaCl'
+    default_solute = "NaCl"
 
     def __init__(self):
-        self._set_formulas(component_type='solute')
+        self._set_formulas(component_type="solute")
 
     def __repr__(self):
-        return f'{self.quantity.capitalize()} {self.unit} (solutes: {self.solutes})'
+        return f"{self.quantity.capitalize()} {self.unit} (solutes: {self.solutes})"
 
     def get_solute(self, solute=None):
         return self.default_solute if solute is None else solute
@@ -196,7 +195,7 @@ class SolutionProperty(SolutionProperty_Base):
             return self.default_sources[solute]
         if source in self.sources[solute]:
             return source
-        msg = f'Source can only be one of {self.sources[solute]} for {solute}'
+        msg = f"Source can only be one of {self.sources[solute]} for {solute}"
         raise ValueError(msg)
 
     def get_formula(self, solute=None, source=None):
@@ -222,7 +221,7 @@ class SolutionProperty(SolutionProperty_Base):
         self,
         solute=None,
         T=25,
-        unit='C',
+        unit="C",
         relative=False,
         source=None,
         density_source=None,
@@ -277,7 +276,7 @@ class SolutionProperty(SolutionProperty_Base):
         formula = self.get_formula(source=source, solute=solute)
 
         if relative and not formula.with_water_reference:
-            msg = f'relative=True not available for {formula.quantity} with {solute}'
+            msg = f"relative=True not available for {formula.quantity} with {solute}"
             raise ValueError(msg)
 
         T = format_temperature(
@@ -294,8 +293,8 @@ class SolutionProperty(SolutionProperty_Base):
             density_source=density_source,
         )
 
-        formula.check_validity_range('concentration', value=c)
-        formula.check_validity_range('temperature', value=T)
+        formula.check_validity_range("concentration", value=c)
+        formula.check_validity_range("temperature", value=T)
 
         result = formula.calculate(c, T)
 
@@ -313,13 +312,13 @@ class SolutionSolubilityProperty(SolutionProperty_Base):
     """Class for describing solubility."""
 
     # Change in subclasses if needed (e.g. if NaCl not available)
-    default_crystal = 'NaCl'
+    default_crystal = "NaCl"
 
     def __init__(self):
-        self._set_formulas(component_type='crystal')
+        self._set_formulas(component_type="crystal")
 
     def __repr__(self):
-        return f'{self.quantity.capitalize()} (crystals: {self.crystals})'
+        return f"{self.quantity.capitalize()} (crystals: {self.crystals})"
 
     def get_crystal(self, crystal=None):
         return self.default_crystal if crystal is None else crystal
@@ -349,7 +348,7 @@ class SolutionSolubilityProperty(SolutionProperty_Base):
             return self.default_sources[crystal]
         if source in self.sources[crystal]:
             return source
-        msg = f'Source can only be one of {self.sources[crystal]} for {crystal}'
+        msg = f"Source can only be one of {self.sources[crystal]} for {crystal}"
         raise ValueError(msg)
 
     def get_formula(self, crystal=None, source=None):
@@ -375,10 +374,10 @@ class SolutionSolubilityProperty(SolutionProperty_Base):
         self,
         crystal=None,
         T=25,
-        unit='C',
+        unit="C",
         source=None,
         density_source=None,
-        out='m',
+        out="m",
     ):
         """Calculate solution property as a function of temperature and composition.
 
@@ -429,7 +428,7 @@ class SolutionSolubilityProperty(SolutionProperty_Base):
             unit_out=formula.temperature_unit,
         )
 
-        formula.check_validity_range('temperature', value=T)
+        formula.check_validity_range("temperature", value=T)
 
         c_unit = formula.concentration_unit
         c_raw = formula.calculate(T)

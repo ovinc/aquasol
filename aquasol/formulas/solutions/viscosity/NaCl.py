@@ -15,11 +15,10 @@ from .maoduan import Viscosity_MaoDuan_NaCl_Base
 
 class Viscosity_NaCl_MaoDuan(Viscosity_MaoDuan_NaCl_Base):
     """Already defined in maoduan module"""
+
     default = True
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-ViscosityFormulas_NaCl = (
-    Viscosity_NaCl_MaoDuan,
-)
+ViscosityFormulas_NaCl = (Viscosity_NaCl_MaoDuan,)

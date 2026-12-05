@@ -26,13 +26,13 @@ from ...water.density_atm import DensityAtm_IAPWS
 class ElectricalConductivity_NaCl_Sinmyo(SolutionFormula):
     """FOR NOW THIS DOES NOT WORK WELL"""
 
-    source = 'Sinmyo'
-    solute = 'NaCl'
+    source = "Sinmyo"
+    solute = "NaCl"
 
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (100 + 273.15, 600 + 273.15)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = (0, 0.06)
 
     default = True
@@ -50,7 +50,13 @@ class ElectricalConductivity_NaCl_Sinmyo(SolutionFormula):
         """w weight fraction, T temperature in K"""
         density_atm = DensityAtm_IAPWS()
         rho = density_atm.calculate(T=T) / 1000  # pure water density in g / cm^3
-        log_sigma = -1.7060 - 93.78 / T + 0.8075 * np.log(w) + 3.0781 * np.log(rho) + np.log(self.lambda_0(T, rho))
+        log_sigma = (
+            -1.7060
+            - 93.78 / T
+            + 0.8075 * np.log(w)
+            + 3.0781 * np.log(rho)
+            + np.log(self.lambda_0(T, rho))
+        )
         return np.exp(log_sigma)
 
 

@@ -22,12 +22,10 @@ from .dutcher import SufaceTension_MgCl2_Dutcher_Base
 
 class SurfaceTension_MgCl2_Dutcher(SufaceTension_MgCl2_Dutcher_Base):
     """Already defined in dutcher module"""
+
     default = True
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-SurfaceTensionFormulas_MgCl2 = (
-    SurfaceTension_MgCl2_Dutcher,
-)
-
+SurfaceTensionFormulas_MgCl2 = (SurfaceTension_MgCl2_Dutcher,)

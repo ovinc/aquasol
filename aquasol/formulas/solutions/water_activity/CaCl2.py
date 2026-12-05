@@ -17,17 +17,15 @@ chlorides: formulations for use in air conditioning equipment design.
 International Journal of Thermal Sciences 43, 367-382 (2004).
 """
 
-
 from .conde import WaterActivity_CaCl2_Conde_Base
 
 
 class WaterActivity_CaCl2_Conde(WaterActivity_CaCl2_Conde_Base):
     """Already defined in conde module"""
+
     default = True
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-WaterActivityFormulas_CaCl2 = (
-    WaterActivity_CaCl2_Conde,
-)
+WaterActivityFormulas_CaCl2 = (WaterActivity_CaCl2_Conde,)

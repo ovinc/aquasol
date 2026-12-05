@@ -42,20 +42,25 @@ from .tang import ActivityCoefficient_NaCl_Tang_Base
 
 class ActivityCoefficient_NaCl_Tang(ActivityCoefficient_NaCl_Tang_Base):
     """Already defined in tang module"""
+
     pass
 
 
 class ActivityCoefficient_NaCl_Pitzer(ActivityCoefficient_NaCl_Pitzer_Base):
     """Already defined in pitzer module"""
+
     pass
+
 
 class ActivityCoefficient_NaCl_Steiger2005(ActivityCoefficient_NaCl_Steiger2005_Base):
     """Already defined in steiger module"""
+
     pass
 
 
 class ActivityCoefficient_NaCl_Steiger2008(ActivityCoefficient_NaCl_Steiger2008_Base):
     """Already defined in steiger module"""
+
     default = True
 
 

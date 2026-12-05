@@ -40,14 +40,13 @@ from .krumgalz import Density_CaCl2_Krumgalz_Base
 
 
 class Density_CaCl2_Conde(SolutionFormula):
+    source = "Conde"
+    solute = "CaCl2"
 
-    source = 'Conde'
-    solute = 'CaCl2'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (273.15, 373.15)
 
-    concentration_unit = 'r'
+    concentration_unit = "r"
     concentration_range = (0, 1.5)
 
     default = True
@@ -64,10 +63,13 @@ class Density_CaCl2_Conde(SolutionFormula):
 
 class Density_CaCl2_AlGhafri(Density_CaCl2_AlGhafri_Base):
     """Already defined in Al Ghafri module"""
+
     default = True
+
 
 class Density_CaCl2_Krumgalz(Density_CaCl2_Krumgalz_Base):
     """Already defined in Krumgalz module and not default here"""
+
     pass
 
 

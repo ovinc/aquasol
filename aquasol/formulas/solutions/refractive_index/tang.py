@@ -47,11 +47,11 @@ from ..basic_conversions import basic_convert
 
 
 IonicRefractions = {
-    'Na': 0.86,
-    'K': 3.21,
-    'Cl': 8.09,
-    'SO4': 13.44,
-    'water': 3.717,
+    "Na": 0.86,
+    "K": 3.21,
+    "Cl": 8.09,
+    "SO4": 13.44,
+    "water": 3.717,
 }
 
 
@@ -64,21 +64,20 @@ def ionic_refraction(solute):
 
 
 density_classes = {
-    'KCl': Density_KCl_Tang_Base,
-    'Na2SO4': Density_Na2SO4_Tang_Base,
-    'NaCl': Density_NaCl_Tang_Base,
+    "KCl": Density_KCl_Tang_Base,
+    "Na2SO4": Density_Na2SO4_Tang_Base,
+    "NaCl": Density_NaCl_Tang_Base,
 }
 
 
 class RefractiveIndex_Tang_Base(SolutionFormula):
-
-    source = 'Tang'
+    source = "Tang"
     solute = None  # define in subclasses
 
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (25, 25)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = None  # define in subclasses
 
     with_water_reference = False
@@ -88,11 +87,10 @@ class RefractiveIndex_Tang_Base(SolutionFormula):
         return rho
 
     def calculate(self, w, T):
-
-        x = basic_convert(w, 'w', 'x', solute=self.solute)
+        x = basic_convert(w, "w", "x", solute=self.solute)
 
         # ionic refraction
-        Rw = IonicRefractions['water']
+        Rw = IonicRefractions["water"]
         Rs = ionic_refraction(self.solute)
         R = (1 - x) * Rw + x * Rs
 
@@ -112,15 +110,15 @@ class RefractiveIndex_Tang_Base(SolutionFormula):
 
 
 class RefractiveIndex_KCl_Tang_Base(RefractiveIndex_Tang_Base):
-    solute = 'KCl'
+    solute = "KCl"
     concentration_range = (0, 0.44)
 
 
 class RefractiveIndex_Na2SO4_Tang_Base(RefractiveIndex_Tang_Base):
-    solute = 'Na2SO4'
+    solute = "Na2SO4"
     concentration_range = (0, 0.68)
 
 
 class RefractiveIndex_NaCl_Tang_Base(RefractiveIndex_Tang_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 0.45)

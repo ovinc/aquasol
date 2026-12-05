@@ -34,11 +34,13 @@ from .tang import WaterActivity_KCl_Tang_Base
 
 class WaterActivity_KCl_Steiger2008(WaterActivity_KCl_Steiger2008_Base):
     """Already defined in steiger module"""
+
     default = True
 
 
 class WaterActivity_KCl_Tang(WaterActivity_KCl_Tang_Base):
     """Already defined in tang module"""
+
     pass
 
 

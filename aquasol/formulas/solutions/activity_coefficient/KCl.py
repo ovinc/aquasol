@@ -19,11 +19,13 @@ from .tang import ActivityCoefficient_KCl_Tang_Base
 
 class ActivityCoefficient_KCl_Steiger2008(ActivityCoefficient_KCl_Steiger2008_Base):
     """Already defined in steiger module"""
+
     default = True
 
 
 class ActivityCoefficient_KCl_Tang(ActivityCoefficient_KCl_Tang_Base):
     """Already defined in tang module"""
+
     pass
 
 

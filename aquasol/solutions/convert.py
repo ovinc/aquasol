@@ -29,7 +29,7 @@ from ..formulas.solutions.density import DensityFormulas
 # ================================== Config ==================================
 
 
-add_units = ['c']
+add_units = ["c"]
 allowed_units = basic_units + add_units
 
 
@@ -47,8 +47,9 @@ class Density_Basic(SolutionProperty):
     # See SolutionProperty for explanation of staticmethod()
     converter = staticmethod(basic_convert)
     Formulas = DensityFormulas
-    quantity = 'density'
-    unit = ['kg/m^3']
+    quantity = "density"
+    unit = ["kg/m^3"]
+
 
 density_basic = Density_Basic()
 
@@ -56,7 +57,7 @@ density_basic = Density_Basic()
 # ============================= MOLARITY FUNCTIONS ===========================
 
 
-def w_to_molarity(w, solute, T=25, unit='C', density_source=None):
+def w_to_molarity(w, solute, T=25, unit="C", density_source=None):
     """Calculate molarity of solute from weight fraction at temperature T in °C.
 
     Parameters
@@ -82,7 +83,7 @@ def w_to_molarity(w, solute, T=25, unit='C', density_source=None):
     return rho * w / M
 
 
-def _get_max_w(solute, T=25, unit='C', density_source=None, wmin=0, wmax=0.999):
+def _get_max_w(solute, T=25, unit="C", density_source=None, wmin=0, wmax=0.999):
     """Detect if density has a maximum, in which case the inversion fails.
 
     Parameters
@@ -107,13 +108,13 @@ def _get_max_w(solute, T=25, unit='C', density_source=None, wmin=0, wmax=0.999):
     """
     ww = np.linspace(wmin, wmax, num=200)
     with warnings.catch_warnings():  # this is to avoid always warnings
-        warnings.simplefilter('ignore')  # which pop up due to wmax being high
+        warnings.simplefilter("ignore")  # which pop up due to wmax being high
         rho = density_basic(solute=solute, T=T, unit=unit, source=density_source, w=ww)
     imax = np.argmax(rho)
     return ww[imax]  # will be equal to wmax if function only increases
 
 
-def molarity_to_w(c, solute, T=25, unit='C', density_source=None, wmin=0, wmax=0.999):
+def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=0.999):
     """Calculate weight fraction of solute from molarity at temperature T in °C.
 
     Note: can be slow because of inverting the function each time.
@@ -145,9 +146,10 @@ def molarity_to_w(c, solute, T=25, unit='C', density_source=None, wmin=0, wmax=0
     ValueError
         If the requested molarity exceeds the maximum available with the density formula.
     """
+
     def molarity(w):
         with warnings.catch_warnings():  # this is to avoid always warnings
-            warnings.simplefilter('ignore')  # which pop up due to wmax being high
+            warnings.simplefilter("ignore")  # which pop up due to wmax being high
             return w_to_molarity(
                 w=w,
                 solute=solute,
@@ -171,7 +173,7 @@ def molarity_to_w(c, solute, T=25, unit='C', density_source=None, wmin=0, wmax=0
     cmax = molarity(wmax)
     # Line below should always work because c is usually converted to np array
     # if it is a list or tuple etc.
-    test = (c > cmax)
+    test = c > cmax
 
     try:  # won't work for an array
         cmax_exceeded = bool(test)
@@ -195,13 +197,13 @@ def molarity_to_w(c, solute, T=25, unit='C', density_source=None, wmin=0, wmax=0
     # This is to give a warning if some value(s) of w out of range when
     formula = density_basic.get_formula(solute=solute, source=density_source)
     c = format_concentration(
-            concentration={'w': w},
-            unit_out=formula.concentration_unit,
-            solute=solute,
-            converter=density_basic.converter,
-            density_source=density_source,
-        )
-    formula.check_validity_range('concentration', value=c)
+        concentration={"w": w},
+        unit_out=formula.concentration_unit,
+        solute=solute,
+        converter=density_basic.converter,
+        density_source=density_source,
+    )
+    formula.check_validity_range("concentration", value=c)
 
     return format_output_type(w)
 
@@ -213,9 +215,9 @@ def convert(
     value,
     unit1,
     unit2,
-    solute='NaCl',
+    solute="NaCl",
     T=25,
-    unit='C',
+    unit="C",
     density_source=None,
     density_wmin=0,
     density_wmax=0.999,
@@ -288,7 +290,7 @@ def convert(
         )
 
     # Check if it's unit1 which is a "fancy" unit and convert to w if so.
-    if unit1 == 'c':
+    if unit1 == "c":
         w = molarity_to_w(
             c=value,
             solute=solute,
@@ -299,7 +301,7 @@ def convert(
             wmax=density_wmax,
         )
         value_in = w
-        unit_in = 'w'
+        unit_in = "w"
     else:
         value_in = value
         unit_in = unit1
@@ -313,8 +315,8 @@ def convert(
         )
 
     else:  # If not, first convert to w, then again to the asked unit
-        w = basic_convert(value_in, unit_in, 'w', solute)
-        if unit2 == 'c':
+        w = basic_convert(value_in, unit_in, "w", solute)
+        if unit2 == "c":
             return w_to_molarity(
                 w=w,
                 solute=solute,
@@ -325,4 +327,6 @@ def convert(
         else:
             # This case should in principle never happen, except if bug in
             # logics of code above
-            raise ValueError('Unknown error -- please check code of convert() function.')
+            raise ValueError(
+                "Unknown error -- please check code of convert() function."
+            )

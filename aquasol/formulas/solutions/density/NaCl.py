@@ -45,85 +45,90 @@ from .tang import Density_NaCl_Tang_Base
 
 
 class Density_NaCl_Simion(SolutionFormula):
+    source = "Simion"
+    solute = "NaCl"
 
-    source = 'Simion'
-    solute = 'NaCl'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (0, 100)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = (0, 0.27)
 
     default = True
     with_water_reference = True
 
     coeffs = {
-        'a1': 750.2834,
-        'a2': 26.7822,
-        'a3': -0.26389,
-        'a4': 1.90165,
-        'a5': -0.11734,
-        'a6': 0.00175,
-        'a7': -0.003604,
-        'a8': 0.0001701,
-        'a9': -0.00000261,
+        "a1": 750.2834,
+        "a2": 26.7822,
+        "a3": -0.26389,
+        "a4": 1.90165,
+        "a5": -0.11734,
+        "a6": 0.00175,
+        "a7": -0.003604,
+        "a8": 0.0001701,
+        "a9": -0.00000261,
     }
 
     def calculate(self, w, T):
-
         w = w * 100  # avoid using *= to not mutate objects in place
         T = T + 273.15  # same
 
         a1, a2, a3, a4, a5, a6, a7, a8, a9 = self.coeffs.values()
 
-        rho0 = a1 + a4*T + a7*T**2  # density of pure water
-        rho = rho0 + a2*w + a3*w**2 + (a5*w + a6*w**2) * T + (a8*w + a9*w**2) * T**2
+        rho0 = a1 + a4 * T + a7 * T**2  # density of pure water
+        rho = (
+            rho0
+            + a2 * w
+            + a3 * w**2
+            + (a5 * w + a6 * w**2) * T
+            + (a8 * w + a9 * w**2) * T**2
+        )
 
         return rho0, rho
 
 
 class Density_NaCl_Tang(Density_NaCl_Tang_Base):
     """Already defined in tang.py module and not default here"""
+
     pass
 
 
 class Density_NaCl_AlGhafri(Density_NaCl_AlGhafri_Base):
     """Already defined in Al Ghafri module and not default here"""
+
     pass
 
 
 class Density_NaCl_Steiger(SolutionFormula):
+    source = "Steiger"
+    solute = "NaCl"
 
-    source = 'Steiger'
-    solute = 'NaCl'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (25, 25)
 
-    concentration_unit = 'm'
+    concentration_unit = "m"
     concentration_range = (0, 6.1)
 
     with_water_reference = True
 
     def calculate(self, m, T):
-        return density_pitzer(m, solute='NaCl', source='Steiger')
+        return density_pitzer(m, solute="NaCl", source="Steiger")
 
 
 class Density_NaCl_Krumgalz(Density_NaCl_Krumgalz_Base):
     """Already defined in Krumgalz module and not default here"""
+
     pass
 
 
 class Density_NaCl_Clegg(SolutionFormula):
+    source = "Clegg"
+    solute = "NaCl"
 
-    source = 'Clegg'
-    solute = 'NaCl'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (273.15, 323.15)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = (0.25, 1)
 
     with_water_reference = True

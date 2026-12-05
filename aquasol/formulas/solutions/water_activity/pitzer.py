@@ -17,13 +17,12 @@ from ..pitzer import PitzerActivityOriginal
 
 
 class WaterActivity_Pitzer_Base(SolutionFormula):
+    source = "Pitzer"
 
-    source = 'Pitzer'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (298.15, 298.15)
 
-    concentration_unit = 'm'
+    concentration_unit = "m"
 
     with_water_reference = False
 
@@ -36,30 +35,30 @@ class WaterActivity_Pitzer_Base(SolutionFormula):
 
 
 class WaterActivity_LiCl_Pitzer_Base(WaterActivity_Pitzer_Base):
-    solute = 'LiCl'
+    solute = "LiCl"
     concentration_range = (0, 6)
     coeffs = {
-        'beta0': 0.1494,
-        'beta1': 0.3074,
-        'C_phi': 0.00359,
+        "beta0": 0.1494,
+        "beta1": 0.3074,
+        "C_phi": 0.00359,
     }
 
 
 class WaterActivity_LiBr_Pitzer_Base(WaterActivity_Pitzer_Base):
-    solute = 'LiBr'
+    solute = "LiBr"
     concentration_range = (0, 2.5)
     coeffs = {
-        'beta0': 0.1748,
-        'beta1': 0.2547,
-        'C_phi': 0.0053,
+        "beta0": 0.1748,
+        "beta1": 0.2547,
+        "C_phi": 0.0053,
     }
 
 
 class WaterActivity_NaCl_Pitzer_Base(WaterActivity_Pitzer_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 6)
     coeffs = {
-        'beta0': 0.0765,
-        'beta1': 0.2664,
-        'C_phi': 0.00127,
+        "beta0": 0.0765,
+        "beta1": 0.2664,
+        "C_phi": 0.00127,
     }

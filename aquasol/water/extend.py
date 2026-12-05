@@ -16,21 +16,22 @@ from ..constants import Mw, R
 
 # ================================== Config ==================================
 
-rpparams = ['r', 'P']
+rpparams = ["r", "P"]
 
-msg_rp_error = "Input argument can only be 'r=' (radius in m) or 'P='" \
-               "(liquid pressure in Pa)"
+msg_rp_error = (
+    "Input argument can only be 'r=' (radius in m) or 'P='(liquid pressure in Pa)"
+)
 
 # ============================================================================
 
 
 density = {
-    'sat': density_sat,
-    'atm': density_atm,
+    "sat": density_sat,
+    "atm": density_atm,
 }
 
 
-def molar_volume(T=25, unit='C', source=None, condition='sat'):
+def molar_volume(T=25, unit="C", source=None, condition="sat"):
     """Calculate molar volume of water [m^3 / mol].
 
     Parameters
@@ -57,9 +58,11 @@ def molar_volume(T=25, unit='C', source=None, condition='sat'):
     """
     return Mw / density[condition](T=T, unit=unit, source=source)
 
+
 # ============== Humidity to Kelvin radius and inverse function ==============
 
-def kelvin_pressure(T=25, unit='C', **humidity):
+
+def kelvin_pressure(T=25, unit="C", **humidity):
     """Calculate Kelvin (liquid) pressure at a given humidity.
 
     Parameters
@@ -92,14 +95,14 @@ def kelvin_pressure(T=25, unit='C', **humidity):
     >>> kelvin_pressure(aw=[0.5, 0.7, 0.9])  # possible to use iterables
     array([-95092982.94809894, -48932297.94944938, -14454427.57302842])
     """
-    aw = format_humidity(unit=unit, T=T, source=None, out='aw', **humidity)
+    aw = format_humidity(unit=unit, T=T, source=None, out="aw", **humidity)
     vm = molar_volume(T=T, unit=unit, source=None)
-    Tk = format_temperature(T=T, unit_in=unit, unit_out='K')
+    Tk = format_temperature(T=T, unit_in=unit, unit_out="K")
     pc = R * Tk * np.log(aw) / vm  # no need to use format_input_type due to np.log
     return format_output_type(pc)
 
 
-def kelvin_radius(T=25, unit='C', ncurv=2, **humidity):
+def kelvin_radius(T=25, unit="C", ncurv=2, **humidity):
     """Calculate Kelvin radius at a given humidity.
 
     Parameters
@@ -142,7 +145,7 @@ def kelvin_radius(T=25, unit='C', ncurv=2, **humidity):
     return format_output_type(r)
 
 
-def kelvin_humidity(T=25, unit='C', ncurv=2, out='aw', **r_or_p):
+def kelvin_humidity(T=25, unit="C", ncurv=2, out="aw", **r_or_p):
     """Calculate humidity corresponding to a Kelvin radius.
 
     Parameters
@@ -193,23 +196,23 @@ def kelvin_humidity(T=25, unit='C', ncurv=2, out='aw', **r_or_p):
     array([0.8035832 , 0.69457329])
     """
     try:
-        rpin, = r_or_p.keys()  # radius or pressure keyword
-        val, = r_or_p.values()  # check there is only one input humidity arg.
+        (rpin,) = r_or_p.keys()  # radius or pressure keyword
+        (val,) = r_or_p.values()  # check there is only one input humidity arg.
     except ValueError:
         raise KeyError(msg_rp_error)
 
     if rpin not in rpparams:
         raise KeyError(msg_rp_error)
 
-    if rpin == 'r':
+    if rpin == "r":
         r = format_input_type(val)
         sig = surface_tension(T=T, unit=unit)
-        pc = - ncurv * sig / r
+        pc = -ncurv * sig / r
     else:
         pc = format_input_type(val)
 
     vm = molar_volume(T=T, unit=unit)
-    Tk = format_temperature(T=T, unit_in=unit, unit_out='K')
+    Tk = format_temperature(T=T, unit_in=unit, unit_out="K")
     aw = np.exp(pc * vm / (R * Tk))
     hout = format_humidity(unit=unit, T=T, source=None, out=out, aw=aw)
     return format_output_type(hout)

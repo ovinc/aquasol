@@ -40,14 +40,13 @@ from ...general import SolutionFormula
 
 
 class Density_Tang_Base(SolutionFormula):
-
-    source = 'Tang'
+    source = "Tang"
     solute = None  # define in subclasses
 
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (25, 25)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = None  # define in subclasses
 
     with_water_reference = True
@@ -63,18 +62,18 @@ class Density_Tang_Base(SolutionFormula):
 
 
 class Density_KCl_Tang_Base(Density_Tang_Base):
-    solute = 'KCl'
+    solute = "KCl"
     concentration_range = (0, 0.44)
     coeffs = (6.13e-3, 4.53e-5, -1.242e-6, 1.582e-8)
 
 
 class Density_Na2SO4_Tang_Base(Density_Tang_Base):
-    solute = 'Na2SO4'
+    solute = "Na2SO4"
     concentration_range = (0, 0.68)
     coeffs = (8.871e-3, 3.195e-5, 2.28e-7)
 
 
 class Density_NaCl_Tang_Base(Density_Tang_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 0.45)
     coeffs = (7.41e-3, -3.741e-5, 2.252e-6, -2.06e-8)

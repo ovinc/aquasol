@@ -55,6 +55,6 @@ from .solutions import convert as cv
 
 from importlib_metadata import version
 
-__author__ = 'Olivier Vincent'
-__version__ = version('aquasol')
-__license__ = 'CeCILL-2.1'
+__author__ = "Olivier Vincent"
+__version__ = version("aquasol")
+__license__ = "CeCILL-2.1"

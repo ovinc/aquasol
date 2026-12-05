@@ -22,12 +22,10 @@ from .dutcher import SufaceTension_Na2SO4_Dutcher_Base
 
 class SurfaceTension_Na2SO4_Dutcher(SufaceTension_Na2SO4_Dutcher_Base):
     """Already defined in dutcher module"""
+
     default = True
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-SurfaceTensionFormulas_Na2SO4 = (
-    SurfaceTension_Na2SO4_Dutcher,
-)
-
+SurfaceTensionFormulas_Na2SO4 = (SurfaceTension_Na2SO4_Dutcher,)

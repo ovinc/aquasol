@@ -6,7 +6,7 @@ from aquasol.solutions import water_activity, aw_to_conc, convert
 def pore_aw_from_drop_conc(
     drop_volume: float,
     pore_volume: float,
-    solute: str = 'NaCl',
+    solute: str = "NaCl",
     T: float = 25.0,
     density_source: str = None,
     **concentration,
@@ -36,9 +36,9 @@ def pore_aw_from_drop_conc(
     float
         Water activity a_w in the pore solution (0 < a_w <= 1).
     """
-    c_unit, = concentration.keys()
-    c_value, = concentration.values()
-    c_drop = convert(c_value, c_unit, 'c', T=T, solute=solute)
+    (c_unit,) = concentration.keys()
+    (c_value,) = concentration.values()
+    c_drop = convert(c_value, c_unit, "c", T=T, solute=solute)
     c_pore = c_drop * drop_volume / pore_volume
     return water_activity(solute=solute, T=T, c=c_pore, density_source=density_source)
 
@@ -47,8 +47,8 @@ def drop_conc_from_pore_aw(
     a: float,
     drop_volume: float,
     pore_volume: float,
-    out='m',
-    solute: str = 'NaCl',
+    out="m",
+    solute: str = "NaCl",
     T: float = 25.0,
     density_source: str = None,
 ) -> float:
@@ -76,6 +76,6 @@ def drop_conc_from_pore_aw(
     float
         Solute concentration in droplet.
     """
-    c_pore = aw_to_conc(a, solute=solute, T=T, out='c', density_source=density_source)
+    c_pore = aw_to_conc(a, solute=solute, T=T, out="c", density_source=density_source)
     c_drop = c_pore * pore_volume / drop_volume
-    return convert(c_drop, 'c', out, solute=solute, T=T, density_source=density_source)
+    return convert(c_drop, "c", out, solute=solute, T=T, density_source=density_source)

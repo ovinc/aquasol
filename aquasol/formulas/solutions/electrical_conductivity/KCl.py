@@ -40,7 +40,7 @@ def mc25_fmid(m):
     """Conductivity component FMID from McKee 2009"""
     a = 34.5286
     b = -2.25008
-    return a * np.exp(b * m**(1/2))
+    return a * np.exp(b * m ** (1 / 2))
 
 
 def mc25_fini(m):
@@ -168,6 +168,7 @@ def beta_b(T):
 
 # ------------------------------- ALL TOGETHER -------------------------------
 
+
 def mc_mc25(m, T):
     """MC / MC25"""
     return 1 + alpha(T) * fcon0 + (beta_a(T) + beta_b(T) * m) * sol50re(m)
@@ -177,16 +178,14 @@ def conductivity_KCl_McKee(m, T=25):
     return 0.1 * m * mc25(m) * mc_mc25(m, T)
 
 
-
 class ElectricalConductivity_KCl_McKee(SolutionFormula):
+    source = "McKee"
+    solute = "KCl"
 
-    source = 'McKee'
-    solute = 'KCl'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (0, 55)
 
-    concentration_unit = 'm'
+    concentration_unit = "m"
     concentration_range = (0, 5)
 
     default = True
@@ -198,6 +197,4 @@ class ElectricalConductivity_KCl_McKee(SolutionFormula):
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-ElectricalConductivity_KCl_Formulas = (
-    ElectricalConductivity_KCl_McKee,
-)
+ElectricalConductivity_KCl_Formulas = (ElectricalConductivity_KCl_McKee,)

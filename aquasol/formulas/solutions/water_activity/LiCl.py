@@ -31,16 +31,19 @@ from .lassin import WaterActivity_LiCl_BRGM_Model1, WaterActivity_LiCl_BRGM_Mode
 class WaterActivity_LiCl_Conde(WaterActivity_LiCl_Conde_Base):
     """Conde 2004; polynomial in mass fraction, inaccurate below ~1 mol/kg
     (a_w does not tend to 1 as w -> 0)."""
+
     pass
 
 
 class WaterActivity_LiCl_Patil(WaterActivity_LiCl_Patil_Base):
     """Already defined in patil module"""
+
     pass
 
 
 class WaterActivity_LiCl_Pitzer(WaterActivity_LiCl_Pitzer_Base):
     """Already defined in pitzer module"""
+
     pass
 
 
@@ -48,11 +51,13 @@ class WaterActivity_LiCl_BRGM_Model2(WaterActivity_LiCl_BRGM_Model2):
     """Lassin et al. 2015 model 2 (Pitzer + LiCl0(aq) association):
     valid 0-250 C, 0-40 mol/kg, exact Raoult limit at dilution,
     anchored at saturation (a_w ~ 0.11 at 25 C)."""
+
     default = True
 
 
 class WaterActivity_LiCl_BRGM_Model1(WaterActivity_LiCl_BRGM_Model1):
     """Lassin et al. 2015 model 1 (4-parameter Pitzer): valid 0-220 C, < 37 mol/kg."""
+
     default = False
 
 

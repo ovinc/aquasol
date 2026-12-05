@@ -30,28 +30,30 @@ from .crc_handbook import Solubility_NaCl_CRCHandbook_Base
 
 class Solubility_NaCl_Steiger(Solubility_NaCl_Steiger2008_Base):
     """Already defined in steiger module; default for NaCl anhydrous"""
+
     default = True
 
 
 class Solubility_NaCl_2H2O_Steiger(Solubility_NaCl_2H2O_Steiger2008_Base):
     """Already defined in steiger module; default for hydrohalite"""
+
     default = True
 
 
 class Solubility_NaCl_CRCHandbook(Solubility_NaCl_CRCHandbook_Base):
     """Already defined in CRC Handbook module"""
+
     pass
 
 
 class Solubility_NaCl_Sparrow(SaturatedSolutionFormula):
+    source = "Sparrow"
+    crystal = "NaCl"
 
-    source = 'Sparrow'
-    crystal = 'NaCl'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (0, 450)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
 
     coeffs = 0.2628, 62.75e-6, 1.084e-6
 
@@ -66,5 +68,5 @@ SolubilityFormulas_NaCl = (
     Solubility_NaCl_Steiger,
     Solubility_NaCl_2H2O_Steiger,
     Solubility_NaCl_CRCHandbook,
-    Solubility_NaCl_Sparrow
+    Solubility_NaCl_Sparrow,
 )

@@ -16,11 +16,10 @@ from .pitzer import ActivityCoefficient_LiBr_Pitzer_Base
 
 class ActivityCoefficient_LiBr_Pitzer(ActivityCoefficient_LiBr_Pitzer_Base):
     """Already defined in pitzer module"""
+
     default = True
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-ActivityCoefficientFormulas_LiBr = (
-    ActivityCoefficient_LiBr_Pitzer,
-)
+ActivityCoefficientFormulas_LiBr = (ActivityCoefficient_LiBr_Pitzer,)

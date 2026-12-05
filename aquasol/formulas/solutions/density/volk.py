@@ -32,6 +32,11 @@ def density_water_glycerol(w, T):
     Calculate the density (kg/m^3) of a glycerol-water solution based on mass fraction of glycerol and T.
     """
     A = 1.78e-6 * T**2 - 1.82e-4 * T + 1.41e-2
-    kappa = 1 + A * np.sin(w**1.31 * np.pi)**0.81
+    kappa = 1 + A * np.sin(w**1.31 * np.pi) ** 0.81
 
-    return kappa * (water_density(T) + w * (glycerol_density(T) - water_density(T)) / (w + (glycerol_density(T) / water_density(T)) * (1 - w))) # kg/m^3
+    return kappa * (
+        water_density(T)
+        + w
+        * (glycerol_density(T) - water_density(T))
+        / (w + (glycerol_density(T) / water_density(T)) * (1 - w))
+    )  # kg/m^3

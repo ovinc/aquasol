@@ -13,53 +13,51 @@ import numpy as np
 from ...general import SolutionFormula
 from .misc import density_pitzer
 
+
 class Density_Krumgalz_Base(SolutionFormula):
+    source = "Krumgalz"
 
-    source = 'Krumgalz'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (25, 25)
 
-    concentration_unit = 'm'
+    concentration_unit = "m"
 
     with_water_reference = True
 
     def calculate(self, m, T):
-        return density_pitzer(m, solute=self.solute, source='Krumgalz')
+        return density_pitzer(m, solute=self.solute, source="Krumgalz")
 
 
 class Density_CaCl2_Krumgalz_Base(Density_Krumgalz_Base):
-    solute = 'CaCl2'
+    solute = "CaCl2"
     concentration_range = (0, 7.7)
 
 
 class Density_KCl_Krumgalz_Base(Density_Krumgalz_Base):
-    solute = 'KCl'
+    solute = "KCl"
     concentration_range = (0, 4.7)
 
 
 class Density_KI_Krumgalz_Base(Density_Krumgalz_Base):
-    solute = 'KI'
+    solute = "KI"
     concentration_range = (0, 8.6)
 
 
 class Density_LiCl_Krumgalz_Base(Density_Krumgalz_Base):
-    solute = 'LiCl'
+    solute = "LiCl"
     concentration_range = (0, 19.6)
 
 
 class Density_MgCl2_Krumgalz_Base(Density_Krumgalz_Base):
-    solute = 'MgCl2'
+    solute = "MgCl2"
     concentration_range = (0, 5.8)
 
 
 class Density_Na2SO4_Krumgalz_Base(Density_Krumgalz_Base):
-    solute = 'Na2SO4'
+    solute = "Na2SO4"
     concentration_range = (0, 1.5)
 
 
 class Density_NaCl_Krumgalz_Base(Density_Krumgalz_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 14)
-
-

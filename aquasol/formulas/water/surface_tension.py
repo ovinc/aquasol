@@ -14,15 +14,15 @@ from ..general import WaterFormula
 class SurfaceTension_IAPWS(WaterFormula):
     """Water surface tension as a function of temperature, from IAPWS"""
 
-    source = 'IAPWS'
-    temperature_unit = 'K'
-    temperature_range = (248.15, Tc)   # Extrapolated range included
+    source = "IAPWS"
+    temperature_unit = "K"
+    temperature_range = (248.15, Tc)  # Extrapolated range included
     default = True
 
     coeffs = {
-        'B': 235.8e-3,
-        'b': -0.625,
-        'mu': 1.256,
+        "B": 235.8e-3,
+        "b": -0.625,
+        "mu": 1.256,
     }
 
     def calculate(self, T):
@@ -48,14 +48,12 @@ class SurfaceTension_IAPWS(WaterFormula):
         It also provides reasonably accurate values when extrapolated into the
         supercooled region, to temperatures as low as -25°C.
         """
-        tau = (1 - T / Tc)
+        tau = 1 - T / Tc
         B, b, mu = self.coeffs.values()
-        sigma = B * tau ** mu * (1 + b * tau)  # in N / m
+        sigma = B * tau**mu * (1 + b * tau)  # in N / m
         return sigma
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-SurfaceTensionFormulas = (
-    SurfaceTension_IAPWS,
-)
+SurfaceTensionFormulas = (SurfaceTension_IAPWS,)

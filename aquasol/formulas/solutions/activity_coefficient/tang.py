@@ -28,20 +28,19 @@ def ln_gamma_extended_debye_huckel(m, T, solute, coeffs):
     A, B, C, D, E, beta = coeffs
     I = ionic_strength(solute, m=m)
 
-    ln_gamma = - z1 * z2 * A * np.sqrt(I) / (1 + B * np.sqrt(I))
+    ln_gamma = -z1 * z2 * A * np.sqrt(I) / (1 + B * np.sqrt(I))
     ln_gamma += (beta * I) + (C * I**2) + (D * I**3) + (E * I**4)
 
     return ln_gamma
 
 
 class ActivityCoefficient_Tang_Base(SolutionFormula):
+    source = "Tang"
 
-    source = 'Tang'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (25, 25)
 
-    concentration_unit = 'm'
+    concentration_unit = "m"
 
     with_water_reference = False
 
@@ -52,34 +51,32 @@ class ActivityCoefficient_Tang_Base(SolutionFormula):
             solute=self.solute,
             coeffs=self.coeffs.values(),
         )
-        return 10**(log_g)
+        return 10 ** (log_g)
 
 
 class ActivityCoefficient_NaCl_Tang_Base(ActivityCoefficient_Tang_Base):
-
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (1e-9, 14)
 
     coeffs = {
-        'A': 0.5108,
-        'B': 1.37,
-        'C': 4.803e-3,
-        'D': -2.736e-4,
-        'E': 0,
-        'beta': 2.796e-2,
+        "A": 0.5108,
+        "B": 1.37,
+        "C": 4.803e-3,
+        "D": -2.736e-4,
+        "E": 0,
+        "beta": 2.796e-2,
     }
 
 
 class ActivityCoefficient_KCl_Tang_Base(ActivityCoefficient_Tang_Base):
-
-    solute = 'KCl'
+    solute = "KCl"
     concentration_range = (1e-9, 13)
 
     coeffs = {
-        'A': 0.5108,
-        'B': 1.35,
-        'C': 7.625e-3,
-        'D': -7.892e-4,
-        'E': 2.492e-5,
-        'beta': -9.842e-3,
+        "A": 0.5108,
+        "B": 1.35,
+        "C": 7.625e-3,
+        "D": -7.892e-4,
+        "E": 2.492e-5,
+        "beta": -9.842e-3,
     }

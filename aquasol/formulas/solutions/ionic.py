@@ -15,7 +15,7 @@ from ...constants import get_solute
 # ========================== INDIVIDUAL ION QUANTITIES =======================
 
 
-def ion_quantities(solute='NaCl', **concentration):
+def ion_quantities(solute="NaCl", **concentration):
     """Return quantities x, m, c but defined for each ion instead of considering
     the solute as a single species. Used in ionic strength calculations.
 
@@ -32,17 +32,21 @@ def ion_quantities(solute='NaCl', **concentration):
     ion_quantities('NaCl', m=5.3) or ion_quantities('NaCl', c=4.8)
     """
     if len(concentration) == 1:
-        param, = concentration.keys()  # param is the chosen parameter ('x', 'm' or 'c')
-        value, = concentration.values()  # corresponding value in the unit above
+        (param,) = (
+            concentration.keys()
+        )  # param is the chosen parameter ('x', 'm' or 'c')
+        (value,) = concentration.values()  # corresponding value in the unit above
     else:
-        raise ValueError('kwargs must have exactly one keyword argument for solute concentration.')
+        raise ValueError(
+            "kwargs must have exactly one keyword argument for solute concentration."
+        )
 
     value = format_input_type(value)  # allows for lists and tuples as inputs
 
     salt = get_solute(formula=solute)
     n1, n2 = salt.stoichiometry
 
-    if param == 'x':
+    if param == "x":
         x = value
         ntot = n1 + n2
         x_interm = x / (1 + x * (ntot - 1))  # just for calculation
@@ -50,7 +54,7 @@ def ion_quantities(solute='NaCl', **concentration):
         x2 = n2 * x_interm
         return x1, x2
 
-    elif param in ['m', 'c']:  # in this case, things are simply additive
+    elif param in ["m", "c"]:  # in this case, things are simply additive
         return n1 * value, n2 * value
 
     else:
@@ -60,7 +64,7 @@ def ion_quantities(solute='NaCl', **concentration):
 # =============================== IONIC STRENGTH =============================
 
 
-def ionic_strength(solute='NaCl', **concentration):
+def ionic_strength(solute="NaCl", **concentration):
     """Ionic strength in terms of mole fraction (x), molality (m) or molarity (c)
 
     ionic_strength('NaCl', x=0.1) returns the mole fraction ionic strength (Ix)
@@ -71,7 +75,7 @@ def ionic_strength(solute='NaCl', **concentration):
     mol / m^3 for 'c').
     """
     salt = get_solute(formula=solute)
-    z1, z2 =  salt.charges
+    z1, z2 = salt.charges
     y1, y2 = ion_quantities(solute, **concentration)
-    I_strength = 0.5 * (y1 * z1 ** 2 + y2 * z2 ** 2)
+    I_strength = 0.5 * (y1 * z1**2 + y2 * z2**2)
     return I_strength

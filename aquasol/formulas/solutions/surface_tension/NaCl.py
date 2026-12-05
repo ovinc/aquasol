@@ -30,19 +30,19 @@ from .misc import sigma_iapws
 
 class SurfaceTension_NaCl_Dutcher(SufaceTension_NaCl_Dutcher_Base):
     """Already defined in dutcher module"""
+
     default = True
 
 
 class SurfaceTension_NaCl_Steiger(SolutionFormula):
+    source = "Steiger"
+    solute = "NaCl"
 
-    source = 'Steiger'
-    solute = 'NaCl'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (-10, 50)
 
-    concentration_unit = 'm'
-    concentration_range = (0, 7)     # approx (up to saturation)
+    concentration_unit = "m"
+    concentration_range = (0, 7)  # approx (up to saturation)
 
     with_water_reference = True
 

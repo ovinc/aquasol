@@ -88,13 +88,12 @@ def viscosity_solution(m, T, coeffs):
 
 
 class Viscosity_MaoDuan_Base(SolutionFormula):
+    source = "Mao&Duan"
 
-    source = 'Mao&Duan'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (273, 623)
 
-    concentration_unit = 'm'
+    concentration_unit = "m"
     concentration_range = None  # DEFINE IN SUBCLASSES
 
     with_water_reference = True
@@ -106,15 +105,15 @@ class Viscosity_MaoDuan_Base(SolutionFormula):
 
 
 class Viscosity_MaoDuan_NaCl_Base(Viscosity_MaoDuan_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 6)
 
 
 class Viscosity_MaoDuan_LiCl_Base(Viscosity_MaoDuan_Base):
-    solute = 'LiCl'
+    solute = "LiCl"
     concentration_range = (0, 16.7)
 
 
 class Viscosity_MaoDuan_KCl_Base(Viscosity_MaoDuan_Base):
-    solute = 'KCl'
+    solute = "KCl"
     concentration_range = (0, 4.5)

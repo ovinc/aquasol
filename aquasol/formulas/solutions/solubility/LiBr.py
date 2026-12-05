@@ -17,16 +17,19 @@ from .duvall import Solubility_LiBr_3H2O_Duvall_Base
 
 class Solubility_LiBr_1H2O_Duvall(Solubility_LiBr_1H2O_Duvall_Base):
     """Default for monohydrate"""
+
     default = True
 
 
 class Solubility_LiBr_2H2O_Duvall(Solubility_LiBr_2H2O_Duvall_Base):
     """Default for monohydrate"""
+
     default = True
 
 
 class Solubility_LiBr_3H2O_Duvall(Solubility_LiBr_3H2O_Duvall_Base):
     """Default for monohydrate"""
+
     default = True
 
 

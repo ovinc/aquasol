@@ -31,12 +31,11 @@ from ..pitzer import PitzerActivity
 
 
 class Solubility_Steiger_Base(SaturatedSolutionFormula):
+    source = "Steiger 2008"
 
-    source = 'Steiger 2008'
+    concentration_unit = "m"
 
-    concentration_unit = 'm'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (0 + 273.15, 50 + 273.15)
 
     def _solubility_product(self, T):
@@ -53,7 +52,7 @@ class Solubility_Steiger_Base(SaturatedSolutionFormula):
         if self.crystal_hydration:
             nu_w = self.crystal_hydration
             a_w = pitz.water_activity(m=m)
-            K_w = a_w ** nu_w
+            K_w = a_w**nu_w
         else:
             K_w = 1
 
@@ -78,11 +77,11 @@ class Solubility_Steiger_Base(SaturatedSolutionFormula):
 
 
 class Solubility_NaCl_Steiger2008_Base(Solubility_Steiger_Base):
-    crystal = 'NaCl'
+    crystal = "NaCl"
 
 
 class Solubility_NaCl_2H2O_Steiger2008_Base(Solubility_Steiger_Base):
-    crystal = 'NaCl,2H2O'
+    crystal = "NaCl,2H2O"
     crystal_hydration = 2
 
     # Unsure of Tmin, but definitely its stability stops at 0.1°C
@@ -91,12 +90,14 @@ class Solubility_NaCl_2H2O_Steiger2008_Base(Solubility_Steiger_Base):
 
 class Solubility_Na2SO4_Steiger2008_Base(Solubility_Steiger_Base):
     """Thenardite"""
-    crystal = 'Na2SO4'
+
+    crystal = "Na2SO4"
 
 
 class Solubility_Na2SO4_10H2O_Steiger2008_Base(Solubility_Steiger_Base):
     """Mirabilite"""
-    crystal = 'Na2SO4,10H2O'
+
+    crystal = "Na2SO4,10H2O"
     crystal_hydration = 10
 
     # Mirabilite stable zone stops at 32.38°C
@@ -104,4 +105,4 @@ class Solubility_Na2SO4_10H2O_Steiger2008_Base(Solubility_Steiger_Base):
 
 
 class Solubility_KCl_Steiger2008_Base(Solubility_Steiger_Base):
-    crystal = 'KCl'
+    crystal = "KCl"

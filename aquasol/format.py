@@ -25,7 +25,7 @@ def check_units(units, allowed_units):
         if unit not in allowed_units:
             wrong_units.append(unit)
     if len(wrong_units) > 0:
-        raise ValueError(f'{wrong_units} not in allowed units {allowed_units}')
+        raise ValueError(f"{wrong_units} not in allowed units {allowed_units}")
 
 
 def format_input_type(value):
@@ -93,19 +93,19 @@ def format_temperature(T, unit_in, unit_out):
     numpy.ndarray or float
         Converted temperature value(s).
     """
-    allowed_units = 'C', 'K'
+    allowed_units = "C", "K"
     check_units([unit_in, unit_out], allowed_units)
 
     T = format_input_type(T)  # allows for lists and tuples as inputs
 
-    if unit_in == 'C':
+    if unit_in == "C":
         T_celsius = T
         T_kelvin = T + 273.15
     else:
         T_celsius = T - 273.15
         T_kelvin = T
 
-    if unit_out == 'C':
+    if unit_out == "C":
         return T_celsius
     else:
         return T_kelvin
@@ -138,18 +138,20 @@ def format_concentration(concentration, unit_out, solute, converter, density_sou
     array if input is tuple, list, etc., is done by the converter.
     """
     if len(concentration) > 1:
-        raise ValueError('concentration must have a single keyword argument')
+        raise ValueError("concentration must have a single keyword argument")
 
     if len(concentration) == 0:
-        raise ValueError(f'Concentration of {solute} not provided.')
+        raise ValueError(f"Concentration of {solute} not provided.")
 
-    (unit_in, value), = concentration.items()
+    ((unit_in, value),) = concentration.items()
 
-    kwargs = {'value': value, 'unit1': unit_in, 'unit2': unit_out, 'solute': solute}
+    kwargs = {"value": value, "unit1": unit_in, "unit2": unit_out, "solute": solute}
 
     try:
         conc = converter(**kwargs, density_source=density_source)
-    except TypeError:  # if converter is basic_convert, does not accept density_source as argument
+    except (
+        TypeError
+    ):  # if converter is basic_convert, does not accept density_source as argument
         conc = converter(**kwargs)
 
     return conc
@@ -168,6 +170,7 @@ def make_array(function):
     callable
         Wrapped function that handles arrays.
     """
+
     @functools.wraps(function)  # to preserve function signature
     def wrapper(x, *args, **kwargs):
         try:
@@ -180,6 +183,7 @@ def make_array(function):
                 y = function(xi, *args, **kwargs)
                 result.append(y)
             return np.array(result)
+
     return wrapper
 
 
@@ -196,6 +200,7 @@ def make_array_method(method):
     callable
         Wrapped method that handles arrays.
     """
+
     @functools.wraps(method)  # to preserve method signature
     def wrapper(self, x, *args, **kwargs):
         try:
@@ -208,6 +213,7 @@ def make_array_method(method):
                 y = method(self, xi, *args, **kwargs)
                 result.append(y)
             return np.array(result)
+
     return wrapper
 
 
@@ -227,9 +233,9 @@ def make_array_args(function):
     callable
         Wrapped function that handles arrays in positional arguments.
     """
+
     @functools.wraps(function)  # to preserve function signature
     def wrapper(*args, **kwargs):
-
         for i, val in enumerate(args):
             try:
                 iter(val)
@@ -272,9 +278,9 @@ def make_array_kwargs(function):
     callable
         Wrapped function that handles arrays in keyword arguments.
     """
+
     @functools.wraps(function)  # to preserve function signature
     def wrapper(*args, **kwargs):
-
         for key, val in kwargs.items():
             try:
                 iter(val)

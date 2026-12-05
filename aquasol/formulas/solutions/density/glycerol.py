@@ -15,14 +15,13 @@ from .volk import density_water_glycerol, water_density
 
 
 class Density_Glycerol_Volk(SolutionFormula):
+    source = "Volk"
+    solute = "glycerol"
 
-    source = 'Volk'
-    solute = 'glycerol'
-
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (15, 30)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = (0, 1)
 
     with_water_reference = True
@@ -33,6 +32,4 @@ class Density_Glycerol_Volk(SolutionFormula):
         return rho_w, density_water_glycerol(w, T)
 
 
-Density_Glycerol_Formulas = (
-    Density_Glycerol_Volk,
-)
+Density_Glycerol_Formulas = (Density_Glycerol_Volk,)

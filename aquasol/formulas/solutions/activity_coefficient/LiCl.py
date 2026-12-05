@@ -28,6 +28,7 @@ from .pitzer import ActivityCoefficient_LiCl_Pitzer_Base
 
 class ActivityCoefficient_LiCl_Pitzer(ActivityCoefficient_LiCl_Pitzer_Base):
     """Already defined in pitzer module"""
+
     # not default anymore, Lassin below is
 
 
@@ -42,16 +43,16 @@ class ActivityCoefficient_LiCl_Lassin(SolutionFormula):
     (gamma^s = 54.41 at 298.15 K).
     """
 
-    source = 'Lassin'
-    solute = 'LiCl'
-    temperature_unit = 'C'
-    concentration_unit = 'm'
+    source = "Lassin"
+    solute = "LiCl"
+    temperature_unit = "C"
+    concentration_unit = "m"
 
     with_water_reference = False
 
     default = True
-    temperature_range = (0, 250)    # C
-    concentration_range = (0, 40)   # mol/kg
+    temperature_range = (0, 250)  # C
+    concentration_range = (0, 40)  # mol/kg
 
     @make_array_method
     def calculate(self, m, T):

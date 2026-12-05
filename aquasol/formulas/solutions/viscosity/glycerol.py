@@ -35,7 +35,7 @@ def viscosity_takamura(w, T):
     y = k0 * cm
     a = (1 - x) / (1 - ((y - 1) * x))
     e = -2.5 * cm / (2 - y)
-    mur = a ** e
+    mur = a**e
     return mu0, mu0 * mur
 
 
@@ -45,13 +45,13 @@ class Viscosity_Glycerol_Takamura(SolutionFormula):
     default = True
     with_water_reference = True
 
-    source = 'Takamura'
-    solute = 'glycerol'
+    source = "Takamura"
+    solute = "glycerol"
 
-    temperature_unit = 'C'
+    temperature_unit = "C"
     temperature_range = (20, 80)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = (0, 1)
 
     def calculate(self, w, T):
@@ -61,6 +61,4 @@ class Viscosity_Glycerol_Takamura(SolutionFormula):
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-ViscosityFormulas_Glycerol = (
-    Viscosity_Glycerol_Takamura,
-)
+ViscosityFormulas_Glycerol = (Viscosity_Glycerol_Takamura,)

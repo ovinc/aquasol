@@ -80,17 +80,19 @@ class Solubility_Lassin_Base(SaturatedSolutionFormula):
             i = np.nonzero(np.sign(f[:-1]) * np.sign(f[1:]) <= 0)[0]
             if len(i) > 0:
                 j = i[0]
-                return brentq(resid, grid[j], grid[j + 1],
-                              xtol=1e-12, rtol=1e-12)
+                return brentq(resid, grid[j], grid[j + 1], xtol=1e-12, rtol=1e-12)
 
-        raise ValueError(f"No solubility root found for {self.crystal} "
-                         f"at T = {T} C in [1e-9, 50] mol/kg")
+        raise ValueError(
+            f"No solubility root found for {self.crystal} "
+            f"at T = {T} C in [1e-9, 50] mol/kg"
+        )
 
 
 class Solubility_LiCl_2H2O_BRGM_Base(Solubility_Lassin_Base):
     """LiCl.2H2O(cr). Domain up to the meeting point with LiCl.H2O(cr) at
     19.78 C / 19.88 mol/kg as computed by this implementation (paper Table 4
     model 2: 20.94 C / 19.875 mol/kg; experimental: 19.4 C, Kirigintsev 1972)."""
+
     crystal = "LiCl,2H2O"
     crystal_hydration = 2
     temperature_range = (0, 19.78)
@@ -100,6 +102,7 @@ class Solubility_LiCl_H2O_BRGM_Base(Solubility_Lassin_Base):
     """LiCl.H2O(cr). Domain between the meeting points 19.78 C and 98.08 C
     as computed by this implementation (paper Table 4 model 2: 20.94 C and
     96.97 C; experimental: 19.4 C and 96.0 C, Kirigintsev 1972)."""
+
     crystal = "LiCl,H2O"
     crystal_hydration = 1
     temperature_range = (19.78, 98.08)
@@ -110,6 +113,7 @@ class Solubility_LiCl_BRGM_Base(Solubility_Lassin_Base):
     30.14 mol/kg as computed by this implementation (paper Table 4 model 2:
     96.97 C / 30.03 mol/kg; experimental: 96.0 C, Kirigintsev 1972), up to
     250 C."""
+
     crystal = "LiCl"
     crystal_hydration = 0
     temperature_range = (98.08, 250.0)

@@ -20,18 +20,18 @@ from ..lassin import aw_model1, aw_model2
 
 
 class WaterActivity_LiCl_BRGM_Base(SolutionFormula):
-
-    source = 'Lassin'
-    solute = 'LiCl'
-    temperature_unit = 'C'
-    concentration_unit = 'm'
+    source = "Lassin"
+    solute = "LiCl"
+    temperature_unit = "C"
+    concentration_unit = "m"
 
 
 class WaterActivity_LiCl_BRGM_Model1(WaterActivity_LiCl_BRGM_Base):
     """Fully dissociated 4-parameter Pitzer (Table 2 model 1, alpha2 = 1).
     Validity limited to T < 485 K and m < 37 mol/kg (paper conclusion)."""
-    temperature_range = (0, 220)     # C, Table 2 model 1 parameterization range
-    concentration_range = (0, 37)    # mol/kg (paper: fails above 37 M)
+
+    temperature_range = (0, 220)  # C, Table 2 model 1 parameterization range
+    concentration_range = (0, 37)  # mol/kg (paper: fails above 37 M)
 
     @make_array_method
     def calculate(self, m, T):
@@ -40,8 +40,9 @@ class WaterActivity_LiCl_BRGM_Model1(WaterActivity_LiCl_BRGM_Base):
 
 class WaterActivity_LiCl_BRGM_Model2(WaterActivity_LiCl_BRGM_Base):
     """3 Pitzer parameters + LiCl0(aq) association (Table 2/3 model 2). Recommended."""
-    temperature_range = (0, 250)     # C, Table 2 model 2 parameterization range
-    concentration_range = (0, 40)    # mol/kg, up to and beyond saturation
+
+    temperature_range = (0, 250)  # C, Table 2 model 2 parameterization range
+    concentration_range = (0, 40)  # mol/kg, up to and beyond saturation
 
     @make_array_method
     def calculate(self, m, T):

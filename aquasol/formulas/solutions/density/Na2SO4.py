@@ -31,23 +31,24 @@ from .tang import Density_Na2SO4_Tang_Base
 
 class Density_Na2SO4_Tang(Density_Na2SO4_Tang_Base):
     """Already defined in Tang module, added as default here."""
+
     default = True
 
 
 class Density_Na2SO4_Krumgalz(Density_Na2SO4_Krumgalz_Base):
     """Already defined in Krumgalz module and not default here"""
+
     pass
 
 
 class Density_Na2SO4_Clegg(SolutionFormula):
+    source = "Clegg"
+    solute = "Na2SO4"
 
-    source = 'Clegg'
-    solute = 'Na2SO4'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (273.15, 348.15)  # 0°C to 75°C
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = (0.22, 1)
 
     with_water_reference = True

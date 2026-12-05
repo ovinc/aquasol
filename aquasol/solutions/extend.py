@@ -14,7 +14,9 @@ from .convert import convert
 from .properties import water_activity, solubility
 
 
-def osmotic_pressure(solute='NaCl', T=25, unit='C', source=None, density_source=None, **concentration):
+def osmotic_pressure(
+    solute="NaCl", T=25, unit="C", source=None, density_source=None, **concentration
+):
     """Return osmotic pressure of an aqueous solution at a given concentration.
 
     Basically the same as water_activity, but expressed as -RT/vm * log(a_w).
@@ -69,12 +71,14 @@ def osmotic_pressure(solute='NaCl', T=25, unit='C', source=None, density_source=
         density_source=density_source,
         **concentration,
     )
-    T_kelvin = format_temperature(T=T, unit_in=unit, unit_out='K')
-    pi = - R * T_kelvin / molar_volume(T=T_kelvin, unit='K') * np.log(a_w)
+    T_kelvin = format_temperature(T=T, unit_in=unit, unit_out="K")
+    pi = -R * T_kelvin / molar_volume(T=T_kelvin, unit="K") * np.log(a_w)
     return format_output_type(pi)
 
 
-def osmotic_coefficient(solute='NaCl', T=25, unit='C', source=None, density_source=None, **concentration):
+def osmotic_coefficient(
+    solute="NaCl", T=25, unit="C", source=None, density_source=None, **concentration
+):
     """Return osmotic coefficient (Φ) of an aqueous solution at a given concentration.
 
     Basically the same as water_activity, but expressed as Φ.
@@ -131,21 +135,21 @@ def osmotic_coefficient(solute='NaCl', T=25, unit='C', source=None, density_sour
     )
     m = format_concentration(
         concentration=concentration,
-        unit_out='m',
+        unit_out="m",
         solute=solute,
         converter=convert,
         density_source=density_source,
     )
     salt = get_solute(formula=solute)
     nu_mx = sum(salt.stoichiometry)
-    phi = - np.log(a_w) / (Mw * nu_mx * m)
+    phi = -np.log(a_w) / (Mw * nu_mx * m)
     return format_output_type(phi)
 
 
 def aw_saturated(
-    crystal='NaCl',
+    crystal="NaCl",
     T=25,
-    unit='C',
+    unit="C",
     activity_source=None,
     solubility_source=None,
 ):
@@ -186,7 +190,7 @@ def aw_saturated(
         T=T,
         unit=unit,
         source=solubility_source,
-        out='m',
+        out="m",
     )
 
     formula = solubility.get_formula(
@@ -204,7 +208,7 @@ def aw_saturated(
     return a_w
 
 
-def debye_length(solute='NaCl', T=25, unit='C', density_source=None, **concentration):
+def debye_length(solute="NaCl", T=25, unit="C", density_source=None, **concentration):
     """Return Debye length of an aqueous solution at a given concentration.
 
     NOTE: the dependence of water dielectric constant (epsilon) as a function
@@ -246,13 +250,13 @@ def debye_length(solute='NaCl', T=25, unit='C', density_source=None, **concentra
     """
     c = format_concentration(
         concentration=concentration,
-        unit_out='c',
+        unit_out="c",
         solute=solute,
         converter=convert,
         density_source=density_source,
     )
     Ic = ionic_strength(solute=solute, c=c)
     epsilon = epsilon0 * dielectric_constant(T=T, unit=unit)
-    T_kelvin = format_temperature(T=T, unit_in=unit, unit_out='K')
+    T_kelvin = format_temperature(T=T, unit_in=unit, unit_out="K")
     l_squared = epsilon * k * T_kelvin / (2 * e**2 * Ic * Na)
-    return l_squared**(1 / 2)
+    return l_squared ** (1 / 2)

@@ -1,6 +1,5 @@
 """Various tools to calculate solution densities using Clegg formulae."""
 
-
 import numpy as np
 
 from ....constants import Mw, molar_mass, get_solute
@@ -10,7 +9,9 @@ from ..pitzer import PitzerVolumetric
 
 
 Av = 1.8305  # From Archer & Wang 1990, in cm^3 kg^(1/2) mol^(-3/2)
-Avx = Av * (1 / Mw) ** (1/2)  # The 1000 factor from Clegg disappears here due to Mw being in SI
+Avx = Av * (1 / Mw) ** (
+    1 / 2
+)  # The 1000 factor from Clegg disappears here due to Mw being in SI
 rho_bold = 13  # bold rho parameter, not a density
 
 
@@ -20,51 +21,53 @@ rho_bold = 13  # bold rho parameter, not a density
 
 
 params_NaCl = {
-    'c1': 0.21532202E+01,  # This coefficient is WRONG in the paper's SI (indicated as E+02)
-    'c2': 0,
-    'c3': -0.66928951E+01,
-    'c4': 0.15530704E+03,
-    'c5': 0.12662763E+03,
-    'c6': -0.26841488E+03,  # COEFF w**(1.75) instead of w**(2.5)
-    'c7': 0,
-    'c8': 0,
-    'V_phi_infty': 16.62,
+    "c1": 0.21532202e01,  # This coefficient is WRONG in the paper's SI (indicated as E+02)
+    "c2": 0,
+    "c3": -0.66928951e01,
+    "c4": 0.15530704e03,
+    "c5": 0.12662763e03,
+    "c6": -0.26841488e03,  # COEFF w**(1.75) instead of w**(2.5)
+    "c7": 0,
+    "c8": 0,
+    "V_phi_infty": 16.62,
 }
 
 params_Na2SO4 = {
-    'c1': -0.99167549E+01,
-    'c2': 0.95929970E+02,
-    'c3': -0.11648247E+03,
-    'c4': 0.18800889E+03,
-    'c5': -0.21207426E+03,
-    'c6': 0,
-    'c7': 0.25016809E+03,
-    'c8': -0.15977556E+03,
-    'V_phi_infty': 11.78,
+    "c1": -0.99167549e01,
+    "c2": 0.95929970e02,
+    "c3": -0.11648247e03,
+    "c4": 0.18800889e03,
+    "c5": -0.21207426e03,
+    "c6": 0,
+    "c7": 0.25016809e03,
+    "c8": -0.15977556e03,
+    "V_phi_infty": 11.78,
 }
 
 params_all = {
-    'NaCl': params_NaCl,
-    'Na2SO4': params_Na2SO4,
+    "NaCl": params_NaCl,
+    "Na2SO4": params_Na2SO4,
 }
 
 
-def apparent_molar_volume_25(w, solute='NaCl'):
+def apparent_molar_volume_25(w, solute="NaCl"):
     """Apparent molar volume in m^3 / mol at 25°C"""
 
-    powers = {'c1': 0.5,
-              'c2': 0.75,
-              'c3': 1,
-              'c4': 1.5,
-              'c5': 2,
-              'c6': 2.5,
-              'c7': 3,
-              'c8': 3.5}
+    powers = {
+        "c1": 0.5,
+        "c2": 0.75,
+        "c3": 1,
+        "c4": 1.5,
+        "c5": 2,
+        "c6": 2.5,
+        "c7": 3,
+        "c8": 3.5,
+    }
 
     params = params_all[solute]
 
-    if solute == 'NaCl':
-        powers['c6'] = 1.75
+    if solute == "NaCl":
+        powers["c6"] = 1.75
 
     salt = get_solute(formula=solute)
     z_m, z_x = tuple(abs(z) for z in salt.charges)
@@ -77,16 +80,18 @@ def apparent_molar_volume_25(w, solute='NaCl'):
     x = (w / M) / (w / M + (1 - w) / Mw)
     Ix = ionic_strength(solute, x=x)
 
-    V_phi = params['V_phi_infty']
-    V_phi += nu_mx * z_m * z_x * Avx / (2 * rho_bold) * np.log(1 + rho_bold * np.sqrt(Ix))
+    V_phi = params["V_phi_infty"]
+    V_phi += (
+        nu_mx * z_m * z_x * Avx / (2 * rho_bold) * np.log(1 + rho_bold * np.sqrt(Ix))
+    )
 
     for coeff, power in powers.items():
-        V_phi += params[coeff] * w ** power
+        V_phi += params[coeff] * w**power
 
     return V_phi * 1e-6  # conversion cm^3 to m^3
 
 
-def density_25(w, solute='NaCl'):
+def density_25(w, solute="NaCl"):
     """Density at 25°C in kg / m^3"""
 
     M = molar_mass(solute)
@@ -121,14 +126,14 @@ def q2(w):
 def density_NaCl(w, T):
     """T in Kelvins (K)"""
     Tr = 298.15
-    rho = density_25(w, solute='NaCl')
+    rho = density_25(w, solute="NaCl")
 
     # lines below are equivalent to this version displayed in the paper:
     # rho += (T - Tr) * (q1(w) - q2(w) * Tr) * 1e3
     # rho += q2(w) / 2 * (T**2 - Tr**2) * 1e3
 
     rho += q1(w) * (T - Tr) * 1e3  # 1e3 for conversion g/cm^3 --> kg / m^3
-    rho += q2(w) * (T - Tr)**2 / 2 * 1e3
+    rho += q2(w) * (T - Tr) ** 2 / 2 * 1e3
 
     return rho
 
@@ -154,7 +159,7 @@ def Q2(nu):
 def density_Na2SO4_high_conc(w, T):
     """Valid above weight fraction of 22%. T in Kelvins (K)"""
     Tr = 298.15
-    rho = density_25(w, solute='Na2SO4')
+    rho = density_25(w, solute="Na2SO4")
 
     nu = (1 - w) / 0.78
 
@@ -192,6 +197,7 @@ def _calculate_parameter(T, *coeffs):
     c0, c1, c2, c3 = coeffs
     return c0 + c1 / T + c2 * np.log(T) + c3 * T
 
+
 def density_Na2SO4_low_conc(m, T):
     """Density at 25°C in kg / m^3. T in Kelvins (K)"""
     beta0 = _calculate_parameter(T, *beta0_coeffs)
@@ -200,7 +206,7 @@ def density_Na2SO4_low_conc(m, T):
     v0 = v_phi_infty(T)
 
     pitz = PitzerVolumetric(
-        solute='Na2SO4',
+        solute="Na2SO4",
         T=T,
         R=Ratm,
         A_v=Av,
@@ -213,7 +219,7 @@ def density_Na2SO4_low_conc(m, T):
 
     v_phi = pitz.apparent_molar_volume(m=m) * 1e-6  # conversion cm^3 --> m^3
 
-    Ms = molar_mass('Na2SO4')
+    Ms = molar_mass("Na2SO4")
 
     density_atm = DensityAtm_IAPWS()
     rho_w = density_atm.calculate(T)

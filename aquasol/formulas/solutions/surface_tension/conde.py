@@ -43,19 +43,18 @@ def sigma_conde(w, T, coeffs):
     # surface tension of the solution
     t = T / Tc
     s1, s2, s3, s4, s5 = coeffs
-    r = 1 + s1 * w + s2 * w * t + s3 * w * t ** 2 + s4 * w ** 2 + s5 * w ** 3
+    r = 1 + s1 * w + s2 * w * t + s3 * w * t**2 + s4 * w**2 + s5 * w**3
 
     return sigma_w * r
 
 
 class SurfaceTension_Conde_Base(SolutionFormula):
+    source = "Conde"
 
-    source = 'Conde'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (273.15, 373.15)
 
-    concentration_unit = 'w'
+    concentration_unit = "w"
     concentration_range = (0, 0.45)
 
     with_water_reference = True
@@ -69,10 +68,10 @@ class SurfaceTension_Conde_Base(SolutionFormula):
 
 
 class SurfaceTension_CaCl2_Conde_Base(SurfaceTension_Conde_Base):
-    solute = 'CaCl2'
+    solute = "CaCl2"
     coeffs = [2.33067, -10.78779, 13.56611, 1.95017, -1.77990]
 
 
 class SurfaceTension_LiCl_Conde_Base(SurfaceTension_Conde_Base):
-    solute = 'LiCl'
+    solute = "LiCl"
     coeffs = [2.757115, -12.011299, 14.751818, 2.443204, -3.147739]

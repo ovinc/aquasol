@@ -43,15 +43,19 @@ from .steiger import WaterActivity_Na2SO4_Steiger2008_Base
 
 class WaterActivity_Na2SO4_Steiger2005(WaterActivity_Na2SO4_Steiger2005_Base):
     """Already defined in steiger module"""
+
     pass
 
 
 class WaterActivity_Na2SO4_Steiger2008(WaterActivity_Na2SO4_Steiger2008_Base):
     """Already defined in steiger module"""
+
     default = True
+
 
 class WaterActivity_Na2SO4_Clegg(WaterActivity_Na2SO4_Clegg_Base):
     """Already defined in clegg module"""
+
     pass
 
 

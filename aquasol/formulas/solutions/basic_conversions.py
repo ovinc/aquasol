@@ -23,12 +23,13 @@ from ...format import check_units
 # Define what solutes and units are acceptable for conversion
 
 
-allowed_units = ['x', 'w', 'm', 'r']
+allowed_units = ["x", "w", "m", "r"]
 
 
 # ========================= MAIN CONVERSION FUNCTION =========================
 
-def basic_convert(value, unit1, unit2, solute='NaCl'):
+
+def basic_convert(value, unit1, unit2, solute="NaCl"):
     """Convert between concentrations, molalities etc. for solutions.
 
     Parameters
@@ -60,57 +61,52 @@ def basic_convert(value, unit1, unit2, solute='NaCl'):
     check_units([unit1, unit2], allowed_units)
 
     # Get useful quantities related to solute --------------------------------
-    M = molar_mass(solute)         # molar mass of solute, kg/mol
+    M = molar_mass(solute)  # molar mass of solute, kg/mol
 
-    if unit1 == 'w':  # weight fraction to other quantities ------------------
-
+    if unit1 == "w":  # weight fraction to other quantities ------------------
         w = value
 
-        if unit2 == 'x':
+        if unit2 == "x":
             return (w / M) / (w / M + (1 - w) / Mw)
 
-        elif unit2 == 'm':
+        elif unit2 == "m":
             return w / ((1 - w) * M)
 
-        elif unit2 == 'r':
+        elif unit2 == "r":
             return w / (1 - w)
 
-    if unit1 == 'x':  # mole fraction to other quantities --------------------
-
+    if unit1 == "x":  # mole fraction to other quantities --------------------
         x = value
 
-        if unit2 == 'w':
+        if unit2 == "w":
             return x * M / (x * M + (1 - x) * Mw)
 
-        elif unit2 == 'm':
+        elif unit2 == "m":
             return 1 / Mw * x / (1 - x)
 
-        elif unit2 == 'r':
+        elif unit2 == "r":
             return M / Mw * x / (1 - x)
 
-    if unit1 == 'm':   # molality to other quantities ------------------------
-
+    if unit1 == "m":  # molality to other quantities ------------------------
         m = value
 
-        if unit2 == 'w':
-
+        if unit2 == "w":
             return m * M / (1 + m * M)
 
-        elif unit2 == 'x':
+        elif unit2 == "x":
             return m * Mw / (1 + Mw * m)
 
-        elif unit2 == 'r':
+        elif unit2 == "r":
             return M * m
 
-    if unit1 == 'r':  # mass ratio to other quantities --------------
-
+    if unit1 == "r":  # mass ratio to other quantities --------------
         z = value
 
-        if unit2 == 'w':
+        if unit2 == "w":
             return z / (1 + z)
 
-        elif unit2 == 'x':
+        elif unit2 == "x":
             return z / M / (z / M + 1 / Mw)
 
-        elif unit2 == 'm':
+        elif unit2 == "m":
             return z / M

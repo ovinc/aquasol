@@ -29,15 +29,15 @@ from ...water.density_atm import DensityAtm_IAPWS
 from .misc import relative_rho_conde
 from .krumgalz import Density_LiCl_Krumgalz_Base
 
+
 class Density_LiCl_Conde(SolutionFormula):
+    source = "Conde"
+    solute = "LiCl"
 
-    source = 'Conde'
-    solute = 'LiCl'
-
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (273.15, 373.15)
 
-    concentration_unit = 'r'
+    concentration_unit = "r"
     concentration_range = (0, 1.273)
 
     default = True
@@ -54,12 +54,10 @@ class Density_LiCl_Conde(SolutionFormula):
 
 class Density_LiCl_Krumgalz(Density_LiCl_Krumgalz_Base):
     """Already defined in Krumgalz module and not default here"""
+
     pass
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-Density_LiCl_Formulas = (
-    Density_LiCl_Conde,
-    Density_LiCl_Krumgalz
-)
+Density_LiCl_Formulas = (Density_LiCl_Conde, Density_LiCl_Krumgalz)

@@ -16,11 +16,10 @@ from ...general import SaturatedSolutionFormula
 
 
 class Solubility_CRCHandbook_Base(SaturatedSolutionFormula):
+    source = "CRC Handbook"
 
-    source = 'CRC Handbook'
-
-    concentration_unit = 'm'
-    temperature_unit = 'C'
+    concentration_unit = "m"
+    temperature_unit = "C"
 
     def calculate(self, T):
         a0, a1, a2 = self.coeffs
@@ -31,12 +30,12 @@ class Solubility_CRCHandbook_Base(SaturatedSolutionFormula):
 
 
 class Solubility_NaCl_CRCHandbook_Base(Solubility_CRCHandbook_Base):
-    crystal = 'NaCl'
+    crystal = "NaCl"
     temperature_range = (10, 40)
     coeffs = 6.09457143, 9.47619048e-4, 5.61904762e-5
 
 
 class Solubility_LiCl_CRCHandbook_Base(Solubility_CRCHandbook_Base):
-    crystal = 'LiCl'
+    crystal = "LiCl"
     temperature_range = (10, 25)
     coeffs = 19.13215, 5.87e-03, 1.05e-3

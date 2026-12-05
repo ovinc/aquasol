@@ -44,24 +44,24 @@ IAPWS, London, September 1994.
 
 # =========================== FUNDAMENTAL CONSTANTS ==========================
 
-k = 1.380_649e-23   # Boltzmann's constant [J / K]
-Na = 6.022_140_76e23    # Avogadro's constant [1/mol]
-e = 1.602_176_634e-19   # elementary charge [C]
-C = 299_792_458         # speed of light in vacuum [m/s]
+k = 1.380_649e-23  # Boltzmann's constant [J / K]
+Na = 6.022_140_76e23  # Avogadro's constant [1/mol]
+e = 1.602_176_634e-19  # elementary charge [C]
+C = 299_792_458  # speed of light in vacuum [m/s]
 
 # ============================= Other constants ==============================
 
 R = k * Na
-Patm = 101_325                   # atmospheric pressure [Pa]
-epsilon0 = 8.854_187_8128e-12    # electric permittivity in vacuum
-mu0 = 1.256_637_062_12e-6        # magnetic permeability in vacuum
+Patm = 101_325  # atmospheric pressure [Pa]
+epsilon0 = 8.854_187_8128e-12  # electric permittivity in vacuum
+mu0 = 1.256_637_062_12e-6  # magnetic permeability in vacuum
 
 # ============================== WATER PROPERTIES ============================
 
 Mw = 18.015268e-3  # molar mass in kg / mol
 Tc = 647.096  # critical temperature in K (IAPWS 2014)
 Pc = 22.064e6  # critical pressure in Pa (CRC Handbook & IAPWS)
-rhoc = 322    # critical density in kg/m^3 (CRC Handbook & IAPWS)
+rhoc = 322  # critical density in kg/m^3 (CRC Handbook & IAPWS)
 
 # =========================== SOLUTE/IONS PROPERTIES =========================
 
@@ -74,38 +74,38 @@ class Ion:
 
     def __init__(self, molecule, name, charge, molecular_weight):
         self.molecule = molecule  # e.g. 'Cl'
-        self.name = name          # e.g. 'chloride'
-        self.charge = charge      # e.g. -1
+        self.name = name  # e.g. 'chloride'
+        self.charge = charge  # e.g. -1
         self.molecular_weight = molecular_weight  # in Daltons
 
     @property
     def ion_type(self):
-        return 'cation' if self.charge > 0 else 'anion'
+        return "cation" if self.charge > 0 else "anion"
 
     def __repr__(self):
-        charge_str = ''
+        charge_str = ""
         if abs(self.charge) > 1:
-            charge_str += f'{abs(self.charge)}'
-        charge_str += ('+' if self.charge > 0 else '-')
-        return f'{self.name.capitalize()} {self.ion_type} {self.molecule}[{charge_str}]'
+            charge_str += f"{abs(self.charge)}"
+        charge_str += "+" if self.charge > 0 else "-"
+        return f"{self.name.capitalize()} {self.ion_type} {self.molecule}[{charge_str}]"
 
 
 cations = (
-    Ion('Al', name='aluminium', charge=3, molecular_weight=26.982),
-    Ion('Ca', name='calcium', charge=2, molecular_weight=40.078),
-    Ion('K', name='potassium', charge=1, molecular_weight=39.098),
-    Ion('Li', name='lithium', charge=1, molecular_weight=6.94),
-    Ion('Mg', name='magnesium', charge=2, molecular_weight=24.305),
-    Ion('Na', name='sodium', charge=1, molecular_weight=22.99),
+    Ion("Al", name="aluminium", charge=3, molecular_weight=26.982),
+    Ion("Ca", name="calcium", charge=2, molecular_weight=40.078),
+    Ion("K", name="potassium", charge=1, molecular_weight=39.098),
+    Ion("Li", name="lithium", charge=1, molecular_weight=6.94),
+    Ion("Mg", name="magnesium", charge=2, molecular_weight=24.305),
+    Ion("Na", name="sodium", charge=1, molecular_weight=22.99),
 )
 
 anions = (
-    Ion('Br', name='bromide', charge=-1, molecular_weight=79.904),
-    Ion('Cl', name='chloride', charge=-1, molecular_weight=35.453),
-    Ion('I', name='iodide', charge=-1, molecular_weight=126.904),
-    Ion('NO3', name='nitrate', charge=-1, molecular_weight=62.005),
-    Ion('SO3', name='sulfite', charge=-2, molecular_weight=80.063),
-    Ion('SO4', name='sulfate', charge=-2, molecular_weight=96.063),
+    Ion("Br", name="bromide", charge=-1, molecular_weight=79.904),
+    Ion("Cl", name="chloride", charge=-1, molecular_weight=35.453),
+    Ion("I", name="iodide", charge=-1, molecular_weight=126.904),
+    Ion("NO3", name="nitrate", charge=-1, molecular_weight=62.005),
+    Ion("SO3", name="sulfite", charge=-2, molecular_weight=80.063),
+    Ion("SO4", name="sulfate", charge=-2, molecular_weight=96.063),
 )
 
 CATIONS = {cation.name: cation for cation in cations}
@@ -114,11 +114,11 @@ ANIONS = {anion.name: anion for anion in anions}
 
 #  Solutes / salts -----------------------------------------------------------
 
-class Solute():
+
+class Solute:
     """Base class for solutes, including salts"""
 
     def __init__(self, formula, molar_mass):
-
         self.formula = formula
         self.molar_mass = molar_mass
 
@@ -133,15 +133,15 @@ class Salt(Solute):
         self.ions = self.cation, self.anion
         self.charges = tuple((ion.charge for ion in self.ions))
         self.stoichiometry = tuple(abs(ion.charge) for ion in reversed(self.ions))
-        self.molecular_weight = self._get_weight()      # in Daltons
+        self.molecular_weight = self._get_weight()  # in Daltons
 
         super().__init__(
             formula=self._get_formula(),
-            molar_mass=self.molecular_weight * 1e-3,    # in kg/mol
+            molar_mass=self.molecular_weight * 1e-3,  # in kg/mol
         )
 
     def _get_formula(self):
-        formula = ''
+        formula = ""
         for ion, coeff in zip(self.ions, self.stoichiometry):
             formula += ion.molecule
             if coeff > 1:
@@ -155,23 +155,23 @@ class Salt(Solute):
         return sum(ws)
 
     def __repr__(self):
-        return f'{self.cation.name.capitalize()} {self.anion.name} {self.formula}'
+        return f"{self.cation.name.capitalize()} {self.anion.name} {self.formula}"
 
 
 salts = (
-    Salt('aluminium', 'chloride'),
-    Salt('calcium', 'chloride'),
-    Salt('potassium', 'sulfate'),
-    Salt('potassium', 'chloride'),
-    Salt('potassium', 'iodide'),
-    Salt('potassium', 'nitrate'),
-    Salt('lithium', 'bromide'),
-    Salt('lithium', 'chloride'),
-    Salt('magnesium', 'chloride'),
-    Salt('magnesium', 'sulfate'),
-    Salt('sodium', 'sulfate'),
-    Salt('sodium', 'chloride'),
-    Salt('sodium', 'nitrate'),
+    Salt("aluminium", "chloride"),
+    Salt("calcium", "chloride"),
+    Salt("potassium", "sulfate"),
+    Salt("potassium", "chloride"),
+    Salt("potassium", "iodide"),
+    Salt("potassium", "nitrate"),
+    Salt("lithium", "bromide"),
+    Salt("lithium", "chloride"),
+    Salt("magnesium", "chloride"),
+    Salt("magnesium", "sulfate"),
+    Salt("sodium", "sulfate"),
+    Salt("sodium", "chloride"),
+    Salt("sodium", "nitrate"),
 )
 
 SALTS = {salt.formula: salt for salt in salts}
@@ -181,12 +181,10 @@ class NeutralSolute(Solute):
     """Representation of neutral solute and its characteristics"""
 
     def __repr__(self) -> str:
-        return f'Neutral solute: {self.formula.capitalize()}'
+        return f"Neutral solute: {self.formula.capitalize()}"
 
 
-neutral_solutes = (
-    NeutralSolute(formula='glycerol', molar_mass=92.0938e-3),
-)
+neutral_solutes = (NeutralSolute(formula="glycerol", molar_mass=92.0938e-3),)
 
 NEUTRAL_SOLUTES = {solute.formula: solute for solute in neutral_solutes}
 
@@ -194,7 +192,10 @@ NEUTRAL_SOLUTES = {solute.formula: solute for solute in neutral_solutes}
 # Useful constants and functions ---------------------------------------------
 
 
-SOLUTES = {**SALTS, **NEUTRAL_SOLUTES}  # more solutes (possibly non-salts) can be added later
+SOLUTES = {
+    **SALTS,
+    **NEUTRAL_SOLUTES,
+}  # more solutes (possibly non-salts) can be added later
 
 
 def get_solute(formula):
@@ -202,7 +203,7 @@ def get_solute(formula):
     try:
         return SOLUTES[formula]
     except KeyError:
-        raise ValueError(f'{formula} not in available solutes: {list(SOLUTES)}')
+        raise ValueError(f"{formula} not in available solutes: {list(SOLUTES)}")
 
 
 def molar_mass(formula):

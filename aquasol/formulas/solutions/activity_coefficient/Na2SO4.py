@@ -28,13 +28,19 @@ from .steiger import ActivityCoefficient_Na2SO4_Steiger2005_Base
 from .steiger import ActivityCoefficient_Na2SO4_Steiger2008_Base
 
 
-class ActivityCoefficient_Na2SO4_Steiger2005(ActivityCoefficient_Na2SO4_Steiger2005_Base):
+class ActivityCoefficient_Na2SO4_Steiger2005(
+    ActivityCoefficient_Na2SO4_Steiger2005_Base
+):
     """Already defined in steiger module"""
+
     pass
 
 
-class ActivityCoefficient_Na2SO4_Steiger2008(ActivityCoefficient_Na2SO4_Steiger2008_Base):
+class ActivityCoefficient_Na2SO4_Steiger2008(
+    ActivityCoefficient_Na2SO4_Steiger2008_Base
+):
     """Already defined in steiger module"""
+
     default = True
 
 

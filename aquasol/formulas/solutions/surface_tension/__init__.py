@@ -8,10 +8,10 @@ from .Na2SO4 import SurfaceTensionFormulas_Na2SO4
 from .NaCl import SurfaceTensionFormulas_NaCl
 
 SurfaceTensionFormulas = (
-    SurfaceTensionFormulas_CaCl2 +
-    SurfaceTensionFormulas_KCl +
-    SurfaceTensionFormulas_LiCl +
-    SurfaceTensionFormulas_MgCl2 +
-    SurfaceTensionFormulas_Na2SO4 +
-    SurfaceTensionFormulas_NaCl
+    SurfaceTensionFormulas_CaCl2
+    + SurfaceTensionFormulas_KCl
+    + SurfaceTensionFormulas_LiCl
+    + SurfaceTensionFormulas_MgCl2
+    + SurfaceTensionFormulas_Na2SO4
+    + SurfaceTensionFormulas_NaCl
 )

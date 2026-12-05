@@ -10,16 +10,19 @@ from .tang import Density_KCl_Tang_Base
 
 class Density_KCl_AlGhafri(Density_KCl_AlGhafri_Base):
     """Already defined in Al Ghafri module"""
+
     default = True
 
 
 class Density_KCl_Krumgalz(Density_KCl_Krumgalz_Base):
     """Already defined in Krumgalz module and not default here"""
+
     pass
 
 
 class Density_KCl_Tang(Density_KCl_Tang_Base):
     """Already defined in Tang module and not default here"""
+
     pass
 
 

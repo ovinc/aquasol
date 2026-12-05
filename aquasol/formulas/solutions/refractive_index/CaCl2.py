@@ -23,11 +23,10 @@ from .tan import RefractiveIndex_CaCl2_Tan_Base
 
 class RefractiveIndex_CaCl2_Tan(RefractiveIndex_CaCl2_Tan_Base):
     """Already defined in tan module"""
+
     default = True
 
 
 # ============================= WRAP-UP FORMULAS =============================
 
-RefractiveIndexFormulas_CaCl2 = (
-    RefractiveIndex_CaCl2_Tan,
-)
+RefractiveIndexFormulas_CaCl2 = (RefractiveIndex_CaCl2_Tan,)

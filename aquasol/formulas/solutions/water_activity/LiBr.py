@@ -16,13 +16,14 @@ from .pitzer import WaterActivity_LiBr_Pitzer_Base
 
 class WaterActivity_LiBr_Patil(WaterActivity_LiBr_Patil_Base):
     """Already defined in pitzer module"""
+
     default = True
 
 
 class WaterActivity_LiBr_Pitzer(WaterActivity_LiBr_Pitzer_Base):
     """Already defined in pitzer module"""
-    pass
 
+    pass
 
 
 # ========================== WRAP-UP OF FORMULAS =============================

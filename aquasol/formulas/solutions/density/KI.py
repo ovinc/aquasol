@@ -31,10 +31,13 @@ from .krumgalz import Density_KI_Krumgalz_Base
 
 class Density_KI_AlGhafri(Density_KI_AlGhafri_Base):
     """Already defined in Al Ghafri module"""
+
     default = True
+
 
 class Density_KI_Krumgalz(Density_KI_Krumgalz_Base):
     """Already defined in Krumgalz module and not default here"""
+
     pass
 
 

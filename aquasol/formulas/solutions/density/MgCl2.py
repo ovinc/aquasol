@@ -31,17 +31,19 @@ from .krumgalz import Density_MgCl2_Krumgalz_Base
 
 class Density_MgCl2_AlGhafri(Density_MgCl2_AlGhafri_Base):
     """Already defined in Al Ghafri module"""
+
     default = True
 
 
 class Density_MgCl2_Krumgalz(Density_MgCl2_Krumgalz_Base):
     """Already defined in Krumgalz module and not default here"""
+
     pass
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-Density_MgCl2_Formulas =(
+Density_MgCl2_Formulas = (
     Density_MgCl2_AlGhafri,
     Density_MgCl2_Krumgalz,
 )

@@ -10,7 +10,7 @@ from ..format import format_temperature, format_output_type
 from ..humidity import format_humidity
 
 
-def dewpoint(unit='C', T=None, source=None, **humidity):
+def dewpoint(unit="C", T=None, source=None, **humidity):
     """Invert vapor_pressure() to calculate dew point at a given humidity.
 
     Parameters
@@ -57,7 +57,7 @@ def dewpoint(unit='C', T=None, source=None, **humidity):
         unit=unit,
         T=T,
         source=source,
-        out='p',
+        out="p",
         **humidity,
     )
     source = vapor_pressure.get_source(source=source)

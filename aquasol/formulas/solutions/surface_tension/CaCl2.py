@@ -27,11 +27,13 @@ from .conde import SurfaceTension_CaCl2_Conde_Base
 
 class SurfaceTension_CaCl2_Dutcher(SufaceTension_CaCl2_Dutcher_Base):
     """Already defined in dutcher module"""
+
     default = True
 
 
 class SurfaceTension_CaCl2_Conde(SurfaceTension_CaCl2_Conde_Base):
     """Already defined in conde module"""
+
     pass
 
 

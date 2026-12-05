@@ -9,11 +9,11 @@ from .NaCl import WaterActivityFormulas_NaCl
 from .glycerol import WaterActivityFormulas_Glycerol
 
 WaterActivityFormulas = (
-    WaterActivityFormulas_CaCl2 +
-    WaterActivityFormulas_KCl +
-    WaterActivityFormulas_LiBr +
-    WaterActivityFormulas_LiCl +
-    WaterActivityFormulas_Na2SO4 +
-    WaterActivityFormulas_NaCl +
-    WaterActivityFormulas_Glycerol
+    WaterActivityFormulas_CaCl2
+    + WaterActivityFormulas_KCl
+    + WaterActivityFormulas_LiBr
+    + WaterActivityFormulas_LiCl
+    + WaterActivityFormulas_Na2SO4
+    + WaterActivityFormulas_NaCl
+    + WaterActivityFormulas_Glycerol
 )

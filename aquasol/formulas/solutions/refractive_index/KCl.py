@@ -9,11 +9,13 @@ from .tang import RefractiveIndex_KCl_Tang_Base
 
 class RefractiveIndex_KCl_Tan(RefractiveIndex_KCl_Tan_Base):
     """Already defined in tan module"""
+
     default = True
 
 
 class RefractiveIndex_KCl_Tang(RefractiveIndex_KCl_Tang_Base):
     """Already defined in tang module and not default here"""
+
     pass
 
 

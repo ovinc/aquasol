@@ -24,9 +24,8 @@ from ..general import WaterFormula
 
 
 class DensitySat_IAPWS(WaterFormula):
-
-    source = 'IAPWS'
-    temperature_unit = 'K'
+    source = "IAPWS"
+    temperature_unit = "K"
     temperature_range = (273.15, Tc)
     default = True
 
@@ -62,15 +61,21 @@ class DensitySat_IAPWS(WaterFormula):
         """
         c1, c2, c3, c4, c5, c6 = self.coeffs
         phi = 1 - T / Tc
-        rho = rhoc * (1 + c1 * phi**(1/3) + c2 * phi**(2/3) + c3 * phi**(5/3)
-                        + c4 * phi**(16/3) + c5 * phi**(43/3) + c6 * phi**(110/3))
+        rho = rhoc * (
+            1
+            + c1 * phi ** (1 / 3)
+            + c2 * phi ** (2 / 3)
+            + c3 * phi ** (5 / 3)
+            + c4 * phi ** (16 / 3)
+            + c5 * phi ** (43 / 3)
+            + c6 * phi ** (110 / 3)
+        )
         return rho
 
 
 class DensitySat_Conde(WaterFormula):
-
-    source = 'Conde'
-    temperature_unit = 'K'
+    source = "Conde"
+    temperature_unit = "K"
     temperature_range = (273.15, Tc)
 
     coeffs = [
@@ -102,14 +107,18 @@ class DensitySat_Conde(WaterFormula):
         """
         c1, c2, c3, c4, c5, c6 = self.coeffs
         phi = 1 - T / Tc
-        rho = rhoc * (1 + c1 * phi**(1/3) + c2 * phi**(2/3) + c3 * phi**(5/3)
-                        + c4 * phi**(16/3) + c5 * phi**(43/3) + c6 * phi**(110/3))
+        rho = rhoc * (
+            1
+            + c1 * phi ** (1 / 3)
+            + c2 * phi ** (2 / 3)
+            + c3 * phi ** (5 / 3)
+            + c4 * phi ** (16 / 3)
+            + c5 * phi ** (43 / 3)
+            + c6 * phi ** (110 / 3)
+        )
         return rho
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-DensitySatFormulas = (
-    DensitySat_IAPWS,
-    DensitySat_Conde
-)
+DensitySatFormulas = (DensitySat_IAPWS, DensitySat_Conde)

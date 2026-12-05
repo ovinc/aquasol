@@ -24,15 +24,15 @@ from .solutions import convert
 
 npts = 200
 
-TEMPERATURE_UNIT = 'C'
-CONCENTRATION_UNIT = 'w'
+TEMPERATURE_UNIT = "C"
+CONCENTRATION_UNIT = "w"
 
 LINESTYLES = [
-    '-',
-    '--',
-    '-.',
-    ':',
-    (5, (10, 3)),             # long dash with offset
+    "-",
+    "--",
+    "-.",
+    ":",
+    (5, (10, 3)),  # long dash with offset
     (0, (3, 1, 1, 1, 1, 1)),  # densely dashdotdotted
     (0, (3, 5, 1, 5, 1, 5)),  # dashdotdotted
 ]
@@ -44,7 +44,7 @@ LINESTYLES = [
 faxs = plt.subplots(2, 3)
 fig_w, ((ax_w_psat, ax_w_sigma, ax_w_rho), (ax_w_diff, ax_w_visc, ax_w_eps)) = faxs
 
-fig_w.suptitle('Water')
+fig_w.suptitle("Water")
 
 water_properties = (
     vapor_pressure,
@@ -72,7 +72,6 @@ def plot_all_sources(ppty, ax, norm=1):
         Normalization factor applied to the data (default 1).
     """
     for source, linestyle in zip(ppty.sources, LINESTYLES):
-
         formula = ppty.get_formula(source)
 
         tmin, tmax = formula.temperature_range
@@ -86,20 +85,20 @@ def plot_all_sources(ppty, ax, norm=1):
 
     ax.legend()
     ax.grid()
-    ax.set_xlabel(f'T ({TEMPERATURE_UNIT})')
-    ax.set_ylabel(f'{ppty.quantity.capitalize()} {ppty.unit}')
+    ax.set_xlabel(f"T ({TEMPERATURE_UNIT})")
+    ax.set_ylabel(f"{ppty.quantity.capitalize()} {ppty.unit}")
 
 
 # Plots
 plot_all_sources(vapor_pressure, ax_w_psat, norm=1e-3)
-ax_w_psat.set_ylabel('Vapor pressure [kPa]')
+ax_w_psat.set_ylabel("Vapor pressure [kPa]")
 
 plot_all_sources(sigma_w, ax_w_sigma, norm=1e3)
-ax_w_sigma.set_ylabel('Surface tension [mN/m]')
+ax_w_sigma.set_ylabel("Surface tension [mN/m]")
 
 plot_all_sources(density_sat, ax_w_rho)
 plot_all_sources(density_atm, ax_w_rho)
-ax_w_rho.set_ylabel('Density [kg / m^3]')
+ax_w_rho.set_ylabel("Density [kg / m^3]")
 
 plot_all_sources(diffusivity_in_air, ax_w_diff)
 plot_all_sources(viscosity_w, ax_w_visc)
@@ -119,26 +118,27 @@ solution_properties = (
 )
 
 COLORS = {
-    'NaCl': 'cornflowerblue',
-    'KCl': 'darkblue',
-    'LiBr': 'rebeccapurple',
-    'LiCl': 'lightblue',
-    'KI': 'darkgreen',
-    'MgCl2': 'gold',
-    'CaCl2': 'orange',
-    'Na2SO4': 'brown',
-    'glycerol': 'black',
+    "NaCl": "cornflowerblue",
+    "KCl": "darkblue",
+    "LiBr": "rebeccapurple",
+    "LiCl": "lightblue",
+    "KI": "darkgreen",
+    "MgCl2": "gold",
+    "CaCl2": "orange",
+    "Na2SO4": "brown",
+    "glycerol": "black",
 }
 
 
 # General plotting functions -------------------------------------------------
 
+
 def plot_all_sources_conc(
     ppty,
     solute,
     T=25,
-    unit='C',
-    ctype='m',
+    unit="C",
+    ctype="m",
     ax=None,
     norm=1,
     relative=False,
@@ -179,7 +179,7 @@ def plot_all_sources_conc(
         cunit = formula.concentration_unit
 
         # The 0.999... is to avoid rounding making data out of range
-        if source == 'Clegg' and ppty.quantity == 'density':
+        if source == "Clegg" and ppty.quantity == "density":
             c_max = cmax * 0.75
         else:
             c_max = cmax * 0.999
@@ -197,11 +197,11 @@ def plot_all_sources_conc(
         )
 
         kwargs = {
-            'solute': solute,
-            'T': T,
-            'unit': unit,
-            'source': source,
-            'relative': relative,
+            "solute": solute,
+            "T": T,
+            "unit": unit,
+            "source": source,
+            "relative": relative,
             ctype: cc,
         }
 
@@ -209,36 +209,36 @@ def plot_all_sources_conc(
 
         name = f"{solute}, {source} (T={T})"
 
-        plot_kwargs = {'label': name}
-        plot_kwargs['color'] = COLORS[solute] if color is None else color
-        plot_kwargs['ls'] = ls if linestyle is None else linestyle
+        plot_kwargs = {"label": name}
+        plot_kwargs["color"] = COLORS[solute] if color is None else color
+        plot_kwargs["ls"] = ls if linestyle is None else linestyle
 
         ax.plot(cc, data * norm, **plot_kwargs)
 
     if logy:
-        ax.set_yscale('log')
+        ax.set_yscale("log")
     ax.legend()
     ax.grid()
-    ax.set_xlabel(f'concentration ({ctype})')
+    ax.set_xlabel(f"concentration ({ctype})")
     if relative:
-        ax.set_ylabel(f'{ppty.quantity.capitalize()} relative to water [-]')
+        ax.set_ylabel(f"{ppty.quantity.capitalize()} relative to water [-]")
     else:
-        ax.set_ylabel(f'{ppty.quantity.capitalize()} {ppty.unit}')
+        ax.set_ylabel(f"{ppty.quantity.capitalize()} {ppty.unit}")
 
 
 for ppty in solution_properties:
     fig, ax = plt.subplots()
-    fig.suptitle('Solutions')
+    fig.suptitle("Solutions")
     for solute in ppty.solutes:
-        kwargs = {'ctype': CONCENTRATION_UNIT, 'ax': ax, 'norm': 1}
-        if ppty.quantity == 'viscosity':
-            kwargs.update({'relative': True})
-        if ppty.quantity in ('activity coefficient', 'viscosity'):
-            kwargs.update({'logy': True})
+        kwargs = {"ctype": CONCENTRATION_UNIT, "ax": ax, "norm": 1}
+        if ppty.quantity == "viscosity":
+            kwargs.update({"relative": True})
+        if ppty.quantity in ("activity coefficient", "viscosity"):
+            kwargs.update({"logy": True})
         plot_all_sources_conc(ppty, solute, **kwargs)
-        if ppty.quantity == 'electrical conductivity':
-            plot_all_sources_conc(ppty, solute, T=0, linestyle=':', **kwargs)
-            plot_all_sources_conc(ppty, solute, T=50, linestyle='--', **kwargs)
+        if ppty.quantity == "electrical conductivity":
+            plot_all_sources_conc(ppty, solute, T=0, linestyle=":", **kwargs)
+            plot_all_sources_conc(ppty, solute, T=50, linestyle="--", **kwargs)
     fig.tight_layout()
 
 
@@ -252,20 +252,20 @@ fig, ax = plt.subplots()
 T_KCl = np.linspace(0, 50)
 T_LiCl = np.linspace(10, 25)
 
-sol_KCl = solubility('KCl', T=T_KCl)
-sol_LiCl_handbook = solubility('LiCl', T=T_LiCl, source='CRC Handbook')
+sol_KCl = solubility("KCl", T=T_KCl)
+sol_LiCl_handbook = solubility("LiCl", T=T_LiCl, source="CRC Handbook")
 
-ax.plot(T_KCl, sol_KCl, '-', c=COLORS['KCl'], label='KCl')
-ax.plot(T_LiCl, sol_LiCl_handbook, '--', c=COLORS['LiCl'], label='LiCl (CRC Handbook)')
+ax.plot(T_KCl, sol_KCl, "-", c=COLORS["KCl"], label="KCl")
+ax.plot(T_LiCl, sol_LiCl_handbook, "--", c=COLORS["LiCl"], label="LiCl (CRC Handbook)")
 
-crystals = 'LiCl,2H2O', 'LiCl,H2O', 'LiCl'
-symbols = ':', '-', ':'
+crystals = "LiCl,2H2O", "LiCl,H2O", "LiCl"
+symbols = ":", "-", ":"
 
 for crystal, symbol in zip(crystals, symbols):
-    Tmin, Tmax = solubility.formulas[crystal]['Lassin'].temperature_range
+    Tmin, Tmax = solubility.formulas[crystal]["Lassin"].temperature_range
     TT = np.linspace(Tmin, Tmax)
-    ss = solubility(crystal=crystal, T=TT, source='Lassin')
-    ax.plot(TT, ss, symbol, c=COLORS['LiCl'], label=f'{crystal} (Lassin)')
+    ss = solubility(crystal=crystal, T=TT, source="Lassin")
+    ax.plot(TT, ss, symbol, c=COLORS["LiCl"], label=f"{crystal} (Lassin)")
 
 
 # NaCl --------------
@@ -273,13 +273,13 @@ for crystal, symbol in zip(crystals, symbols):
 T_hydrohalite = np.linspace(-10, 0.1)
 T_halite = np.linspace(0.1, 50)
 
-sol_hydrohalite = solubility('NaCl,2H2O', T=T_hydrohalite)
-sol_halite = solubility('NaCl', T=T_halite)
+sol_hydrohalite = solubility("NaCl,2H2O", T=T_hydrohalite)
+sol_halite = solubility("NaCl", T=T_halite)
 
-c = COLORS['NaCl']
+c = COLORS["NaCl"]
 
-ax.plot(T_hydrohalite, sol_hydrohalite, '--', c=c, label='NaCl,2H2O (hydrohalite)')
-ax.plot(T_halite, sol_halite, '-', c=c, label='NaCl (halite)')
+ax.plot(T_hydrohalite, sol_hydrohalite, "--", c=c, label="NaCl,2H2O (hydrohalite)")
+ax.plot(T_halite, sol_halite, "-", c=c, label="NaCl (halite)")
 
 
 # Na2SO4 ----------
@@ -287,13 +287,13 @@ ax.plot(T_halite, sol_halite, '-', c=c, label='NaCl (halite)')
 T_mirabilite = np.linspace(0, 32.38)
 T_thenardite = np.linspace(0, 50)
 
-sol_mirabilite = solubility('Na2SO4,10H2O', T=T_mirabilite)
-sol_thenardite = solubility('Na2SO4', T=T_thenardite)
+sol_mirabilite = solubility("Na2SO4,10H2O", T=T_mirabilite)
+sol_thenardite = solubility("Na2SO4", T=T_thenardite)
 
-c = COLORS['Na2SO4']
+c = COLORS["Na2SO4"]
 
-ax.plot(T_mirabilite, sol_mirabilite, '--', c=c, label='Na2SO4,10H2O (mirabilite)')
-ax.plot(T_thenardite, sol_thenardite, '-', c=c, label='Na2SO4 (thenardite)')
+ax.plot(T_mirabilite, sol_mirabilite, "--", c=c, label="Na2SO4,10H2O (mirabilite)")
+ax.plot(T_thenardite, sol_thenardite, "-", c=c, label="Na2SO4 (thenardite)")
 
 
 # LiBr ------------
@@ -302,21 +302,21 @@ T3 = np.linspace(-25, 5.7)
 T2 = np.linspace(5.7, 34.6)
 T1 = np.linspace(34.6, 50)
 
-sol1 = solubility('LiBr,H2O', T=T1)
-sol2 = solubility('LiBr,2H2O', T=T2)
-sol3 = solubility('LiBr,3H2O', T=T3)
+sol1 = solubility("LiBr,H2O", T=T1)
+sol2 = solubility("LiBr,2H2O", T=T2)
+sol3 = solubility("LiBr,3H2O", T=T3)
 
-c = COLORS['LiBr']
+c = COLORS["LiBr"]
 
-ax.plot(T1, sol1, '--', c=c, label='LiBr,H2O')
-ax.plot(T2, sol2, '-', c=c, label='LiBr,2H2O')
-ax.plot(T3, sol3, ':', c=c, label='LiBr,3H2O')
+ax.plot(T1, sol1, "--", c=c, label="LiBr,H2O")
+ax.plot(T2, sol2, "-", c=c, label="LiBr,2H2O")
+ax.plot(T3, sol3, ":", c=c, label="LiBr,3H2O")
 
 
 # -----------------
 
-ax.set_xlabel('T (°C)')
-ax.set_ylabel('$m_\mathrm{sat}$ [mol/kg]')
+ax.set_xlabel("T (°C)")
+ax.set_ylabel("$m_\mathrm{sat}$ [mol/kg]")
 ax.set_xlim(-10, 50)
 ax.grid()
 ax.legend()

@@ -18,10 +18,9 @@ from ...general import SaturatedSolutionFormula
 
 
 class Solubility_Duvall_Base(SaturatedSolutionFormula):
-
-    source = 'Duvall'
-    concentration_unit = 'x'
-    temperature_unit = 'K'
+    source = "Duvall"
+    concentration_unit = "x"
+    temperature_unit = "K"
 
     def calculate(self, T):
         """Returns mole fraction of saturated solution"""
@@ -34,18 +33,18 @@ class Solubility_Duvall_Base(SaturatedSolutionFormula):
 
 
 class Solubility_LiBr_1H2O_Duvall_Base(Solubility_Duvall_Base):
-    crystal = 'LiBr,H2O'
+    crystal = "LiBr,H2O"
     temperature_range = tuple(273.15 + T for T in (34.6, 100))
     coeffs = -43.71368, 1858.62739, 6.366771  # sign error in paper last term
 
 
 class Solubility_LiBr_2H2O_Duvall_Base(Solubility_Duvall_Base):
-    crystal = 'LiBr,2H2O'
+    crystal = "LiBr,2H2O"
     temperature_range = tuple(273.15 + T for T in (5.7, 34.6))
     coeffs = -146.11879, 5671.38048, 22.078296
 
 
 class Solubility_LiBr_3H2O_Duvall_Base(Solubility_Duvall_Base):
-    crystal = 'LiBr,3H2O'
+    crystal = "LiBr,3H2O"
     temperature_range = tuple(273.15 + T for T in (-25, 5.7))  # lower bound approx
     coeffs = 377.41598, -16077.58765, -57.048733  # sign error in paper 2d term

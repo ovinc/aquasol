@@ -14,9 +14,8 @@ from ..general import WaterFormula
 
 
 class ViscosityAtm_IAPWS(WaterFormula):
-
-    source = 'IAPWS'
-    temperature_unit = 'K'
+    source = "IAPWS"
+    temperature_unit = "K"
     temperature_range = (253.15, 383.15)
     default = True
 
@@ -46,13 +45,11 @@ class ViscosityAtm_IAPWS(WaterFormula):
         mu_1 = 280.68 * t ** (-1.9)
         mu_2 = 511.45 * t ** (-7.7)
         mu_3 = 61.131 * t ** (-19.6)
-        mu_4 = .45903 * t ** (-40)
+        mu_4 = 0.45903 * t ** (-40)
 
         return (mu_1 + mu_2 + mu_3 + mu_4) * 1e-6
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-ViscosityAtmFormulas = (
-    ViscosityAtm_IAPWS,
-)
+ViscosityAtmFormulas = (ViscosityAtm_IAPWS,)

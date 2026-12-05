@@ -17,15 +17,14 @@ from ..general import WaterFormula
 
 
 class DiffusivityInAir_Massman(WaterFormula):
-
-    source = 'Massman'
-    temperature_unit = 'K'
+    source = "Massman"
+    temperature_unit = "K"
     temperature_range = (273.15, 373.15)
     default = True
 
-    coeffs = {'T0': 273.15}  # K
+    coeffs = {"T0": 273.15}  # K
 
-    def calculate(self,T):
+    def calculate(self, T):
         """Diffusivity of water vapor in air according to Massman 1998
 
         Input
@@ -47,16 +46,15 @@ class DiffusivityInAir_Massman(WaterFormula):
         -----
         - Valid between 273.15 K and 373.15 K (0 to 100°C)
         """
-        return (0.2178 * (T / self.coeffs['T0']) ** 1.81) * 1e-4
+        return (0.2178 * (T / self.coeffs["T0"]) ** 1.81) * 1e-4
 
 
 class DiffusivityInAir_MM72(WaterFormula):
-
-    source = 'MM72'
-    temperature_unit = 'K'
+    source = "MM72"
+    temperature_unit = "K"
     temperature_range = (273.15, 373.15)
 
-    coeffs = {'T0': 273.15}  # K
+    coeffs = {"T0": 273.15}  # K
 
     def calculate(self, T):
         """Diffusivity of water vapor in air according to Marrero & Mason (1972)
@@ -81,12 +79,9 @@ class DiffusivityInAir_MM72(WaterFormula):
         -----
         - Valid between 273.15 K and 373.15 K (0 to 100°C)
         """
-        return (0.209 * (T / self.coeffs['T0']) ** 2.072) * 1e-4
+        return (0.209 * (T / self.coeffs["T0"]) ** 2.072) * 1e-4
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-DiffusivityInAirFormulas = (
-    DiffusivityInAir_Massman,
-    DiffusivityInAir_MM72
-)
+DiffusivityInAirFormulas = (DiffusivityInAir_Massman, DiffusivityInAir_MM72)

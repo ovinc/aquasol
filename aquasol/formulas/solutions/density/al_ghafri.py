@@ -65,33 +65,33 @@ def rho_alghafri(m, T, P, a, b, c):
     rho_ref = rho_sat
 
     for i in range(1, 4):
-        rho_ref += a[i][0] * m**((i + 1) / 2)  # eq 9
+        rho_ref += a[i][0] * m ** ((i + 1) / 2)  # eq 9
 
     for i in range(1, 4):
         for j in range(1, 5):
-            rho_ref += a[i][j] * m**((i + 1) / 2) * (T / Tc)**((j + 1) / 2)
+            rho_ref += a[i][j] * m ** ((i + 1) / 2) * (T / Tc) ** ((j + 1) / 2)
 
     # Parameters of the Tammann-Tait equation --------------------------------
 
     B = 0
     for i in range(2):
         for j in range(4):
-            B += b[i][j] * m**i * (T / Tc)**j  # eq10
+            B += b[i][j] * m**i * (T / Tc) ** j  # eq10
     B *= 1e6
 
-    C = c[0] + c[1] * m + c[2] * m**(3 / 2)  # eq 11
+    C = c[0] + c[1] * m + c[2] * m ** (3 / 2)  # eq 11
 
     # Final calculation ------------------------------------------------------
 
-    rho = rho_ref * (1 - C * np.log((B + P) / (B + p_ref)))**(-1)  # eq 7
+    rho = rho_ref * (1 - C * np.log((B + P) / (B + p_ref))) ** (-1)  # eq 7
 
     return rho
 
 
 # ===================== Coefficients for different salts =====================
 
-def coeffs_CaCl2():
 
+def coeffs_CaCl2():
     a = np.zeros((4, 5))
     a[1, :] = [2546.760, -39884.946, 102056.957, -98403.334, 33976.048]
     a[2, :] = [-1362.157, 22785.572, -59216.108, 57894.824, -20222.898]
@@ -108,7 +108,6 @@ def coeffs_CaCl2():
 
 
 def coeffs_KCl():
-
     a = np.zeros((4, 5))
     a[1, :] = [2332.802, -39637.418, 104801.288, -104266.828, 37030.556]
     a[2, :] = [-1287.572, 23543.994, -63846.097, 65023.561, -23586.370]
@@ -125,7 +124,6 @@ def coeffs_KCl():
 
 
 def coeffs_KI():
-
     a = np.zeros((4, 5))
     a[1, :] = [8657.149, -94956.477, 167497.772, -74952.063, -8734.207]
     a[2, :] = [-14420.621, 137360.624, -184940.639, -11953.289, 79847.960]
@@ -142,7 +140,6 @@ def coeffs_KI():
 
 
 def coeffs_MgCl2():
-
     a = np.zeros((4, 5))
     a[1, :] = [2385.823, -38428.112, 99526.269, -97041.399, 33841.139]
     a[2, :] = [-1254.938, 21606.295, -56988.274, 56465.943, -19934.064]
@@ -159,7 +156,6 @@ def coeffs_MgCl2():
 
 
 def coeffs_NaCl():
-
     a = np.zeros((4, 5))
     a[1, :] = [2863.158, -46844.356, 120760.118, -116867.722, 40285.426]
     a[2, :] = [-2000.028, 34013.518, -88557.123, 86351.784, -29910.216]
@@ -181,12 +177,12 @@ def coeffs_NaCl():
 class Density_AlGhafri_Base(SolutionFormula):
     """Gathers all info common to all Al Ghafri Formulae"""
 
-    source = 'Al Ghafri'
+    source = "Al Ghafri"
 
-    temperature_unit = 'K'
+    temperature_unit = "K"
     temperature_range = (283.15, 473.15)
 
-    concentration_unit = 'm'
+    concentration_unit = "m"
 
     with_water_reference = True
 
@@ -200,30 +196,30 @@ class Density_AlGhafri_Base(SolutionFormula):
 
 
 class Density_CaCl2_AlGhafri_Base(Density_AlGhafri_Base):
-    solute = 'CaCl2'
+    solute = "CaCl2"
     concentration_range = (0, 6)
     coeffs = coeffs_CaCl2()
 
 
 class Density_KCl_AlGhafri_Base(Density_AlGhafri_Base):
-    solute = 'KCl'
+    solute = "KCl"
     concentration_range = (0, 4.5)
     coeffs = coeffs_KCl()
 
 
 class Density_KI_AlGhafri_Base(Density_AlGhafri_Base):
-    solute = 'KI'
+    solute = "KI"
     concentration_range = (0, 1.05)
     coeffs = coeffs_KI()
 
 
 class Density_MgCl2_AlGhafri_Base(Density_AlGhafri_Base):
-    solute = 'MgCl2'
+    solute = "MgCl2"
     concentration_range = (0, 5)
     coeffs = coeffs_MgCl2()
 
 
 class Density_NaCl_AlGhafri_Base(Density_AlGhafri_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 6)
     coeffs = coeffs_NaCl()

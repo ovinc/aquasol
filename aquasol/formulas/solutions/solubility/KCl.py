@@ -20,11 +20,10 @@ from .steiger import Solubility_KCl_Steiger2008_Base
 
 class Solubility_KCl_Steiger(Solubility_KCl_Steiger2008_Base):
     """Already defined in steiger module"""
+
     default = True
 
 
 # ============================= WRAP-UP FORMULAS =============================
 
-SolubilityFormulas_KCl = (
-    Solubility_KCl_Steiger,
-)
+SolubilityFormulas_KCl = (Solubility_KCl_Steiger,)

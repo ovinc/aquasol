@@ -17,18 +17,15 @@ chlorides: formulations for use in air conditioning equipment design.
 International Journal of Thermal Sciences 43, 367-382 (2004).
 """
 
-
 from .conde import SurfaceTension_LiCl_Conde_Base
 
 
 class SurfaceTension_LiCl_Conde(SurfaceTension_LiCl_Conde_Base):
     """Already defined in conde module"""
+
     default = True
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-SurfaceTensionFormulas_LiCl = (
-    SurfaceTension_LiCl_Conde,
-)
-
+SurfaceTensionFormulas_LiCl = (SurfaceTension_LiCl_Conde,)

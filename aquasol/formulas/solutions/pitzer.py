@@ -16,7 +16,7 @@ b = 1.2  # kg^1/2.mol^-1/2
 class PitzerBase:
     """Base class for Pitzer equations for water & solute activity, or volumetric."""
 
-    def __init__(self, T=298.15, solute='NaCl', R=None, **coeffs):
+    def __init__(self, T=298.15, solute="NaCl", R=None, **coeffs):
         """Init PitzerBase object.
 
         Input
@@ -59,7 +59,7 @@ class PitzerBase:
         Second Virial coefficients in units corresponding to input coeffs.
         """
         func = self.g if func is None else func
-        sqrtI = ionic_strength(self.solute, m=m)**(1 / 2)
+        sqrtI = ionic_strength(self.solute, m=m) ** (1 / 2)
         x1 = self.alpha1 * sqrtI
         x2 = self.alpha2 * sqrtI
         return self.beta0 + self.beta1 * func(x1) + self.beta2 * func(x2)
@@ -68,7 +68,7 @@ class PitzerBase:
 class PitzerVolumetric(PitzerBase):
     """Implementation of Pitzer Equations for volumetric properties"""
 
-    def __init__(self, T=298.15, solute='NaCl', R=None, **coeffs):
+    def __init__(self, T=298.15, solute="NaCl", R=None, **coeffs):
         """Init PitzerVolumertic object.
 
         Input
@@ -93,9 +93,11 @@ class PitzerVolumetric(PitzerBase):
 
         NOTE: second Virial coefficients Bv are in [kg·mol-1·MPa-1].
         """
-        coeffs['beta2'] = coeffs.get('beta2', 0)    # add default values
-        coeffs['alpha1'] = coeffs.get('alpha1', 2)  # (these alpha values do not work for 2:2 electrolytes)
-        coeffs['alpha2'] = coeffs.get('alpha2', 0)
+        coeffs["beta2"] = coeffs.get("beta2", 0)  # add default values
+        coeffs["alpha1"] = coeffs.get(
+            "alpha1", 2
+        )  # (these alpha values do not work for 2:2 electrolytes)
+        coeffs["alpha2"] = coeffs.get("alpha2", 0)
         super().__init__(T=T, solute=solute, R=R, **coeffs)
 
     def apparent_molar_volume(self, m):
@@ -115,11 +117,18 @@ class PitzerVolumetric(PitzerBase):
         T = self.T
         R = self.R
 
-        sqrtI = ionic_strength(self.solute, m=m)**(1 / 2)
+        sqrtI = ionic_strength(self.solute, m=m) ** (1 / 2)
 
         v0 = self.v_0
         v1 = self.nu_mx * self.z_m * self.z_x * Av / (2 * b) * np.log(1 + b * sqrtI)
-        v2 = 2 * R * T * self.nu_m * self.nu_x * (Bv * m + (self.nu_m * self.z_m * Cv) * m**2)
+        v2 = (
+            2
+            * R
+            * T
+            * self.nu_m
+            * self.nu_x
+            * (Bv * m + (self.nu_m * self.z_m * Cv) * m**2)
+        )
 
         return v0 + v1 + v2
 
@@ -127,7 +136,7 @@ class PitzerVolumetric(PitzerBase):
 class PitzerActivity(PitzerBase):
     """Implementation of Pitzer equations for activity (phi / gamma)"""
 
-    def __init__(self, T=298.15, solute='NaCl', **coeffs):
+    def __init__(self, T=298.15, solute="NaCl", **coeffs):
         """Init PitzerActivity object.
 
         Input
@@ -152,7 +161,7 @@ class PitzerActivity(PitzerBase):
         """
         p1 = self.z_m * self.z_x * f
         p2 = B * 2 * m * (self.nu_m * self.nu_x) / self.nu_mx
-        p3 = C * 2 * m**2 * (self.nu_m * self.nu_x)**(3 / 2) / self.nu_mx
+        p3 = C * 2 * m**2 * (self.nu_m * self.nu_x) ** (3 / 2) / self.nu_mx
         return p1 + p2 + p3
 
     @staticmethod
@@ -170,12 +179,12 @@ class PitzerActivity(PitzerBase):
 
     def f_phi(self, m):
         """Debye factor for osmotic coefficient"""
-        sqrtI = ionic_strength(self.solute, m=m)**(1 / 2)
+        sqrtI = ionic_strength(self.solute, m=m) ** (1 / 2)
         return -self.A_phi * sqrtI / (1 + b * sqrtI)
 
     def f_gamma(self, m):
         """Debye factor for activity coefficient"""
-        sqrtI = ionic_strength(self.solute, m=m)**(1 / 2)
+        sqrtI = ionic_strength(self.solute, m=m) ** (1 / 2)
         a1 = sqrtI / (1 + b * sqrtI)
         a2 = (2 / b) * np.log(1 + b * sqrtI)
         return -self.A_phi * (a1 + a2)
@@ -210,9 +219,9 @@ class PitzerActivity(PitzerBase):
 
         (cf e.g. Steiger 2005)
         """
-        prefactor = (self.nu_m ** self.nu_m) * (self.nu_x ** self.nu_x)
+        prefactor = (self.nu_m**self.nu_m) * (self.nu_x**self.nu_x)
         gamma = self.activity_coefficient(m=m)
-        return  prefactor * (gamma * m) ** self.nu_mx
+        return prefactor * (gamma * m) ** self.nu_mx
 
 
 class PitzerActivityOriginal(PitzerActivity):
@@ -221,7 +230,8 @@ class PitzerActivityOriginal(PitzerActivity):
     (but just alpha=alpha1=2 fixed, A_phi = 0.392 fixed
     and beta0, beta1, C_phi tabulated)
     """
-    def __init__(self, T=298.15, solute='NaCl', **coeffs):
+
+    def __init__(self, T=298.15, solute="NaCl", **coeffs):
         """Init PitzerActivity object.
 
         Input
@@ -232,8 +242,8 @@ class PitzerActivityOriginal(PitzerActivity):
         - beta0, beta1, 2d virial coefficient parameters
         - C_phi: third virial coefficient
         """
-        coeffs['A_phi'] = 0.392
-        coeffs['alpha1'] = 2
-        coeffs['alpha2'] = 0
-        coeffs['beta2'] = 0
+        coeffs["A_phi"] = 0.392
+        coeffs["alpha1"] = 2
+        coeffs["alpha2"] = 0
+        coeffs["beta2"] = 0
         super().__init__(T=T, solute=solute, **coeffs)

@@ -28,15 +28,14 @@ from ..pitzer import PitzerActivity
 
 
 steiger_coeffs = {
-    'Steiger 2005': coeffs_steiger2005_activity,
-    'Steiger 2008': coeffs_steiger2008_activity,
+    "Steiger 2005": coeffs_steiger2005_activity,
+    "Steiger 2008": coeffs_steiger2008_activity,
 }
 
 
 class WaterActivity_Steiger_Base(SolutionFormula):
-
-    temperature_unit = 'K'
-    concentration_unit = 'm'
+    temperature_unit = "K"
+    concentration_unit = "m"
 
     with_water_reference = False
 
@@ -50,17 +49,17 @@ class WaterActivity_Steiger_Base(SolutionFormula):
 
 
 class WaterActivity_Steiger2005_Base(WaterActivity_Steiger_Base):
-    source = 'Steiger 2005'
+    source = "Steiger 2005"
     temperature_range = (298.15, 298.15)
 
 
 class WaterActivity_NaCl_Steiger2005_Base(WaterActivity_Steiger2005_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 13.5)
 
 
 class WaterActivity_Na2SO4_Steiger2005_Base(WaterActivity_Steiger2005_Base):
-    solute = 'Na2SO4'
+    solute = "Na2SO4"
     concentration_range = (0, 12)
 
 
@@ -68,20 +67,20 @@ class WaterActivity_Na2SO4_Steiger2005_Base(WaterActivity_Steiger2005_Base):
 
 
 class WaterActivity_Steiger2008_Base(WaterActivity_Steiger_Base):
-    source = 'Steiger 2008'
+    source = "Steiger 2008"
     temperature_range = (273.15, 323.15)
 
 
 class WaterActivity_NaCl_Steiger2008_Base(WaterActivity_Steiger2008_Base):
-    solute = 'NaCl'
+    solute = "NaCl"
     concentration_range = (0, 15)
 
 
 class WaterActivity_Na2SO4_Steiger2008_Base(WaterActivity_Steiger2008_Base):
-    solute = 'Na2SO4'
+    solute = "Na2SO4"
     concentration_range = (0, 12)
 
 
 class WaterActivity_KCl_Steiger2008_Base(WaterActivity_Steiger2008_Base):
-    solute = 'KCl'
+    solute = "KCl"
     concentration_range = (0, 15)  # NOT SURE (see above)

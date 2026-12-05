@@ -21,11 +21,13 @@ from .steiger import Solubility_Na2SO4_10H2O_Steiger2008_Base
 
 class Solubility_Na2SO4_Steiger(Solubility_Na2SO4_Steiger2008_Base):
     """Already defined in steiger module. Default formula for thenardite."""
+
     default = True
 
 
 class Solubility_Na2SO4_10H2O_Steiger(Solubility_Na2SO4_10H2O_Steiger2008_Base):
     """Already defined in steiger module. Default formula for mirabilite"""
+
     default = True
 
 

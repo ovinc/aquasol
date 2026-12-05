@@ -111,8 +111,9 @@ def _fk(x):
     """g(x) = 2(1-(1+x)e^-x)/x^2, kernel for B^gamma; limit 1 at x=0."""
     x = np.asarray(x, dtype=float)
     with np.errstate(invalid="ignore", divide="ignore"):
-        g = np.where(np.abs(x) < 1e-8, 1.0 - x / 3.0,
-                     2.0 * (1.0 - (1.0 + x) * np.exp(-x)) / x**2)
+        g = np.where(
+            np.abs(x) < 1e-8, 1.0 - x / 3.0, 2.0 * (1.0 - (1.0 + x) * np.exp(-x)) / x**2
+        )
     return g.item() if g.ndim == 0 else g
 
 
@@ -120,9 +121,11 @@ def _gprime(x):
     """dg/dx for g = _fk; limit -2/3 at x=0 (series -2/3 + x/2 - x^2/5)."""
     x = np.asarray(x, dtype=float)
     with np.errstate(invalid="ignore", divide="ignore"):
-        gp = np.where(np.abs(x) < 1e-8, -2.0 / 3.0 + x / 2.0 - x**2 / 5.0,
-                      2.0 * np.exp(-x) / x
-                      - 4.0 * (1.0 - (1.0 + x) * np.exp(-x)) / x**3)
+        gp = np.where(
+            np.abs(x) < 1e-8,
+            -2.0 / 3.0 + x / 2.0 - x**2 / 5.0,
+            2.0 * np.exp(-x) / x - 4.0 * (1.0 - (1.0 + x) * np.exp(-x)) / x**3,
+        )
     return gp.item() if gp.ndim == 0 else gp
 
 
@@ -142,16 +145,16 @@ def phi_model1(m, T):
     p = _p(M1, T)
     s = np.sqrt(m)
     Bphi = p["b0"] + p["b1"] * np.exp(-ALPHA1 * s) + p["b2"] * np.exp(-ALPHA2 * s)
-    return 1 + (-A_phi(T) * m**1.5 / (1 + B * s)
-                + m**2 * (Bphi + m * p["c"])) / m
+    return 1 + (-A_phi(T) * m**1.5 / (1 + B * s) + m**2 * (Bphi + m * p["c"])) / m
 
 
 def aw_model1(m, T):
     """Water activity, model 1: ln a_w = -nu m Mw phi, nu = 2.
     m in mol/kg, T in K."""
     m_arr = np.atleast_1d(np.asarray(m, dtype=float))
-    out = np.array([1.0 if mi <= 0 else np.exp(-2 * mi * Mw * phi_model1(mi, T))
-                    for mi in m_arr])
+    out = np.array(
+        [1.0 if mi <= 0 else np.exp(-2 * mi * Mw * phi_model1(mi, T)) for mi in m_arr]
+    )
     return out[0] if np.asarray(m).ndim == 0 else out
 
 
@@ -169,10 +172,10 @@ def ln_gamma_pm(m_s, T, p=None):
         p = _p(M2, T)
     s = np.sqrt(m_s)
     x = ALPHA1 * s
-    b = p["b0"] + p["b1"] * _fk(x)                       # B(I)
-    bp = p["b1"] * _gprime(x) * ALPHA1 / (2 * s)          # dB/dI
+    b = p["b0"] + p["b1"] * _fk(x)  # B(I)
+    bp = p["b1"] * _gprime(x) * ALPHA1 / (2 * s)  # dB/dI
     F = -A_phi(T) * (s / (1 + B * s) + (2 / B) * np.log(1 + B * s))
-    F += m_s**2 * bp                                      # I^2 * B' term
+    F += m_s**2 * bp  # I^2 * B' term
     return F + 2 * m_s * b + 1.5 * m_s**2 * p["c"]
 
 
@@ -189,8 +192,9 @@ def alpha_assoc(m, T, p=None):
     def resid(ln_beta):
         beta = np.exp(ln_beta)
         a = 1.0 - beta
-        return (ln_beta + np.log(m) - 2.0 * np.log(a * m)
-                - 2.0 * ln_gamma_pm(a * m, T, p)) - logKf
+        return (
+            ln_beta + np.log(m) - 2.0 * np.log(a * m) - 2.0 * ln_gamma_pm(a * m, T, p)
+        ) - logKf
 
     ln_beta = brentq(resid, -690.0, -1e-12, xtol=1e-12, rtol=1e-13)
     return 1.0 - np.exp(ln_beta)
@@ -209,8 +213,7 @@ def speciation_model2(m, T):
     I = a * m
     s = np.sqrt(I)
     Bphi = p["b0"] + p["b1"] * np.exp(-ALPHA1 * s)
-    phi = 1 + (-A_phi(T) * I**1.5 / (1 + B * s)
-               + I**2 * (Bphi + 1.5 * I * p["c"])) / m
+    phi = 1 + (-A_phi(T) * I**1.5 / (1 + B * s) + I**2 * (Bphi + 1.5 * I * p["c"])) / m
     return phi, a
 
 
@@ -218,7 +221,10 @@ def aw_model2(m, T):
     """Water activity, model 2: ln a_w = -nu m Mw phi with nu = 2.
     m in mol/kg, T in K."""
     m_arr = np.atleast_1d(np.asarray(m, dtype=float))
-    out = np.array([1.0 if mi <= 0
-                    else np.exp(-2.0 * Mw * mi * speciation_model2(mi, T)[0])
-                    for mi in m_arr])
+    out = np.array(
+        [
+            1.0 if mi <= 0 else np.exp(-2.0 * Mw * mi * speciation_model2(mi, T)[0])
+            for mi in m_arr
+        ]
+    )
     return out[0] if np.asarray(m).ndim == 0 else out

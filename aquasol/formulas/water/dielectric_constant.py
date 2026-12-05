@@ -47,7 +47,7 @@ b_coeffs = (
     75.32165,
     -23.23778,
     -3.548184,
-    - 1246.311,
+    -1246.311,
     263307.7,
     -6.928953e-1,
     -204.4473,
@@ -65,12 +65,12 @@ def molar_volume(T):
 def g_minus_one_over_rho(T, p):
     b1, b2, b3, b4, b5, b6, b7, b8, b9 = b_coeffs
     result = (
-        b1 * p / T +
-        b2 * T**(-1/2) +
-        b3 * (T - T1)**(-1) +
-        b4 * (T - T1)**(-1/2) +
-        b5 * (T - T1)**(-1/4) +
-        np.exp(b6 / T + b7 / T**2 + b8 * p / T + b9 * p / T**2)
+        b1 * p / T
+        + b2 * T ** (-1 / 2)
+        + b3 * (T - T1) ** (-1)
+        + b4 * (T - T1) ** (-1 / 2)
+        + b5 * (T - T1) ** (-1 / 4)
+        + np.exp(b6 / T + b7 / T**2 + b8 * p / T + b9 * p / T**2)
     )
     return result
 
@@ -88,9 +88,8 @@ def e(epsilon):
 
 
 class DielectricConstant_Archer(WaterFormula):
-
-    source = 'IAPWS'
-    temperature_unit = 'K'
+    source = "IAPWS"
+    temperature_unit = "K"
     # Validity for Archer is muchwider, but the final result is limited by
     # the density formula used (here IAPWS)
     temperature_range = rho.temperature_range
@@ -110,12 +109,12 @@ class DielectricConstant_Archer(WaterFormula):
         """
         f_calc = f(T)
         epsilon_approx = 9 / 2 * f_calc
-        epsilon_calc = inversefunc(e, domain=(0.9 * epsilon_approx, 1.1 * epsilon_approx))
+        epsilon_calc = inversefunc(
+            e, domain=(0.9 * epsilon_approx, 1.1 * epsilon_approx)
+        )
         return epsilon_calc(f_calc)
 
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-DielectricConstantFormulas = (
-    DielectricConstant_Archer,
-)
+DielectricConstantFormulas = (DielectricConstant_Archer,)

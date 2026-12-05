@@ -17,10 +17,10 @@ from ..format import format_output_type
 
 def aw_to_conc(
     a,
-    out='w',
-    solute='NaCl',
+    out="w",
+    solute="NaCl",
     T=25,
-    unit='C',
+    unit="C",
     source=None,
     density_source=None,
 ):

@@ -2,13 +2,13 @@
 
 Source
 ------
-- Zhang, L., Grace, P. M. & Sun, D.-W. 
+- Zhang, L., Grace, P. M. & Sun, D.-W.
 An accurate water activity model for glycerol solutions and its implementation on moisture sorption isotherm determination.
 Drying Technology 40, 2404-2413 (2022).
 """
 
-
 import numpy as np
+
 
 def water_activity_glycerol(x, T):
     """
@@ -28,9 +28,11 @@ def water_activity_glycerol(x, T):
 
     y = 1 - x
 
-    term1 = - np.log(1 + (v2 / v1) * (x / y) * np.exp(-(a12 + b12 / T)))
+    term1 = -np.log(1 + (v2 / v1) * (x / y) * np.exp(-(a12 + b12 / T)))
     term2 = (x / y) / ((v1 / v2) * np.exp(a12 + b12 / T) + x / y)
-    term3 = - ((x / y) * (v2 / v1) * np.exp(-(a12 + b12 / T))) / (x / y + (v1 / v2) * np.exp(-(a21 + b21/T)))
+    term3 = -((x / y) * (v2 / v1) * np.exp(-(a12 + b12 / T))) / (
+        x / y + (v1 / v2) * np.exp(-(a21 + b21 / T))
+    )
 
     lnaw = term1 + term2 + term3
     return np.exp(lnaw)
