@@ -84,6 +84,47 @@ def test_gamma_NaCl():
     assert (round(g1, 1) == round(g2, 1) == round(g3, 1) == 1.5)
 
 
+def test_gamma_LiCl_BRGM_default():
+    """LiCl default is now the BRGM model (Lassin et al. 2015, model 2)."""
+    g = activity_coefficient('LiCl', m=6)  # 25°C
+    assert round(g, 2) == 2.66
+    # array of molalities works (via @make_array_method)
+    gs = activity_coefficient('LiCl', m=[1, 6, 12])
+    assert len(gs) == 3 and round(gs[1], 2) == 2.66
+    # gamma increases strongly at high molality (ion association + Pitzer terms)
+    assert gs[2] > gs[1] > gs[0]
+
+
+def test_gamma_LiCl_infinite_dilution():
+    assert activity_coefficient('LiCl', m=0) == 1.0
+    assert round(activity_coefficient('LiCl', m=1e-6), 2) == 1.0
+
+
+def test_gamma_LiCl_Table6_model2_saturation():
+    """Lassin et al. (2015) Table 6, model 2, 298.15 K: gamma^s = 54.41 at
+    m_sat ~ 20.2 mol/kg (stoichiometric mean coefficient, includes alpha)."""
+    m_sat = solubility('LiCl,H2O', T=25)
+    g = activity_coefficient('LiCl', m=m_sat)
+    assert abs(g - 54.41) < 0.5
+
+
+def test_gamma_LiCl_Pitzer_source_still_available():
+    g = activity_coefficient('LiCl', m=6, source='Pitzer')  # Pitzer & Mayorga 1973
+    assert np.isfinite(g) and g > 1.0
+
+
+def test_gamma_LiCl_salt_activity_consistency():
+    """a(LiCl) = (gamma_pm * m)^2 must equal (alpha m gamma_pm)^2 used in Ksp."""
+    m = 12.0
+    g = activity_coefficient('LiCl', m=m)
+    m_sat = solubility('LiCl,H2O', T=25)
+    aw = water_activity('LiCl', m=m_sat)
+    # at saturation: (gamma*m)^2 * aw = Ksp  (monohydrate, n=1)
+    g_sat = activity_coefficient('LiCl', m=m_sat)
+    # logKsp(LiCl,H2O, 298.15 K) = 5.148 (Table 3, eq. 6); 2e-3 covers its rounding
+    assert abs((g_sat * m_sat) ** 2 * aw / (10 ** 5.148) - 1) < 2e-3
+
+
 # =========================== Test water activity ============================
 
 
@@ -734,6 +775,18 @@ def test_lassin_solubility_domains_use_curve_meeting_points():
     assert Solubility_LiCl_2H2O_BRGM_Base.temperature_range == (0, 19.78)
     assert Solubility_LiCl_H2O_BRGM_Base.temperature_range == (19.78, 98.08)
     assert Solubility_LiCl_BRGM_Base.temperature_range == (98.08, 250.0)
+
+
+def test_lassin_gamma_pm_model2():
+    # stoichiometric mean ionic coefficient gamma = alpha * exp(ln_gamma_pm)
+    # Table 6 model 2, 298.15 K, saturation: gamma^s = 54.41 at m_sat ~ 20.17
+    from aquasol.formulas.solutions.lassin import alpha_assoc
+    m = 20.17
+    a = alpha_assoc(m, 298.15)
+    g = a * np.exp(ln_gamma_pm(a * m, 298.15))
+    assert abs(g - 54.41) < 0.2
+    # infinite dilution limit
+    assert alpha_assoc(0, 298.15) == 1.0 and ln_gamma_pm(0, 298.15) == 0.0
 
 
 # =============================== Test convert ===============================
