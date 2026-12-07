@@ -413,28 +413,37 @@ Sorted by alphabetical order. When available, the sources are written in parenth
 
 |  Solute  |  Water Activity  | Activity Coeff. |  Solubility  |
 |:--------:|:----------------:|:---------------:|:------------:|
+|  AlCl3   |                  |                 |              |
 |  CaCl2   |       (1)        |                 |              |
-|   KCl    |     (8,*13*)     |    (8,*13*)     |     (13)     |
+|  K2SO4   |                  |                 |              |
+|   KCl    |     (8,*13*)     |     (8,*13*)    |     (13)     |
 |    KI    |                  |                 |              |
-|   LiBr   |    (19,*20*)     |      (20)       |     (18)     |
+|   KNO3   |                  |                 |              |
+|   LiBr   |    (19,*20*)     |       (20)      |     (18)     |
 |   LiCl   |  (1,19,20,*26*)  |    (20,*26*)    |  (17,*26*)   |
 |  MgCl2   |                  |                 |              |
+|  MgSO4   |                  |                 |              |
 |  Na2SO4  |   (2,12,*13*)    |    (12,*13*)    |     (13)     |
-|   NaCl   | (2,8,12,*13*,20) | (8,12,*13*,20)  | (*13*,16,17) |
+|   NaCl   | (2,8,12,*13*,20) |  (8,12,*13*,20) | (*13*,16,17) |
 | Glycerol |       (22)       |                 |              |
 
 
-|  Solute  |      Density       | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
-|:--------:|:------------------:|:---------------:|:-----------:|:--------------:|:---------:|
-|  CaCl2   |     (1,*3*,14)     |     (1,*6*)     |     (7)     |                |           |
-|   KCl    |    (*3*,14,21)     |       (6)       |  (*7*,21)   |      (9)       |   (24)    |
-|    KI    |      (*3*,14)      |                 |             |                |           |
-|   LiBr   |                    |                 |             |                |           |
-|   LiCl   |      (*1*,14)      |       (1)       |             |                |   (24)    |
-|  MgCl2   |      (*3*,14)      |       (6)       |             |                |           |
-|  Na2SO4  |    (*10*,14,15)    |       (6)       |    (21)     |                |           |
-|   NaCl   | (3,4,*5*,11,14,15) |    (*6*,11)     |  (*7*,21)   |                |   (24)    |
-| Glycerol |        (23)        |                 |             |                |   (25)    |
+|  Solute  |        Density        | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
+|:--------:|:---------------------:|:---------------:|:-----------:|:--------------:|:---------:|
+|  AlCl3   |          (27)         |                 |             |                |    (27)   |
+|  CaCl2   |     (1,*3*,14,27)     |     (1,*6*)     |     (7)     |                |    (27)   |
+|  K2SO4   |          (27)         |                 |             |                |    (27)   |
+|   KCl    |     (*3*,14,21,27)    |       (6)       |   (*7*,21)  |      (9)       |  (24,27)  |
+|    KI    |      (*3*,14,27)      |                 |             |                |    (27)   |
+|   KNO3   |          (27)         |                 |             |                |    (27)   |
+|   LiBr   |                       |                 |             |                |           |
+|   LiCl   |      (*1*,14,27)      |       (1)       |             |                |  (24,27)  |
+|  MgCl2   |      (*3*,14,27)      |       (6)       |             |                |    (27)   |
+|  MgSO4   |          (27)         |                 |             |                |    (27)   |
+|  Na2SO4  |    (*10*,14,15,27)    |       (6)       |     (21)    |                |    (27)   |
+|   NaCl   | (3,4,*5*,11,14,15,27) |     (*6*,11)    |   (*7*,21)  |                |  (24,27)  |
+| Glycerol |          (23)         |                 |             |                |    (25)   |
+
 
 (*) Solutes with no density data cannot use conversion to/from molarity ('c') but all other conversions work. They are noted with - instead of X.
 
@@ -494,6 +503,7 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 
 (26) Lassin, A., Christov, C., André, L. & Azaroual, M. *A thermodynamic model of aqueous electrolyte solution behavior and solid-liquid equilibrium in the Li-H-Na-K-Cl-OH-H2O system to very high concentrations (40 molal) and from 0 to 250 °C*. American Journal of Science, 315 (2015).
 
+(27) Laliberté, M., *A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data.* J. Chem. Eng. Data 54, 1725–1760 (2009).
 
 
 

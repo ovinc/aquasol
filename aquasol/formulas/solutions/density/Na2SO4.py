@@ -19,6 +19,12 @@ Sources
   (NH4)2SO4, NH4NO3, and NH4Cl from 0 to 50 °C, Including Extrapolations to
   Very Low Temperature and to the Pure Liquid State, and NaHSO4, NaOH, and NH3
   at 25 °C. J. Phys. Chem. A 115, 3393-3460 (2011).
+
+- Laliberté, M. A
+  Model for Calculating the Heat Capacity of Aqueous Solutions,
+  with Updated Density and Viscosity Data.
+  J. Chem. Eng. Data 54, 1725-1760 (2009).
+  doi:10.1021/je8008123
 """
 
 from ...general import SolutionFormula
@@ -27,6 +33,7 @@ from ...water.density_atm import DensityAtm_IAPWS
 from .clegg import density_Na2SO4_high_conc
 from .krumgalz import Density_Na2SO4_Krumgalz_Base
 from .tang import Density_Na2SO4_Tang_Base
+from ..laliberte import Density_Laliberte_Base
 
 
 class Density_Na2SO4_Tang(Density_Na2SO4_Tang_Base):
@@ -63,10 +70,24 @@ class Density_Na2SO4_Clegg(SolutionFormula):
         return rho_w, density_Na2SO4_high_conc(w, T)
 
 
+class Density_Na2SO4_Laliberte(Density_Laliberte_Base):
+    solute = "Na2SO4"
+    coeffs = (
+        4.45025449497252e-06,
+        9.12086919621226e-06,
+        0.0840358370073922,
+        0.00465767521381795,
+        4349.50513887423,
+    )
+    temperature_range = (0, 125)
+    concentration_range = (0, 0.325190633645995)
+
+
 # ========================== WRAP-UP OF FORMULAS =============================
 
 Density_Na2SO4_Formulas = (
     Density_Na2SO4_Tang,
     Density_Na2SO4_Krumgalz,
     Density_Na2SO4_Clegg,
+    Density_Na2SO4_Laliberte,
 )

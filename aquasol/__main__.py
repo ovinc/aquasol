@@ -118,14 +118,18 @@ solution_properties = (
 )
 
 COLORS = {
-    "NaCl": "cornflowerblue",
+    "AlCl3": "teal",
+    "CaCl2": "orange",
+    "K2SO4": "crimson",
     "KCl": "darkblue",
+    "KI": "darkgreen",
+    "KNO3": "indigo",
     "LiBr": "rebeccapurple",
     "LiCl": "lightblue",
-    "KI": "darkgreen",
     "MgCl2": "gold",
-    "CaCl2": "orange",
+    "MgSO4": "olive",
     "Na2SO4": "brown",
+    "NaCl": "cornflowerblue",
     "glycerol": "black",
 }
 

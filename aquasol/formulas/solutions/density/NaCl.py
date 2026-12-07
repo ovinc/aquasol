@@ -32,6 +32,12 @@ Sources
   (NH4)2SO4, NH4NO3, and NH4Cl from 0 to 50 °C, Including Extrapolations to
   Very Low Temperature and to the Pure Liquid State, and NaHSO4, NaOH, and NH3
   at 25 °C. J. Phys. Chem. A 115, 3393-3460 (2011).
+
+- Laliberté, M. A
+  Model for Calculating the Heat Capacity of Aqueous Solutions,
+  with Updated Density and Viscosity Data.
+  J. Chem. Eng. Data 54, 1725-1760 (2009).
+  doi:10.1021/je8008123
 """
 
 from ...general import SolutionFormula
@@ -42,6 +48,7 @@ from .al_ghafri import Density_NaCl_AlGhafri_Base
 from .krumgalz import Density_NaCl_Krumgalz_Base
 from .misc import density_pitzer
 from .tang import Density_NaCl_Tang_Base
+from ..laliberte import Density_Laliberte_Base
 
 
 class Density_NaCl_Simion(SolutionFormula):
@@ -140,6 +147,19 @@ class Density_NaCl_Clegg(SolutionFormula):
         return rho_0, rho
 
 
+class Density_Laliberte_NaCl(Density_Laliberte_Base):
+    solute = "NaCl"
+    coeffs = (
+        -0.00324112223655149,
+        0.0636354335906616,
+        1.01371399467365,
+        0.0145951015210159,
+        3317.34854426537,
+    )
+    temperature_range = (0, 140)
+    concentration_range = (0, 0.26589930421877)
+
+
 # ========================== WRAP-UP OF FORMULAS =============================
 
 Density_NaCl_Formulas = (
@@ -149,4 +169,5 @@ Density_NaCl_Formulas = (
     Density_NaCl_Steiger,
     Density_NaCl_Krumgalz,
     Density_NaCl_Clegg,
+    Density_Laliberte_NaCl,
 )

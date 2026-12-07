@@ -21,6 +21,12 @@ Sources
   Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation
   Concentration at 298.15 °K Represented by Pitzer's Ion-Interaction Equations.
   Journal of Physical and Chemical Reference Data 25, 663-689 (1996).
+
+- Laliberté, M. A
+  Model for Calculating the Heat Capacity of Aqueous Solutions,
+  with Updated Density and Viscosity Data.
+  J. Chem. Eng. Data 54, 1725-1760 (2009).
+  doi:10.1021/je8008123
 """
 
 from ...general import SolutionFormula
@@ -28,6 +34,7 @@ from ...water.density_atm import DensityAtm_IAPWS
 
 from .misc import relative_rho_conde
 from .krumgalz import Density_LiCl_Krumgalz_Base
+from ..laliberte import Density_Laliberte_Base
 
 
 class Density_LiCl_Conde(SolutionFormula):
@@ -58,6 +65,23 @@ class Density_LiCl_Krumgalz(Density_LiCl_Krumgalz_Base):
     pass
 
 
+class Density_LiCl_Laliberte(Density_Laliberte_Base):
+    solute = "LiCl"
+    coeffs = (
+        1777.71168869463,
+        208.095675885873,
+        0.0924032897423372,
+        -9.65138194640463e-05,
+        -303.212122198705,
+    )
+    temperature_range = (-5, 127.05)
+    concentration_range = (0, 0.4539)
+
+
 # ========================== WRAP-UP OF FORMULAS =============================
 
-Density_LiCl_Formulas = (Density_LiCl_Conde, Density_LiCl_Krumgalz)
+Density_LiCl_Formulas = (
+  Density_LiCl_Conde,
+  Density_LiCl_Krumgalz,
+  Density_LiCl_Laliberte,
+)

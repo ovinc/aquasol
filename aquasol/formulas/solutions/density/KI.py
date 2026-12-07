@@ -23,10 +23,17 @@ Sources
   Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation
   Concentration at 298.15 °K Represented by Pitzer's Ion-Interaction Equations.
   Journal of Physical and Chemical Reference Data 25, 663-689 (1996).
+
+- Laliberté, M. A
+  Model for Calculating the Heat Capacity of Aqueous Solutions,
+  with Updated Density and Viscosity Data.
+  J. Chem. Eng. Data 54, 1725-1760 (2009).
+  doi:10.1021/je8008123
 """
 
 from .al_ghafri import Density_KI_AlGhafri_Base
 from .krumgalz import Density_KI_Krumgalz_Base
+from ..laliberte import Density_Laliberte_Base
 
 
 class Density_KI_AlGhafri(Density_KI_AlGhafri_Base):
@@ -41,9 +48,23 @@ class Density_KI_Krumgalz(Density_KI_Krumgalz_Base):
     pass
 
 
+class Density_KI_Laliberte(Density_Laliberte_Base):
+    solute = "KI"
+    coeffs = (
+        278.943640132031,
+        1407.61912896448,
+        2.50114423686534,
+        0.0138511632772227,
+        1387.54108036637,
+    )
+    temperature_range = (0, 100.02)
+    concentration_range = (0, 0.6669)
+
+
 # ========================== WRAP-UP OF FORMULAS =============================
 
 Density_KI_Formulas = (
     Density_KI_AlGhafri,
     Density_KI_Krumgalz,
+    Density_KI_Laliberte,
 )

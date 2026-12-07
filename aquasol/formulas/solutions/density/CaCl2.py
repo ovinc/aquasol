@@ -27,9 +27,13 @@ International Journal of Thermal Sciences 43, 367-382 (2004).
   Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation
   Concentration at 298.15 °K Represented by Pitzer's Ion-Interaction Equations.
   Journal of Physical and Chemical Reference Data 25, 663-689 (1996).
-"""
 
-import numpy as np
+- Laliberté, M. A
+  Model for Calculating the Heat Capacity of Aqueous Solutions,
+  with Updated Density and Viscosity Data.
+  J. Chem. Eng. Data 54, 1725-1760 (2009).
+  doi:10.1021/je8008123
+"""
 
 from ...general import SolutionFormula
 from ...water.density_atm import DensityAtm_IAPWS
@@ -37,6 +41,7 @@ from ...water.density_atm import DensityAtm_IAPWS
 from .misc import relative_rho_conde
 from .al_ghafri import Density_CaCl2_AlGhafri_Base
 from .krumgalz import Density_CaCl2_Krumgalz_Base
+from ..laliberte import Density_Laliberte_Base
 
 
 class Density_CaCl2_Conde(SolutionFormula):
@@ -73,10 +78,24 @@ class Density_CaCl2_Krumgalz(Density_CaCl2_Krumgalz_Base):
     pass
 
 
+class Density_CaCl2_Laliberte(Density_Laliberte_Base):
+    solute = "CaCl2"
+    coeffs = (
+        -9.72893747074295,
+        14.7005352975276,
+        4.19033341468332,
+        0.0397403624277021,
+        2708.12778894614,
+    )
+    temperature_range = (15, 126.7)
+    concentration_range = (0, 0.5132)
+
+
 # ========================== WRAP-UP OF FORMULAS =============================
 
 Density_CaCl2_Formulas = (
     Density_CaCl2_Conde,
     Density_CaCl2_AlGhafri,
     Density_CaCl2_Krumgalz,
+    Density_CaCl2_Laliberte,
 )

@@ -23,10 +23,17 @@ Sources
   Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation
   Concentration at 298.15 °K Represented by Pitzer's Ion-Interaction Equations.
   Journal of Physical and Chemical Reference Data 25, 663-689 (1996).
+
+- Laliberté, M. A
+  Model for Calculating the Heat Capacity of Aqueous Solutions,
+  with Updated Density and Viscosity Data.
+  J. Chem. Eng. Data 54, 1725-1760 (2009).
+  doi:10.1021/je8008123
 """
 
 from .al_ghafri import Density_MgCl2_AlGhafri_Base
 from .krumgalz import Density_MgCl2_Krumgalz_Base
+from ..laliberte import Density_Laliberte_Base
 
 
 class Density_MgCl2_AlGhafri(Density_MgCl2_AlGhafri_Base):
@@ -41,9 +48,23 @@ class Density_MgCl2_Krumgalz(Density_MgCl2_Krumgalz_Base):
     pass
 
 
+class Density_MgCl2_Laliberte(Density_Laliberte_Base):
+    solute = "MgCl2"
+    coeffs = (
+        -0.0215001423271867,
+        0.0441202083909434,
+        1.53227586827304,
+        -0.0098078506056196,
+        -3478.36496883693,
+    )
+    temperature_range = (0, 98.67)
+    concentration_range = (0, 0.323755961314361)
+
+
 # ========================== WRAP-UP OF FORMULAS =============================
 
 Density_MgCl2_Formulas = (
     Density_MgCl2_AlGhafri,
     Density_MgCl2_Krumgalz,
+    Density_MgCl2_Laliberte,
 )
