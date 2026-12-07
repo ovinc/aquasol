@@ -585,5 +585,5 @@ License
 CeCILL v.2.1 (equivalent to GNU GPL). The full license text is in the `LICENSE` file
 of this repository, and at https://cecill.info/
 
-Copyright Olivier Vincent (2020-2024)
+Copyright Olivier Vincent (2020-2026)
 (ovinc.py@gmail.com)
