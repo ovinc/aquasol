@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools", "setuptools-scm"]
+requires = ["setuptools>=77", "setuptools-scm>=8"]  # >=77 understands the SPDX string form
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,22 +9,23 @@ authors = [
 ]
 description = "Thermodynamic and physico-chemical properties for water and aqueous solutions"
 readme = "README.md"
-requires-python = ">=3.6"
+requires-python = ">=3.8"
 keywords = [
     "water",
-    "solutions",
+    "aqueous solution",
+    "electrolyte",
     "salt",
     "thermodynamic",
     "properties",
-    "relations",
-    "convert",
     "IAPWS",
-    "supersaturated",
-    "supersaturation",
     "pitzer",
+    "Lassin",
+    "Laliberte",
+    "supersaturation",
     "kelvin",
-    "activity",
-    "volumetric",
+    "water activity",
+    "activity coefficient",
+    "osmotic",
     "vapor_pressure",
     "dewpoint",
     "density",
@@ -32,33 +33,46 @@ keywords = [
     "viscosity",
     "diffusivity",
     "solubility",
-    "activity coefficient",
-    "osmotic",
+    "deliquescence",
+    "hydrate",
+    "crystallization",
     "refractive index",
     "electrical conductivity",
-    "physics",
-    "chemistry",
 ]
-license = {text = "CeCILL-2.1"}
+license = "CeCILL-2.1"
+license-files = ["LICENSE"]
 classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
     "License :: OSI Approved :: CEA CNRS Inria Logiciel Libre License, version 2.1 (CeCILL-2.1)",
 ]
 dependencies = [
     "numpy",
     "pynverse",
-    "importlib-metadata",
 ]
 dynamic = ["version"]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]              # only needed for `python -m aquasol`
+test = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/ovinc/aquasol"
 Documentation = "https://github.com/ovinc/aquasol/README.md"
 Repository = "https://github.com/ovinc/aquasol.git"
 
-# [tool.setuptools.packages.find]
-# exclude = ["media",]
+[tool.setuptools.packages.find]
+include = ["aquasol*"]
 
-[tool.setuptools_scm]
-# can be empty if no extra settings are needed, presence enables setuptools-scm
+[tool.pytest.ini_options]
+testpaths = ["tests"]

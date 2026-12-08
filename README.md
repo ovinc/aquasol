@@ -193,6 +193,7 @@ The *solutions* module has the following functions(**), which return the respect
 - `refractive_index()` (dimensionless)
 - `electrical_conductivity()` (S/m)
 - `solubility()` (output unit can be chosen)
+- `viscosity()` for solution viscosity in Pa.s
 
 The following functions, which are based on some of the ones above, are also defined:
 - `osmotic_coefficient()`: $\phi$, calculated using `water_activity()`
@@ -270,6 +271,12 @@ surface_tension(r=0.55)           # solution when mixing 55g NaCl with 100g H2O
 surface_tension(c=5000, relative=True)  # sigma / sigma(H2O) at 5 mol/L of NaCl
 surface_tension('CaCl2', 353, 'K', c=5e3)    # CaCl2, 300K, 5 mol/L
 surface_tension(x=[0.02, 0.04, 0.08], T=21)  # iterable mole fraction
+
+# Viscosity (Pa.s) ----------------------------------------------------------
+viscosity('glycerol', w=0.5, T=20)                  # Takamura (default)
+viscosity('glycerol', w=0.5, T=20, source='Cheng')  # Cheng 2008, ~6.0e-3 Pa.s
+viscosity('NaCl', m=1)                              # Mao & Duan (default for NaCl)
+viscosity('KNO3', w=0.1, source='Laliberte')        # Laliberte 2009
 
 # Refractive index -----------------------------------------------------------
 refractive_index(c=4321)  # concentration of 4.321 mol/L of NaCl, 25°C
@@ -425,24 +432,24 @@ Sorted by alphabetical order. When available, the sources are written in parenth
 |  MgSO4   |                  |                 |              |
 |  Na2SO4  |   (2,12,*13*)    |    (12,*13*)    |     (13)     |
 |   NaCl   | (2,8,12,*13*,20) |  (8,12,*13*,20) | (*13*,16,17) |
-| Glycerol |       (22)       |                 |              |
+| glycerol |       (22)       |                 |              |
 
 
 |  Solute  |        Density        | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
 |:--------:|:---------------------:|:---------------:|:-----------:|:--------------:|:---------:|
-|  AlCl3   |          (27)         |                 |             |                |    (27)   |
-|  CaCl2   |     (1,*3*,14,27)     |     (1,*6*)     |     (7)     |                |    (27)   |
-|  K2SO4   |          (27)         |                 |             |                |    (27)   |
-|   KCl    |     (*3*,14,21,27)    |       (6)       |   (*7*,21)  |      (9)       |  (24,27)  |
-|    KI    |      (*3*,14,27)      |                 |             |                |    (27)   |
-|   KNO3   |          (27)         |                 |             |                |    (27)   |
-|   LiBr   |                       |                 |             |                |           |
-|   LiCl   |      (*1*,14,27)      |       (1)       |             |                |  (24,27)  |
-|  MgCl2   |      (*3*,14,27)      |       (6)       |             |                |    (27)   |
-|  MgSO4   |          (27)         |                 |             |                |    (27)   |
-|  Na2SO4  |    (*10*,14,15,27)    |       (6)       |     (21)    |                |    (27)   |
-|   NaCl   | (3,4,*5*,11,14,15,27) |     (*6*,11)    |   (*7*,21)  |                |  (24,27)  |
-| Glycerol |          (23)         |                 |             |                |    (25)   |
+|  AlCl3   |          (27)         |                 |             |                |       (27)     |
+|  CaCl2   |     (1,*3*,14,27)     |     (1,*6*)     |     (7)     |                |       (27)     |
+|  K2SO4   |          (27)         |                 |             |                |       (27)     |
+|   KCl    |     (*3*,14,21,27)    |       (6)       |   (*7*,21)  |      (9)       |    (*24*,27)   |
+|    KI    |      (*3*,14,27)      |                 |             |                |       (27)     |
+|   KNO3   |          (27)         |                 |             |                |       (27)     |
+|   LiBr   |                       |                 |             |                |                |
+|   LiCl   |      (*1*,14,27)      |       (1)       |             |                |    (*24*,27)   |
+|  MgCl2   |      (*3*,14,27)      |       (6)       |             |                |       (27)     |
+|  MgSO4   |          (27)         |                 |             |                |       (27)     |
+|  Na2SO4  |    (*10*,14,15,27)    |       (6)       |     (21)    |                |       (27)     |
+|   NaCl   | (3,4,*5*,11,14,15,27) |     (*6*,11)    |   (*7*,21)  |                |    (*24*,27)   |
+| glycerol |          (23)         |                 |             |                |    (*25*,28)   |
 
 
 (*) Solutes with no density data cannot use conversion to/from molarity ('c') but all other conversions work. They are noted with - instead of X.
@@ -505,6 +512,8 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 
 (27) Laliberté, M., *A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data.* J. Chem. Eng. Data 54, 1725–1760 (2009).
 
+(28) Cheng, N.-S., *Formula for the Viscosity of a Glycerol-Water Mixture.* Ind. Eng. Chem. Res. 47, 3285–3288 (2008).
+
 
 
 Constants
@@ -562,7 +571,7 @@ Package requirements
 
 Python requirements
 -------------------
-Python : >= 3.6
+Python : >= 3.8
 
 Author
 ------
