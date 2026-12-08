@@ -58,6 +58,7 @@ def viscosity_laliberte(w, T, coeffs):
     coeffs : iterable
         Coefficients v1, v2, v3, v4, v5, v6 = coeffs.
     """
+    w = np.asarray(w, dtype=float)   # makes w**v6 a numpy op (0**neg -> inf, suppressed)
     v1, v2, v3, v4, v5, v6 = coeffs
     with np.errstate(divide="ignore", invalid="ignore"):
         eta_i = np.where(
