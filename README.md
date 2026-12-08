@@ -7,6 +7,7 @@ It is also possible to just see plots of the properties by running the package d
 ```bash
 python -m aquasol
 ```
+(with options to plot some solutes, see *Plotting properties* below)
 
 The package is under CeCILL-2.1 license, which is equivalent to GNU-GPL (see license file and information below)
 
@@ -237,7 +238,7 @@ data = solubility(crystal='NaCl', T=25, unit='C', source=None, density_source=No
 - `solute` (str): solute name, default 'NaCl'
 - `crystal` (str, for `solubility` and `aw_saturated`): crystal name, default 'NaCl'. For salts with several
   crystalline phases (e.g. LiCl, LiBr, NaCl, Na2SO4), the phase must be named explicitly, e.g.
-  `'LiCl,2H2O'`, `'LiCl,H2O'`, `'LiCl'` — there is no automatic phase dispatcher, even outside the
+  `'LiCl,2H2O'`, `'LiCl,H2O'`, `'LiCl'`; there is no automatic phase dispatcher, even outside the
   phase's stability zone.
 - `T` (float): temperature (default 25)
 - `unit` (str, default 'C'): 'C' for Celsius, 'K' for Kelvin
@@ -653,6 +654,43 @@ For example, the two following imports are equivalent:
 from aquasol.solutions import water_activity as aw
 from aquasol import aw
 ```
+
+Plotting properties
+===================
+
+Running the package as a module opens matplotlib figures of available properties
+(requires `matplotlib`, e.g. `pip install aquasol[plot]`):
+
+```bash
+python -m aquasol
+```
+
+This plots the water properties (one 2x3 figure), each solution property vs.
+concentration (one figure per property, all solutes and sources), and
+solubility phase diagrams (one combined figure).
+
+The module to plot is selected with a positional argument [`water`, `solutions`
+or `all` (alias `both`; default `all`)] and the solution plots can be restricted
+to specific properties and/or solutes:
+
+```bash
+python -m aquasol water                                      # only water
+python -m aquasol solutions                                  # only solutions + solubility
+python -m aquasol solutions --properties density viscosity   # only these properties
+python -m aquasol solutions --solutes NaCl KCl               # only these solutes
+python -m aquasol solutions --properties viscosity --solutes glycerol
+```
+
+Property names are the property quantities with spaces replaced by underscores:
+`water_activity`, `activity_coefficient`, `density`, `surface_tension`,
+`refractive_index`, `viscosity`, `electrical_conductivity`. Solute names are the
+usual ones (`NaCl`, `LiCl`, `glycerol`, ...). `--solutes` also selects which
+curves appear on the solubility diagram. Invalid names are rejected with the
+list of valid choices; `python -m aquasol --help` shows the full usage.
+
+**Tip**: plotting everything takes a few seconds; selecting a module, property or
+solute as above is much faster when you only need a specific figure.
+
 
 Information
 ===========

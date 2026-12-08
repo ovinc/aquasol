@@ -78,3 +78,6 @@ include = ["aquasol*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+    "ignore:.*outside of validity range.*:UserWarning",
+]

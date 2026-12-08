@@ -1,4 +1,24 @@
-"""Plot properties of water and solutions."""
+"""Plot properties of water and solutions with matplotlib.
+
+Command-line usage (all arguments optional; no arguments plots everything):
+
+    python -m aquasol                            # water + all solutions + solubility
+    python -m aquasol water                      # only water properties
+    python -m aquasol solutions                  # only solutions (+ solubility)
+    python -m aquasol solutions --properties density viscosity
+    python -m aquasol solutions --solutes NaCl KCl
+    python -m aquasol solutions --properties viscosity --solutes glycerol
+
+The first positional argument selects the module: 'water', 'solutions' or
+'all' (alias 'both'). Default: 'all'.
+
+Property names for --properties are the property quantities with spaces
+replaced by underscores, e.g. 'water_activity', 'activity_coefficient',
+'surface_tension'. --properties and --solutes only apply when solutions
+are plotted; --solutes also selects which solubility phase diagrams are shown.
+"""
+
+import argparse
 
 # General imports (non-standard)
 import matplotlib.pyplot as plt
@@ -22,10 +42,13 @@ from .solutions import viscosity as viscosity_s
 from .solutions import convert
 
 
-npts = 200
+npts = 120
 
 TEMPERATURE_UNIT = "C"
 CONCENTRATION_UNIT = "w"
+
+# Temperature window (in TEMPERATURE_UNIT) for the combined solubility diagram
+SOLUBILITY_T_RANGE = (-10, 50)
 
 LINESTYLES = [
     "-",
@@ -40,12 +63,6 @@ LINESTYLES = [
 
 # ================================ WATER =====================================
 
-
-faxs = plt.subplots(2, 3)
-fig_w, ((ax_w_psat, ax_w_sigma, ax_w_rho), (ax_w_diff, ax_w_visc, ax_w_eps)) = faxs
-
-fig_w.suptitle("Water")
-
 water_properties = (
     vapor_pressure,
     sigma_w,
@@ -55,6 +72,85 @@ water_properties = (
     diffusivity_in_air,
     viscosity_w,
 )
+
+
+# ============================== SOLUTIONS ===================================
+
+solution_properties = (
+    activity_coefficient,
+    water_activity,
+    density,
+    sigma_s,
+    refractive_index,
+    viscosity_s,
+    electrical_conductivity,
+)
+
+COLORS = {
+    "AlCl3": "teal",
+    "CaCl2": "orange",
+    "K2SO4": "crimson",
+    "KCl": "darkblue",
+    "KI": "darkgreen",
+    "KNO3": "indigo",
+    "LiBr": "rebeccapurple",
+    "LiCl": "lightblue",
+    "MgCl2": "gold",
+    "MgSO4": "olive",
+    "Na2SO4": "brown",
+    "NaCl": "cornflowerblue",
+    "glycerol": "black",
+}
+
+
+# ============================ COMMAND-LINE ARGS =============================
+
+
+def prop_slug(ppty):
+    """CLI-friendly name of a solution property: quantity with '_' for spaces."""
+    return ppty.quantity.replace(" ", "_")
+
+
+def parse_args(argv=None):
+    """Parse command-line arguments for ``python -m aquasol``."""
+    property_choices = [prop_slug(p) for p in solution_properties]
+    solute_choices = sorted({s for p in solution_properties for s in p.solutes})
+
+    parser = argparse.ArgumentParser(
+        prog="python -m aquasol",
+        description="Plot properties of water and aqueous solutions. "
+        "With no arguments, everything is plotted.",
+        epilog="--properties and --solutes only apply when solutions are "
+        "plotted ('solutions' or 'all'); --solutes also selects which "
+        "solubility phase diagrams are shown.",
+    )
+    parser.add_argument(
+        "module",
+        nargs="?",
+        choices=("water", "solutions", "all", "both"),
+        default="all",
+        help="which module to plot: 'water', 'solutions', 'all' or 'both' "
+        "(default: all)",
+    )
+    parser.add_argument(
+        "--properties",
+        nargs="+",
+        metavar="PROPERTY",
+        choices=property_choices,
+        default=None,
+        help="solution properties to plot, among: %(choices)s (default: all)",
+    )
+    parser.add_argument(
+        "--solutes",
+        nargs="+",
+        metavar="SOLUTE",
+        choices=solute_choices,
+        default=None,
+        help="solutes to plot, among: %(choices)s (default: all); also "
+        "selects which solubility phase diagrams are shown",
+    )
+    return parser.parse_args(argv)
+
 
 # General plotting functions -------------------------------------------------
 
@@ -87,54 +183,6 @@ def plot_all_sources(ppty, ax, norm=1):
     ax.grid()
     ax.set_xlabel(f"T ({TEMPERATURE_UNIT})")
     ax.set_ylabel(f"{ppty.quantity.capitalize()} {ppty.unit}")
-
-
-# Plots
-plot_all_sources(vapor_pressure, ax_w_psat, norm=1e-3)
-ax_w_psat.set_ylabel("Vapor pressure [kPa]")
-
-plot_all_sources(sigma_w, ax_w_sigma, norm=1e3)
-ax_w_sigma.set_ylabel("Surface tension [mN/m]")
-
-plot_all_sources(density_sat, ax_w_rho)
-plot_all_sources(density_atm, ax_w_rho)
-ax_w_rho.set_ylabel("Density [kg / m^3]")
-
-plot_all_sources(diffusivity_in_air, ax_w_diff)
-plot_all_sources(viscosity_w, ax_w_visc)
-plot_all_sources(dielectric_constant, ax_w_eps)
-
-# # ============================== SOLUTIONS ===================================
-
-
-solution_properties = (
-    activity_coefficient,
-    water_activity,
-    density,
-    sigma_s,
-    refractive_index,
-    viscosity_s,
-    electrical_conductivity,
-)
-
-COLORS = {
-    "AlCl3": "teal",
-    "CaCl2": "orange",
-    "K2SO4": "crimson",
-    "KCl": "darkblue",
-    "KI": "darkgreen",
-    "KNO3": "indigo",
-    "LiBr": "rebeccapurple",
-    "LiCl": "lightblue",
-    "MgCl2": "gold",
-    "MgSO4": "olive",
-    "Na2SO4": "brown",
-    "NaCl": "cornflowerblue",
-    "glycerol": "black",
-}
-
-
-# General plotting functions -------------------------------------------------
 
 
 def plot_all_sources_conc(
@@ -230,104 +278,127 @@ def plot_all_sources_conc(
         ax.set_ylabel(f"{ppty.quantity.capitalize()} {ppty.unit}")
 
 
-for ppty in solution_properties:
+# ============================== PLOT SECTIONS ===============================
+
+
+def plot_water():
+    """Plot all water properties in a single 2x3 figure."""
+    faxs = plt.subplots(2, 3)
+    fig_w, ((ax_w_psat, ax_w_sigma, ax_w_rho), (ax_w_diff, ax_w_visc, ax_w_eps)) = faxs
+
+    fig_w.suptitle("Water")
+
+    plot_all_sources(vapor_pressure, ax_w_psat, norm=1e-3)
+    ax_w_psat.set_ylabel("Vapor pressure [kPa]")
+
+    plot_all_sources(sigma_w, ax_w_sigma, norm=1e3)
+    ax_w_sigma.set_ylabel("Surface tension [mN/m]")
+
+    plot_all_sources(density_sat, ax_w_rho)
+    plot_all_sources(density_atm, ax_w_rho)
+    ax_w_rho.set_ylabel("Density [kg / m^3]")
+
+    plot_all_sources(diffusivity_in_air, ax_w_diff)
+    plot_all_sources(viscosity_w, ax_w_visc)
+    plot_all_sources(dielectric_constant, ax_w_eps)
+
+    fig_w.tight_layout()
+    return fig_w
+
+
+def plot_solutions(properties=None, solutes=None):
+    """Plot solution properties vs. concentration, one figure per property.
+
+    Parameters
+    ----------
+    properties : sequence of property objects, optional
+        Properties to plot (default: all in ``solution_properties``).
+    solutes : sequence of str, optional
+        Restrict to these solutes (default: all solutes of each property).
+    """
+    if properties is None:
+        properties = solution_properties
+
+    for ppty in properties:
+        selected = [s for s in ppty.solutes if solutes is None or s in solutes]
+        if not selected:
+            continue
+
+        fig, ax = plt.subplots()
+        fig.suptitle("Solutions")
+        for solute in selected:
+            kwargs = {"ctype": CONCENTRATION_UNIT, "ax": ax, "norm": 1}
+            if ppty.quantity == "viscosity":
+                kwargs.update({"relative": True})
+            if ppty.quantity in ("activity coefficient", "viscosity"):
+                kwargs.update({"logy": True})
+            plot_all_sources_conc(ppty, solute, **kwargs)
+            if ppty.quantity == "electrical conductivity":
+                plot_all_sources_conc(ppty, solute, T=0, linestyle=":", **kwargs)
+                plot_all_sources_conc(ppty, solute, T=50, linestyle="--", **kwargs)
+        fig.tight_layout()
+
+
+def plot_solubility(solutes=None):
+    """Plot solubility phase diagrams (m_sat vs T) of all solutes on one figure.
+
+    All crystal phases (e.g. 'LiCl', 'LiCl,H2O', 'LiCl,2H2O') and all their
+    sources are drawn together, each over its own validity range clipped to
+    ``SOLUBILITY_T_RANGE``. If ``solutes`` is given, only these solutes are
+    plotted.
+    """
+    crystals = solubility.crystals
+    if solutes is not None:
+        crystals = [c for c in crystals if c.split(",")[0] in solutes]
+
     fig, ax = plt.subplots()
-    fig.suptitle("Solutions")
-    for solute in ppty.solutes:
-        kwargs = {"ctype": CONCENTRATION_UNIT, "ax": ax, "norm": 1}
-        if ppty.quantity == "viscosity":
-            kwargs.update({"relative": True})
-        if ppty.quantity in ("activity coefficient", "viscosity"):
-            kwargs.update({"logy": True})
-        plot_all_sources_conc(ppty, solute, **kwargs)
-        if ppty.quantity == "electrical conductivity":
-            plot_all_sources_conc(ppty, solute, T=0, linestyle=":", **kwargs)
-            plot_all_sources_conc(ppty, solute, T=50, linestyle="--", **kwargs)
+    fig.suptitle("Solubility")
+
+    win_lo, win_hi = SOLUBILITY_T_RANGE
+    for crystal in crystals:
+        color = COLORS.get(crystal.split(",")[0])
+        for source, ls in zip(solubility.sources[crystal], LINESTYLES):
+            formula = solubility.get_formula(crystal=crystal, source=source)
+            fmin, fmax = formula.temperature_range
+            # convert formula range to display unit, then clip to the window
+            lo = format_temperature(fmin, formula.temperature_unit, TEMPERATURE_UNIT)
+            hi = format_temperature(fmax, formula.temperature_unit, TEMPERATURE_UNIT)
+            lo, hi = max(lo, win_lo), min(hi, win_hi)
+            if lo >= hi:
+                continue
+            tt = np.linspace(lo, hi, npts)
+            ss = solubility(crystal=crystal, T=tt, unit=TEMPERATURE_UNIT, source=source)
+            ax.plot(tt, ss, ls=ls, c=color, label=f"{crystal} ({source})")
+
+    ax.set_xlabel(f"T ({TEMPERATURE_UNIT})")
+    ax.set_ylabel("$m_{sat}$ [mol/kg]")
+    ax.set_xlim(*SOLUBILITY_T_RANGE)
+    ax.grid()
+    ax.legend()
     fig.tight_layout()
+    return fig, ax
 
 
-# ---------------------------- Solubility diagrams ---------------------------
-
-fig, ax = plt.subplots()
+# ================================ MAIN ======================================
 
 
-# KCl and LiCl --------------
+def main(argv=None):
+    """Entry point for ``python -m aquasol``."""
+    args = parse_args(argv)
+    module = "all" if args.module == "both" else args.module
 
-T_KCl = np.linspace(0, 50)
-T_LiCl = np.linspace(10, 25)
+    if module in ("water", "all"):
+        plot_water()
 
-sol_KCl = solubility("KCl", T=T_KCl)
-sol_LiCl_handbook = solubility("LiCl", T=T_LiCl, source="CRC Handbook")
+    if module in ("solutions", "all"):
+        properties = solution_properties
+        if args.properties is not None:
+            properties = tuple(p for p in properties if prop_slug(p) in args.properties)
+        plot_solutions(properties, solutes=args.solutes)
+        plot_solubility(solutes=args.solutes)
 
-ax.plot(T_KCl, sol_KCl, "-", c=COLORS["KCl"], label="KCl")
-ax.plot(T_LiCl, sol_LiCl_handbook, "--", c=COLORS["LiCl"], label="LiCl (CRC Handbook)")
-
-crystals = "LiCl,2H2O", "LiCl,H2O", "LiCl"
-symbols = ":", "-", ":"
-
-for crystal, symbol in zip(crystals, symbols):
-    Tmin, Tmax = solubility.formulas[crystal]["Lassin"].temperature_range
-    TT = np.linspace(Tmin, Tmax)
-    ss = solubility(crystal=crystal, T=TT, source="Lassin")
-    ax.plot(TT, ss, symbol, c=COLORS["LiCl"], label=f"{crystal} (Lassin)")
+    plt.show()
 
 
-# NaCl --------------
-
-T_hydrohalite = np.linspace(-10, 0.1)
-T_halite = np.linspace(0.1, 50)
-
-sol_hydrohalite = solubility("NaCl,2H2O", T=T_hydrohalite)
-sol_halite = solubility("NaCl", T=T_halite)
-
-c = COLORS["NaCl"]
-
-ax.plot(T_hydrohalite, sol_hydrohalite, "--", c=c, label="NaCl,2H2O (hydrohalite)")
-ax.plot(T_halite, sol_halite, "-", c=c, label="NaCl (halite)")
-
-
-# Na2SO4 ----------
-
-T_mirabilite = np.linspace(0, 32.38)
-T_thenardite = np.linspace(0, 50)
-
-sol_mirabilite = solubility("Na2SO4,10H2O", T=T_mirabilite)
-sol_thenardite = solubility("Na2SO4", T=T_thenardite)
-
-c = COLORS["Na2SO4"]
-
-ax.plot(T_mirabilite, sol_mirabilite, "--", c=c, label="Na2SO4,10H2O (mirabilite)")
-ax.plot(T_thenardite, sol_thenardite, "-", c=c, label="Na2SO4 (thenardite)")
-
-
-# LiBr ------------
-
-T3 = np.linspace(-25, 5.7)
-T2 = np.linspace(5.7, 34.6)
-T1 = np.linspace(34.6, 50)
-
-sol1 = solubility("LiBr,H2O", T=T1)
-sol2 = solubility("LiBr,2H2O", T=T2)
-sol3 = solubility("LiBr,3H2O", T=T3)
-
-c = COLORS["LiBr"]
-
-ax.plot(T1, sol1, "--", c=c, label="LiBr,H2O")
-ax.plot(T2, sol2, "-", c=c, label="LiBr,2H2O")
-ax.plot(T3, sol3, ":", c=c, label="LiBr,3H2O")
-
-
-# -----------------
-
-ax.set_xlabel("T (°C)")
-ax.set_ylabel("$m_\mathrm{sat}$ [mol/kg]")
-ax.set_xlim(-10, 50)
-ax.grid()
-ax.legend()
-
-
-# ================================ FINAL =====================================
-
-
-fig_w.tight_layout()
-plt.show()
+if __name__ == "__main__":
+    main()
