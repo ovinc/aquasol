@@ -184,7 +184,9 @@ class NeutralSolute(Solute):
         return f"Neutral solute: {self.formula.capitalize()}"
 
 
-neutral_solutes = (NeutralSolute(formula="glycerol", molar_mass=92.0938e-3),)
+neutral_solutes = (
+    NeutralSolute(formula="glycerol", molar_mass=92.09382e-3),
+)
 
 NEUTRAL_SOLUTES = {solute.formula: solute for solute in neutral_solutes}
 
@@ -195,7 +197,7 @@ NEUTRAL_SOLUTES = {solute.formula: solute for solute in neutral_solutes}
 SOLUTES = {
     **SALTS,
     **NEUTRAL_SOLUTES,
-}  # more solutes (possibly non-salts) can be added later
+}
 
 
 def get_solute(formula):

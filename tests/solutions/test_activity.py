@@ -222,6 +222,59 @@ def test_aw_glycerol_w02_20C():
     assert round(aw, 3) == 0.947
 
 
+# ------------------ More tests on glycerol water activity -------------------
+
+
+# Reference: Table 3 of Marcolli & Peter (2005), glycerol/water at 25 degC,
+# given as (mole fraction of water x_H2O, measured a_w).
+
+MARCOLLI_TABLE3 = [
+    (0.1078, 0.113), (0.3189, 0.255), (0.5171, 0.448), (0.6880, 0.636),
+    (0.8094, 0.783), (0.9204, 0.929), (0.9479, 0.956), (0.9864, 0.988),
+]
+
+
+def _w_from_xwater(x_w):
+    """Convert water mole fraction to glycerol mass fraction."""
+    from aquasol.constants import Mw, molar_mass
+    x_g = 1.0 - x_w
+    mg = molar_mass('glycerol')
+    return x_g * mg / (x_g * mg + x_w * Mw)
+
+
+def test_aw_glycerol_Marcolli_paper_Table3():
+    """UNIFAC (Marcolli) must reproduce the paper's Table 3 a_w values (+/-0.03)."""
+    for x_w, a_ref in MARCOLLI_TABLE3:
+        w = _w_from_xwater(x_w)
+        aw = water_activity('glycerol', w=w, T=25, source='Marcolli')
+        assert abs(aw - a_ref) < 0.03, (x_w, aw, a_ref)
+
+
+def test_aw_glycerol_Marcolli_limits():
+    """a_w -> 1 for pure water, a_w -> 0 for pure glycerol."""
+    assert water_activity('glycerol', w=0, T=25, source='Marcolli') == 1.0
+    assert water_activity('glycerol', w=1, T=25, source='Marcolli') == 0.0
+
+
+def test_aw_glycerol_Marcolli_array_and_monotonic():
+    """w can be an array (T scalar); a_w decreases with glycerol content, in (0, 1]."""
+    ws = [0.1, 0.3, 0.5, 0.7, 0.9]
+    aws = water_activity('glycerol', w=ws, T=25, source='Marcolli')
+    assert len(aws) == 5
+    scalars = [water_activity('glycerol', w=w, T=25, source='Marcolli') for w in ws]
+    assert np.allclose(aws, scalars)
+    assert np.all(np.diff(aws) < 0)
+    assert np.all((aws > 0) & (aws <= 1))
+
+
+def test_aw_glycerol_Marcolli_vs_Zhang():
+    """Marcolli (UNIFAC) and Zhang 2022 (default) agree within 5% at 25 degC."""
+    for w in [0.1, 0.3, 0.5, 0.7, 0.9]:
+        m = water_activity('glycerol', w=w, T=25, source='Marcolli')
+        z = water_activity('glycerol', w=w, T=25, source='Zhang')
+        assert abs(m / z - 1) < 0.05, (w, m, z)
+
+
 # Test extensions of water activity ------------------------------------------
 
 

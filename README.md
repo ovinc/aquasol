@@ -415,7 +415,7 @@ pore_aw_from_drop_conc(m=0.944, drop_volume=1, pore_volume=0.2)
 
 ## Available Solutes and Formulas
 
-Sorted by alphabetical order. When available, the sources are written in parentheses.
+Solutes sorted by alphabetical order. When available, the sources are written in parentheses.
 *Italics* indicate default source for that solute/property, if several are available.
 
 |  Solute  |  Water Activity  | Activity Coeff. |  Solubility  |
@@ -432,7 +432,7 @@ Sorted by alphabetical order. When available, the sources are written in parenth
 |  MgSO4   |                  |                 |              |
 |  Na2SO4  |   (2,12,*13*)    |    (12,*13*)    |     (13)     |
 |   NaCl   | (2,8,12,*13*,20) |  (8,12,*13*,20) | (*13*,16,17) |
-| glycerol |       (22)       |                 |              |
+| glycerol |    (*22*,29)     |                 |              |
 
 
 |  Solute  |        Density        | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
@@ -513,6 +513,8 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 (27) Laliberté, M., *A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data.* J. Chem. Eng. Data 54, 1725–1760 (2009).
 
 (28) Cheng, N.-S., *Formula for the Viscosity of a Glycerol-Water Mixture.* Ind. Eng. Chem. Res. 47, 3285–3288 (2008).
+
+(29) Marcolli, C. and Peter, T., *Water activity in polyol/water systems: new UNIFAC parameterization.* Atmos. Chem. Phys. 5, 1545-1555 (2005).
 
 
 
