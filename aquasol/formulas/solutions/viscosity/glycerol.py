@@ -5,13 +5,22 @@ Sources
 --- Takamura, K., Fischer, H. & Morrow, N. R.
     Physical properties of aqueous glycerol solutions.
     Journal of Petroleum Science and Engineering 98-99, 50-60 (2012).
+
+--- Cheng, N.-S.
+    Formula for the Viscosity of a Glycerol-Water Mixture.
+    Ind. Eng. Chem. Res. 47, 3285-3288 (2008).
 """
+
+import numpy as np
 
 from ...general import SolutionFormula
 from ...water.viscosity_atm import ViscosityAtm_IAPWS
 
 
 water_viscosity = ViscosityAtm_IAPWS()
+
+
+# ============================ Takamura viscosity ============================
 
 
 def k_zero(Tk):
@@ -59,6 +68,90 @@ class Viscosity_Glycerol_Takamura(SolutionFormula):
         return viscosity_takamura(w=w, T=T)
 
 
+# ============================= Cheng viscosity ==============================
+
+
+def viscosity_cheng_water(T):
+    """Dynamic viscosity of pure water from Cheng (2008), Eq. (21)
+
+    Parameters
+    ----------
+    T : float
+        temperature in °C
+
+    Returns
+    -------
+    float
+        viscosity in Pa.s
+    """
+    return 1e-3 * 1.790 * np.exp((-1230.0 - T) * T / (36100.0 + 360.0 * T))
+
+
+def viscosity_cheng_glycerol(T):
+    """Dynamic viscosity of pure glycerol from Cheng (2008), Eq. (22)
+
+    Parameters
+    ----------
+    T : float
+        temperature in °C
+
+    Returns
+    -------
+    float
+        viscosity in Pa.s
+    """
+    return 1e-3 * 12100.0 * np.exp((-1233.0 + T) * T / (9900.0 + 70.0 * T))
+
+
+def viscosity_cheng_mixture(w, T):
+    """Viscosity of a glycerol-water mixture from Cheng (2008), Eq. (14)
+
+    Valid for glycerol mass fraction 0-100 % and 0-100 °C at atmospheric
+    pressure. Reproduces the Segur & Oberstar (1951), Shankar & Kumar (1994)
+    and Chenlo et al. (2004) databases with average errors of 1.3 %, 2.3 % and
+    0.7 % respectively (max 3.5 %, 8.5 %, 2.2 %).
+
+    Parameters
+    ----------
+    w : float
+        glycerol mass fraction (0-1)
+    T : float
+        temperature in °C (0-100)
+
+    Returns
+    -------
+    eta_w : float
+        viscosity of pure water at T, in Pa.s
+    eta : float
+        viscosity of the mixture at (w, T), in Pa.s
+    """
+    a = 0.705 - 0.0017 * T
+    b = (4.9 + 0.036 * T) * a**2.5
+    alpha = 1.0 - w + (a * b * w * (1.0 - w)) / (a * w + b * (1.0 - w))
+    eta_w = viscosity_cheng_water(T)
+    eta_g = viscosity_cheng_glycerol(T)
+    eta = eta_g * np.exp(alpha * np.log(eta_w / eta_g))
+    return eta_w, eta
+
+
+class Viscosity_Glycerol_Cheng(SolutionFormula):
+
+    solute = "glycerol"
+    source = "Cheng"
+    temperature_unit = "C"
+    temperature_range = (0, 100)
+    concentration_unit = "w"
+    concentration_range = (0, 1)
+    with_water_reference = True
+
+    def calculate(self, w, T):
+        """Viscosity calculated from Cheng (2008)"""
+        return viscosity_cheng_mixture(w, T)
+
+
 # ========================== WRAP-UP OF FORMULAS =============================
 
-ViscosityFormulas_Glycerol = (Viscosity_Glycerol_Takamura,)
+ViscosityFormulas_Glycerol = (
+    Viscosity_Glycerol_Takamura,
+    Viscosity_Glycerol_Cheng,
+)
