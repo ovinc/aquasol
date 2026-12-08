@@ -54,7 +54,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Topic :: Scientific/Engineering :: Chemistry",
     "Topic :: Scientific/Engineering :: Physics",
-    "License :: OSI Approved :: CEA CNRS Inria Logiciel Libre License, version 2.1 (CeCILL-2.1)",
 ]
 dependencies = [
     "numpy",
@@ -73,6 +72,9 @@ Repository = "https://github.com/ovinc/aquasol.git"
 
 [tool.setuptools.packages.find]
 include = ["aquasol*"]
+
+[tool.setuptools_scm]
+# empty but needs to be there for setuptools_scm to run and find version from git
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
