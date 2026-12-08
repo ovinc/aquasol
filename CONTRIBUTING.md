@@ -7,17 +7,18 @@ Contributing to *aquasol* is possible in several ways. Here we show how to add *
 Formulas are managed by the `aquasol.formulas` module.
 All formulas are described by classes that inherit from `Formula`, defined in `aquasol.formulas.general`.
 
-- Formulas for water are present in the `aquasol.formulas.water` module and inherit from `WaterFormula`; they depend only on temperature (*T*)
+- Formulas for water are in `aquasol.formulas.water` and inherit from `WaterFormula`; they depend only on temperature (*T*)
 
-- Formulas for solutions are present in the `aquasol.formulas.solutions` module and inherit from `SolutionFormula` (dependence on *T* and concentration), or `SaturatedSolutionFormula` (dependence on *T* only)
+- Formulas for solutions are in `aquasol.formulas.solutions` and inherit from `SolutionFormula` (dependence on *T* and concentration), or `SaturatedSolutionFormula` (dependence on *T* only)
 
-**Important NOTE**: If the formula uses other formulas (e.g. solution formula using water quantity as reference), or conversions between concentration units (including `ionic_strength()`), please only import functions, classes etc. that are contained in the `aquasol.formulas` module (including `basic_conversions` or `ionic` in `aquasol.formulas.solutions`), or in the `aquasol.constants` module; **DO NOT** import from `aquasol`, `aquasol.water` or `aquasol.solutions`. This is to keep modules as independent from each other and prevent circular imports problems.
+**Important NOTE**: If the formula uses other formulas (e.g. a solution formula using a water quantity as reference), or conversions between concentration units (including `ionic_strength()`), only import from `aquasol.formulas` (including `basic_conversions` or `ionic` in `aquasol.formulas.solutions`), `aquasol.constants` or `aquasol.sources`; **DO NOT** import from `aquasol`, `aquasol.water` or `aquasol.solutions`. This keeps modules independent and prevents circular imports.
 
 - **OK Examples**:
     ```python
     from aquasol.constants import R, Mw, Patm, Pc, Tc
+    from aquasol.sources import IAPWS_95
     from aquasol.formulas.water.vapor_pressure import VaporPressure_IAPWS
-    from aquasol.formulas.solutions.ionic import ionic strength
+    from aquasol.formulas.solutions.ionic import ionic_strength
     from aquasol.formulas.solutions.basic_conversions import basic_convert
     ```
 
@@ -25,60 +26,84 @@ All formulas are described by classes that inherit from `Formula`, defined in `a
     ```python
     from aquasol import ps, dp, cv
     from aquasol.water import vapor_pressure
-    from aquasol.solutions import ionic strength
+    from aquasol.solutions import ionic_strength
     from aquasol.solutions import convert
     ```
 
+### Registering a new source (required for new papers)
+
+- Add the reference in `aquasol/sources.py` (two-step style), then register it:
+
+    ```python
+    MYSOURCE = Source(
+        "MySource",
+        number=30,          # next free number for this section
+        section="solutions",  # 'water' and 'solutions' have separate numberings
+        year=2025,
+        citation="Author, A., Title ... Journal ... (2025).",
+        doi="10.xxxx/...",
+    )
+    register(MYSOURCE)
+    ```
+
+  `Source` subclasses `str`, so `source = MYSOURCE` is equivalent to `source = "MySource"`.
+
+- The README *Sources* list and index tables can be generated from the registry (`references()`, `properties_using()`, `get_source_info()`), so the `used_for` tags never need to be maintained by hand.
+
 ### *Water* formula
 
-- Go to the module of the specific property where you want to add a formula (e.g. `aquasol/formulas/water/surface_tension.py`).
+- Go to the module of the property you want to extend (e.g. `aquasol/formulas/water/surface_tension.py`).
 
-- Add class for the formula, inheriting from `WaterFormula`, with the following characteristics :
+- Add a class inheriting from `WaterFormula`, with:
 
     - **Class attributes**:
-        - `source` [str]: short name describing the source for the formula
-        - `temperature_range` [tuple of floats]: validity Tmin, Tmax for the formula)
+        - `source`: short name of the source. Use a registered `Source` from `aquasol/sources.py` (e.g. `from ...sources import IAPWS_95`, then `source = IAPWS_95`) so the full citation is attached automatically; a plain string also works.
+        - `temperature_range` [tuple of floats]: validity (Tmin, Tmax)
         - `temperature_unit` [str]: `'C'` or `'K'`
 
-    - **Method** `calculate(self, T)`, which takes temperature as an input (in the units defined above) and returns the calculated property in SI units.
+    - **Method** `calculate(self, T)`: takes temperature (in `temperature_unit`) and returns the property in SI units.
 
-- Add the class to the tuple gathering all formulas at the end of file of the property module (e.g. `aquasol/formulas/water/surface_tension.py`)
+- Add the class to the tuple of formulas at the end of the property module file.
 
+- Register the source in `aquasol/sources.py` (see *Registering a new source*).
 
 ### *Solutions* formula
 
-The strategy is similar to that for water, but with a few extra steps.
+Same strategy as for water, with a few extra steps.
 
-- Go to the module of the specific property where you want to add a formula (e.g. `aquasol/formulas/solutions/surface_tension`).
+- Go to the module of the property you want to extend (e.g. `aquasol/formulas/solutions/surface_tension`).
 
 - Decide where to add the formula:
 
-    - If the formula is for just one specific solute, add it directly to the file bearing the name of the solute (e.g., `aquasol/formulas/solutions/surface_tension/NaCl.py`)
+    - If it is for one specific solute, add it to the solute file (e.g. `aquasol/formulas/solutions/surface_tension/NaCl.py`)
 
-    - If the solute file does not exist (solute not documented before), add it and use the file for *NaCl* as a template.
+    - If the solute file does not exist yet, create it using the *NaCl* file as a template.
 
-    - If the formula can describe different solutes (e.g. same equation with different coefficients), it is preferrable to create a new, single file gathering all formulas for different solutes, then import the formulas in each solute file (see e.g. how it is done for *LiCl* and *CaCl2* in the `conde.py`, `LiCl.py` and `CaCl2.py` files in `aquasol/formulas/solutions/surface_tension/`)
+    - If the formula can describe several solutes (same equation, different coefficients), prefer one shared file with all solute formulas, imported into each solute file (see e.g. `conde.py`, `LiCl.py`, `CaCl2.py` in `aquasol/formulas/solutions/surface_tension/`).
 
-- Add class for the formula, inheriting from `SolutionFormula` or `SaturatedSolutionFormula`, with the following characteristics :
+- Add a class inheriting from `SolutionFormula` or `SaturatedSolutionFormula`, with:
 
     - **Class attributes**:
         - `source`, `temperature_range`, `temperature_unit` (same as for water)
-        - `concentration_range` [tuple of floats]: validity c_min, c_max for the formula
-        - `concentration_unit`: [str], any concentration type accepted by `aquasol.convert()`, e.g. molality (`'m'`), weight fraction (`'w'`), etc.)
-        - if formula returns both the value and a reference value (value at zero concentration), set `with_water_reference = True`.
+        - `concentration_range` [tuple of floats]: validity (c_min, c_max)
+        - `concentration_unit` [str]: any unit accepted by `aquasol.convert()` (e.g. `'m'`, `'w'`)
+        - if the formula returns both the value and the zero-concentration reference, set `with_water_reference = True`.
 
-    - **Method** `calculate(self, c, T)`, which takes concentration and temperature as an input (in the units defined above) and returns the calculated property in SI units; if `with_water_reference`, the method should return a tuple `(v0, v)` with `v0` the value of the property at zero concentration.
+    - **Method** `calculate(self, c, T)`: takes concentration and temperature (in the units above), returns the property in SI units; if `with_water_reference`, return a tuple `(v0, v)`.
 
-- Add the class to the tuple gathering all formulas at the end of file of each solute file (e.g. `aquasol/formulas/solutions/surface_tension/NaCl.py`)
+- Add the class to the tuple of formulas at the end of each solute file (e.g. `.../surface_tension/NaCl.py`).
 
-- If adding solutes that were not documented before for the considered property, also add the tuple to the init file of the property module (e.g. `aquasol/formulas/solutions/surface_tension/__init__.py`), similarly to other existing solutes.
+- If adding solutes not yet documented for this property, also add their tuple in the property module's `__init__.py` (e.g. `aquasol/formulas/solutions/surface_tension/__init__.py`).
 
+- Register the source in `aquasol/sources.py` (see *Registering a new source*).
 
 ### Final steps for both *water* and *solutions* formulas
 
-- Update **README.md** with new entry in the *Sources* reference list, and for solutions with adequate crosses in the *Available Solutes* table.
+- Register the source in `aquasol/sources.py` if not done yet (see *Registering a new source*).
 
-- Add tests in **tests** folder and run all tests of aquasol to make sure nothing is broken (type `pytest` in console while being in the root folder of the *aquasol* project).
+- Update **README.md**: add the entry in the *Sources* list (or generate it from `aquasol.sources.references()`), add crosses in the *Available Solutes* table (default source in *italics*), and update the index table (`source` strings + property tags, generatable via `properties_using()`).
+
+- Add tests in the **tests** folder and run `pytest` from the project root to make sure nothing is broken.
 
 
 ## Create new property
@@ -87,13 +112,11 @@ The strategy is similar to that for water, but with a few extra steps.
 
 #### 1. Define new formulas in `aquasol.formulas`
 
-- Create new file in `aquasol.formulas.water`, which will contain the formulas for the new property.
+- Create a new file in `aquasol.formulas.water` for the new property.
 
-- Add formulas in that file (see *Add formula (to existing property)* section above)
+- Add the formulas (see *Add formula* above); set `default = True` on one formula class.
 
-- One of the formulas has to be designed as the default formula to use for the particular property. This is achieved by setting the class attribute `default=True` in the formula class.
-
-- Create a tuple containing all formula classes at the end of the file (see other property files for examples), e.g. in `vapor_pressure` module:
+- Create a tuple with all formula classes at the end of the file, e.g. in the `vapor_pressure` module:
     ```python
     VaporPressureFormulas = (
         VaporPressure_IAPWS,
@@ -102,24 +125,21 @@ The strategy is similar to that for water, but with a few extra steps.
     )
     ```
 
-#### 2. Define new property in `aquasol.water`
+#### 2. Define the new property in `aquasol.water`
 
-- Create new class inheriting from `WaterProperty` in `aquasol/water/properties.py`, which will describe the new property and gather all available formulas. Then, go to *Final steps* section below.
-
+- Create a class inheriting from `WaterProperty` in `aquasol/water/properties.py`, then go to *Final steps* below.
 
 ### Solution property
 
 #### 1. Define new formulas in `aquasol.formulas`
 
-- Create new folder in `aquasol.formulas.water` with an ``__init__.py`` empty file. This module will contain all formulas for the new property.
+- Create a new folder in `aquasol.formulas.solutions` with an empty `__init__.py`; it will contain all formulas for the new property.
 
-- In that new folder, also create one python file per solute (e.g. `NaCl.py`) that will be defined.
+- In that folder, create one file per solute (e.g. `NaCl.py`).
 
-- Add formulas in the module (see *Add formula (to existing property)* section above).
+- Add the formulas (see *Add formula* above); set `default = True` on one formula class per solute file.
 
-- One of the formulas in each solute file has to be designed as the default formula to use for the particular property and given solute. This is achieved by setting the class attribute `default=True` in the formula class.
-
-- Create a tuple containing all formula classes at the end of each solute file (see other property files for examples), e.g. in `aquasol/formulas/solutions/density/NaCl.py`:
+- Create a tuple with the formula classes at the end of each solute file, e.g. in `aquasol/formulas/solutions/density/NaCl.py`:
     ```python
     Density_NaCl_Formulas = (
         Density_NaCl_Simion,
@@ -128,7 +148,7 @@ The strategy is similar to that for water, but with a few extra steps.
     )
     ```
 
-- In the empty `__init__.py` file previously created in the property module, import all solute formulas and create a new tuple with all formulas for all solutes, e.g. in `aquasol/formulas/solutions/density/__init__.py`:
+- In the property module's `__init__.py`, import all solute tuples and combine them, e.g. in `aquasol/formulas/solutions/density/__init__.py`:
     ```python
     from .KCl import Density_KCl_Formulas
     from .LiCl import Density_LiCl_Formulas
@@ -141,45 +161,28 @@ The strategy is similar to that for water, but with a few extra steps.
     )
     ```
 
-#### 2. Define new property in `aquasol.solutions`
+#### 2. Define the new property in `aquasol.solutions`
 
-- Create new class inheriting from `SolutionProperty` (or equivalent, e.g. `SolubilityProperty`) in `aquasol/solution/properties.py`, which will describe the new property and gather all available formulas. Then, go to *Final steps* section below.
-
+- Create a class inheriting from `SolutionProperty` (or equivalent, e.g. `SolubilityProperty`) in `aquasol/solutions/properties.py`, then go to *Final steps* below.
 
 ### Final steps for both *water* and *solutions* properties
 
-- In the new property class, define the following class attributes:
-    - `quantity` [str]: short title for the property
-    - `unit` [str]: what is the physical unit (SI) of the quantity
-    - `Formulas` [tuple]: put here the tuple of formulas defined above, e.g.
-        ```python
-        Formulas = VaporPressureFormulas
-        ```
-        or
-        ```python
-        Formulas = DensityFormulas
-        ```
-        with the examples above
+- In the new property class, define:
+    - `quantity` [str]: short title of the property
+    - `unit` [str]: SI unit
+    - `Formulas` [tuple]: the tuple of formulas defined above, e.g. `Formulas = VaporPressureFormulas`
 
-- Also include a docstring in that new class, with a one-liner describing the property and some examples; a more general docstring describing possible inputs etc. is automatically added by `Property` base classes.
+- Add a docstring to the class with a one-liner and examples; the generic input/output docstring is added automatically by the `Property` base classes.
 
-- At the end of the `properties.py` file, instantiate an object of the class; this object will be the function accessible to the user for the specific property(*).
+- Instantiate the class at the end of `properties.py`; this object is the user-facing "function" for the property(*).
 
-- Import that object in the `__init__.py` file of the module (`water` or `solutions`) so that it is accessible to the user by calling `from aquasol.water import ...` or `from aquasol.solutions import ...`
+- Import that object in the module's `__init__.py` (`water` or `solutions`) so users can do `from aquasol.water import ...` / `from aquasol.solutions import ...`.
 
-- Update **README.md** with descriptions of the new property and some examples.
+- Update **README.md** with the new property and examples.
 
-- Add a plot of the new property data in the **\__main\__.py** file in `aquasol`.
+- Add a plot of the new property in `aquasol/__main__.py`.
 
-- Go to the root folder of `aquasol` and run the two following commands to make sure nothing is broken:
-    - Run tests [requires pytest installed]
-        ```bash
-        pytest
-        ```
-    - Check graphs [requires matplotlib installed]
-        ```bash
-        python -m aquasol
-        ```
+- From the project root, run `pytest` and `python -m aquasol` (requires pytest / matplotlib) to make sure nothing is broken.
 
-(*) These objects are not true python functions but objects from callable classes, which act as functions but with extra attributes, e.g. all sources available can be accessed with `.sources` attribute.
+(*) These objects are not true functions but callable class instances, which act as functions with extra attributes, e.g. `.sources` lists all available sources.
 

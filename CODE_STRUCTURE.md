@@ -9,6 +9,8 @@ The code contains low-level modules:
 
 - `aquasol.format` gather useful tools for checking (e.g. validity range, correct units etc.) and formatting (e.g. data in the right units).
 
+- `aquasol.sources` registers all bibliographic references (`Source` objects) behind the `source=` strings used by the formulas, with helpers `get_source_info()`, `references()` and `properties_using()`. It imports nothing at module level (`properties_using()` lazily imports `aquasol.water`/`aquasol.solutions` inside the function), so it is safe to import from `aquasol.formulas` without circular-import risk.
+
 - `aquasol.formulas` with all raw formulas for the properties of water and solutions
 
 The main modules rely on the above ones to provide higher-level interfaces and user-friendly functions:
@@ -49,5 +51,7 @@ The pattern of calls and imports in `aquasol.solutions` is summarized below.
 `basic_convert()` (**formulas.solutions.basic_conversions**)
 
 For the same reason, the `aquasol.properties` module, which defines base classes for properties, cannot import `convert()` directly (see above).
+
+Rule of thumb: low-level modules (`aquasol.constants`, `aquasol.format`, `aquasol.sources`, `aquasol.formulas`) may be imported from anywhere, including from `aquasol.formulas`; `aquasol.properties`, `aquasol.water` and `aquasol.solutions` must not be imported from the lower-level modules.
 
 For now, such a problem only arises with density-related parameters such as molarity, but be vigilant for possible circular import problems when adding new properties.

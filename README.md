@@ -154,7 +154,7 @@ molar_volume(condition='atm')  # using atmosph. density instead of sat.
 Sources
 -------
 
-Below are the sources for water vapor pressure (1, 2, 3), density (1, 4, 5), surface tension (6), diffusivity in air (7, 8), viscosity (9)
+Below are the sources for water vapor pressure (1, 2, 3), density (1, 4, 5, 11), surface tension (6), diffusivity in air (7, 8), viscosity (9), dielectric constant (10)
 
 (1) Wagner, W. & Pruß, A. *The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.* Journal of Physical and Chemical Reference Data 31, 387–535 (2002). [*]
 
@@ -176,8 +176,28 @@ Below are the sources for water vapor pressure (1, 2, 3), density (1, 4, 5), sur
 
 (10) Archer, D. G. & Wang, P. *The Dielectric Constant of Water and Debye-Hückel Limiting Law Slopes.* Journal of Physical and Chemical Reference Data 19, 371-411 (1990).
 
+(11) Conde, M. R., *Properties of aqueous solutions of lithium and calcium chlorides: formulations for use in air conditioning equipment design.*
+International Journal of Thermal Sciences 43, 367–382 (2004).
+
 [*] Recommended by IAPWS.
 
+Here is how these sources are named when calling `source=` in the aquasol functions:
+
+|  #   | `source`    | Used for        |
+|:----:|:------------|:----------------|
+| (1)  | `IAPWS`     | psat, ρ_sat     |
+| (2)  | `Wexler`    | psat            |
+| (3)  | `Bridgeman` | psat            |
+| (4)  | `IAPWS`     | ρ_atm           |
+| (5)  | `Kell`      | ρ_atm           |
+| (6)  | `IAPWS`     | σ               |
+| (7)  | `Massman`   | D               |
+| (8)  | `MM72`      | D               |
+| (9)  | `IAPWS`     | η               |
+| (10) | `IAPWS`     | ε               |
+| (11) | `Conde`     | ρ_sat           |
+
+Info about sources can be accessed via the `aquasol.sources` module (see below).
 
 SOLUTIONS
 =========
@@ -457,6 +477,45 @@ Solutes sorted by alphabetical order. When available, the sources are written in
 Sources
 -------
 
+The solute tables above refer to the sources below by number. Quick index
+(`source` = string to pass in aquasol; property tags: aw = water
+activity, γ = activity coeff., sol. = solubility, ρ = density, σ = surface
+tension, n = refractive index, κ = conductivity, η = viscosity):
+
+|  #   | `source`           | Used for     |
+|:----:|:-------------------|:-------------|
+| (1)  | `Conde`            | aw, ρ, σ     |
+| (2)  | `Clegg`            | aw, ρ        |
+| (3)  | `Al Ghafri`        | ρ            |
+| (4)  | `Tang`             | ρ            |
+| (5)  | `Simion`           | ρ            |
+| (6)  | `Dutcher`          | σ            |
+| (7)  | `Tan`              | n            |
+| (8)  | `Tang`             | aw, γ, ρ     |
+| (9)  | `McKee`            | κ            |
+| (10) | `Tang`             | ρ            |
+| (11) | `Steiger`          | ρ, σ         |
+| (12) | `Steiger 2005`     | aw, γ        |
+| (13) | `Steiger 2008`     | aw, γ, sol.  |
+| (14) | `Krumgalz`         | ρ            |
+| (15) | `Clegg`            | ρ            |
+| (16) | `Sparrow`          | sol.         |
+| (17) | `CRC Handbook`     | sol.         |
+| (18) | `Duvall`           | sol.         |
+| (19) | `Patil`            | aw           |
+| (20) | `Pitzer`           | aw, γ        |
+| (21) | `Tang`             | n            |
+| (22) | `Zhang`            | aw           |
+| (23) | `Volk`             | ρ            |
+| (24) | `Mao&Duan`         | η            |
+| (25) | `Takamura`         | η            |
+| (26) | `Lassin`           | aw, γ, sol.  |
+| (27) | `Laliberte`        | ρ, η         |
+| (28) | `Cheng`            | η            |
+| (29) | `Marcolli`         | aw           |
+
+Full citations in numerical order:
+
 (1) Conde, M. R., *Properties of aqueous solutions of lithium and calcium chlorides: formulations for use in air conditioning equipment design.*
 International Journal of Thermal Sciences 43, 367–382 (2004).
 
@@ -515,6 +574,45 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 (28) Cheng, N.-S., *Formula for the Viscosity of a Glycerol-Water Mixture.* Ind. Eng. Chem. Res. 47, 3285–3288 (2008).
 
 (29) Marcolli, C. and Peter, T., *Water activity in polyol/water systems: new UNIFAC parameterization.* Atmos. Chem. Phys. 5, 1545-1555 (2005).
+
+Info about sources can be accessed via the `aquasol.sources` module (see below).
+
+
+Sources
+=======
+
+The `aquasol.sources` module allows to programatically interact with the literature sources
+of the water and solution modules.
+
+Every formula's `source` string (e.g. `'Lassin'`) is registered in
+`aquasol/sources.py` as a `Source` object that also carries the full
+citation, DOI, year and README reference number:
+
+```python
+from aquasol.sources import get_source_info, references, properties_using
+from aquasol.sources import LASSIN                 # named Source object
+
+LASSIN.citation        # full reference text
+LASSIN.doi             # '10.2475/ajs.315.3.189'
+LASSIN.number          # 26 (number in the tables above)
+
+get_source_info('Tang')   # list of Source objects sharing the 'Tang' string
+references('solutions')   # all solution sources, ordered by reference number
+properties_using('Lassin')  # {'water activity': ['LiCl'], 'activity coefficient': ['LiCl'],
+                            #  'solubility': ['LiCl', 'LiCl,2H2O', 'LiCl,H2O']}
+```
+
+`properties_using()` is derived live from the property objects, so it always
+reflects the code. In formula classes, use the named objects so that e.g.
+solubility.sources['LiCl,H2O'][0].citation works directly:
+
+```python
+from ...sources import LASSIN
+class Solubility_LiCl_H2O_BRGM_Base(...):
+    source = LASSIN        # a Source, but still the string 'Lassin'
+```
+
+Notes: `Source` subclasses `str`, so `source = LASSIN` is fully backward-compatible with `source='Lassin'`; `properties_using` needs the package imported (it lazily imports `aquasol.water`/`aquasol.solutions` itself).
 
 
 
