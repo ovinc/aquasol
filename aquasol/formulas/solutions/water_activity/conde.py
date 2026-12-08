@@ -9,6 +9,7 @@ International Journal of Thermal Sciences 43, 367-382 (2004).
 
 import numpy as np
 
+from ....sources import CONDE
 from ....constants import Tc
 from ...general import SolutionFormula
 
@@ -51,7 +52,7 @@ def aw_conde(w, T, coeffs):
 
 
 class WaterActivity_Conde_Base(SolutionFormula):
-    source = "Conde"
+    source = CONDE
     solute = "CaCl2"
 
     temperature_unit = "C"

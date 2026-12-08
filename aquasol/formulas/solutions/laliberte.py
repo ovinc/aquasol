@@ -15,6 +15,7 @@ Many other solutes are available if needed, see paper.
 
 import numpy as np
 
+from ...sources import LALIBERTE
 from ..general import SolutionFormula
 
 
@@ -90,7 +91,7 @@ def density_laliberte(w, T, coeffs):
 
 class Formula_Laliberte_Base(SolutionFormula):
     solute = None  # Define in subclasses
-    source = "Laliberte"
+    source = LALIBERTE
     temperature_unit = "C"
     temperature_range = None  # Define in subclasses
     concentration_unit = "w"

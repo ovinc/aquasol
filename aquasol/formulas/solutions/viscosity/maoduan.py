@@ -10,6 +10,7 @@ Int J Thermophys 30, 1510-1523 (2009).
 
 import numpy as np
 
+from ....sources import MAO_DUAN
 from ...general import SolutionFormula
 from ...water.density_atm import DensityAtm_IAPWS
 
@@ -88,7 +89,7 @@ def viscosity_solution(m, T, coeffs):
 
 
 class Viscosity_MaoDuan_Base(SolutionFormula):
-    source = "Mao&Duan"
+    source = MAO_DUAN
 
     temperature_unit = "K"
     temperature_range = (273, 623)

@@ -40,6 +40,7 @@ Sources
   doi:10.1021/je8008123
 """
 
+from ....sources import SIMION, STEIGER_2022, CLEGG_2011
 from ...general import SolutionFormula
 from ...water.density_atm import DensityAtm_IAPWS
 
@@ -52,7 +53,7 @@ from ..laliberte import Density_Laliberte_Base
 
 
 class Density_NaCl_Simion(SolutionFormula):
-    source = "Simion"
+    source = SIMION
     solute = "NaCl"
 
     temperature_unit = "C"
@@ -107,7 +108,7 @@ class Density_NaCl_AlGhafri(Density_NaCl_AlGhafri_Base):
 
 
 class Density_NaCl_Steiger(SolutionFormula):
-    source = "Steiger"
+    source = STEIGER_2022
     solute = "NaCl"
 
     temperature_unit = "C"
@@ -129,7 +130,7 @@ class Density_NaCl_Krumgalz(Density_NaCl_Krumgalz_Base):
 
 
 class Density_NaCl_Clegg(SolutionFormula):
-    source = "Clegg"
+    source = CLEGG_2011
     solute = "NaCl"
 
     temperature_unit = "K"

@@ -14,13 +14,14 @@ Equation references
 - Temperature dependence of interaction parameters: eq. (7).
 """
 
+from ....sources import LASSIN
 from ....format import make_array_method
 from ...general import SolutionFormula
 from ..lassin import aw_model1, aw_model2
 
 
 class WaterActivity_LiCl_BRGM_Base(SolutionFormula):
-    source = "Lassin"
+    source = LASSIN
     solute = "LiCl"
     temperature_unit = "C"
     concentration_unit = "m"

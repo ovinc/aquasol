@@ -11,11 +11,12 @@ Tan & Huang, J. Chem. Eng. Data  (2015).
 (Valid from w = 0 to w = 0.25 and for temperatures between 20 and 45°C)
 """
 
+from ....sources import TAN
 from ...general import SolutionFormula
 
 
 class RefractiveIndex_Tan_Base(SolutionFormula):
-    source = "Tan"
+    source = TAN
 
     temperature_unit = "C"
     temperature_range = (20, 45)

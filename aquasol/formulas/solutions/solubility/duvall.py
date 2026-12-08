@@ -14,11 +14,12 @@ Note: the paper has sign errors that I have corrected
 
 import numpy as np
 
+from ....sources import DUVALL
 from ...general import SaturatedSolutionFormula
 
 
 class Solubility_Duvall_Base(SaturatedSolutionFormula):
-    source = "Duvall"
+    source = DUVALL
     concentration_unit = "x"
     temperature_unit = "K"
 

@@ -27,6 +27,7 @@ Sources
   doi:10.1021/je8008123
 """
 
+from ....sources import CLEGG_2011
 from ...general import SolutionFormula
 from ...water.density_atm import DensityAtm_IAPWS
 
@@ -49,7 +50,7 @@ class Density_Na2SO4_Krumgalz(Density_Na2SO4_Krumgalz_Base):
 
 
 class Density_Na2SO4_Clegg(SolutionFormula):
-    source = "Clegg"
+    source = CLEGG_2011
     solute = "Na2SO4"
 
     temperature_unit = "K"

@@ -10,11 +10,12 @@ Sources
     (2009)
 """
 
+from ...sources import IAPWS_VISCOSITY
 from ..general import WaterFormula
 
 
 class ViscosityAtm_IAPWS(WaterFormula):
-    source = "IAPWS"
+    source = IAPWS_VISCOSITY
     temperature_unit = "K"
     temperature_range = (253.15, 383.15)
     default = True

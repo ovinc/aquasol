@@ -12,12 +12,13 @@ J. Phys. Chem. 77, 2300-2308
 (1973)
 """
 
+from ....sources import PITZER
 from ...general import SolutionFormula
 from ..pitzer import PitzerActivityOriginal
 
 
 class ActivityCoefficient_Pitzer_Base(SolutionFormula):
-    source = "Pitzer"
+    source = PITZER
 
     temperature_unit = "K"
     temperature_range = (298.15, 298.15)

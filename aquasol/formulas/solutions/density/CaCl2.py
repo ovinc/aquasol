@@ -35,6 +35,7 @@ International Journal of Thermal Sciences 43, 367-382 (2004).
   doi:10.1021/je8008123
 """
 
+from ....sources import CONDE
 from ...general import SolutionFormula
 from ...water.density_atm import DensityAtm_IAPWS
 
@@ -45,7 +46,7 @@ from ..laliberte import Density_Laliberte_Base
 
 
 class Density_CaCl2_Conde(SolutionFormula):
-    source = "Conde"
+    source = CONDE
     solute = "CaCl2"
 
     temperature_unit = "K"

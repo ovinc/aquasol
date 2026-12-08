@@ -1,42 +1,42 @@
 """Registry of reference sources used by aquasol formulas.
 
-Each formula class has a `source` attribute: a short string used as the
-`source=` keyword (e.g. `'Lassin'`). This module connects those strings
-to the full bibliographic references (`Source` objects), so that both the
+Each formula class has a ``source`` attribute: a short string used as the
+``source=`` keyword (e.g. ``'Lassin'``). This module connects those strings
+to the full bibliographic references (``Source`` objects), so that both the
 code and the documentation (README tables) have a single source of truth.
 
 Design notes
 ------------
-- `Source` subclasses `str`, so it can be used anywhere a plain source
-  string is expected (dict keys, `source=` comparisons, etc.). Formula
+- ``Source`` subclasses ``str``, so it can be used anywhere a plain source
+  string is expected (dict keys, ``source=`` comparisons, etc.). Formula
   classes may keep plain strings; registration is optional but recommended.
-- Several source strings are shared by different papers (e.g. `'Tang'` is
-  used for four different Tang papers, `'IAPWS'` for five IAPWS releases).
-  Therefore `BY_NAME` maps each string to a *list* of `Source` objects,
-  disambiguated by the property that uses them and by `number`.
-- `number` is the reference number used in the README (each module --
-  water / solutions -- has its own numbering, given by `section`).
-- `used_for` is NOT stored here: it is derived from the property objects
-  (see `properties_using` below), so it cannot drift out of sync.
+- Several source strings are shared by different papers (e.g. ``'Tang'``,
+  ``'IAPWS'``, ``'Clegg'``). Therefore ``BY_NAME`` maps each string to a
+  *list* of ``Source`` objects, disambiguated by the property that uses
+  them and by ``number``.
+- ``number`` is the reference number used in the README (each module --
+  water / solutions -- has its own numbering, given by ``section``).
+- ``used_for`` is NOT stored here: it is derived from the property objects
+  (see ``properties_using`` below), so it cannot drift out of sync.
 
 Examples
 --------
 >>> from aquasol.sources import get_source_info, SOURCES, LASSIN
 >>> get_source_info('Lassin')            # list of Source objects
 >>> LASSIN.citation                      # full reference
->>> LASSIN.number                        # 26 (README number)
+>>> LASSIN.number                        # 24 (README number)
 """
 
 
 class Source(str):
-    """A source identifier (the `source=` string) carrying its reference.
+    """A source identifier (the ``source=`` string) carrying its reference.
 
     Parameters
     ----------
     name : str
-        Short source string as used in the code, e.g. `'Lassin'`.
+        Short source string as used in the code, e.g. ``'Lassin'``.
     number : int, optional
-        Reference number in the README of the given `section`.
+        Reference number in the README of the given ``section``.
     section : str
         'water' or 'solutions' (each has its own numbering in the README).
     citation : str
@@ -298,7 +298,7 @@ register(CONDE_WATER)
 
 
 
-# ============================== SOLUTIONS (1-29) ==============================
+# ============================== SOLUTIONS (1-27) ==============================
 
 CONDE = Source(
     "Conde",
@@ -337,18 +337,21 @@ AL_GHAFRI = Source(
 )
 register(AL_GHAFRI)
 
-TANG_1996 = Source(
+TANG_1997 = Source(
     "Tang",
     number=4,
     section="solutions",
-    year=1996,
-    citation="Tang, I. N., Chemical and size effects of hygroscopic aerosols "
-    "on light scattering coefficients. J. Geophys. Res. Atmos. 101, "
-    "19245-19250 (1996).",
-    doi="10.1029/96JD01877",
-    note="density.",
+    year=1997,
+    citation="Tang, I. N., Thermodynamic and optical properties of mixed-salt "
+    "aerosols of atmospheric importance. J. Geophys. Res. 102, "
+    "1883-1893 (1997).",
+    doi="10.1029/97JD01111",
+    note="Merged Tang papers: density of KCl/NaCl (orig. Tang 1996) and Na2SO4 "
+    "(orig. Tang & Munkelwitz 1991), and refractive index, all from the "
+    "Table I compilation of this paper. aw/gamma of KCl/NaCl use the "
+    "separate Tang 1986 measurements (#8).",
 )
-register(TANG_1996)
+register(TANG_1997)
 
 SIMION = Source(
     "Simion",
@@ -410,22 +413,9 @@ MCKEE = Source(
 )
 register(MCKEE)
 
-TANG_1991 = Source(
-    "Tang",
-    number=10,
-    section="solutions",
-    year=1991,
-    citation="Tang, I. N. & Munkelwitz, H. R., Simultaneous Determination of "
-    "Refractive Index and Density of an Evaporating Aqueous Solution "
-    "Droplet. Aerosol Sci. Technol. 15, 201-207 (1991).",
-    doi="10.1080/10407829108014036",
-    note="density.",
-)
-register(TANG_1991)
-
 STEIGER_2022 = Source(
     "Steiger",
-    number=11,
+    number=10,
     section="solutions",
     year=2022,
     citation="Talreja-Muthreja, T., Linnow, K., Enke, D. & Steiger, M., "
@@ -438,7 +428,7 @@ register(STEIGER_2022)
 
 STEIGER_2005 = Source(
     "Steiger 2005",
-    number=12,
+    number=11,
     section="solutions",
     year=2005,
     citation="Steiger, M., Crystal growth in porous materials-I: The "
@@ -450,7 +440,7 @@ register(STEIGER_2005)
 
 STEIGER_2008 = Source(
     "Steiger 2008",
-    number=13,
+    number=12,
     section="solutions",
     year=2008,
     citation="Steiger, M., Kiekbusch, J. & Nicolai, An improved model "
@@ -462,7 +452,7 @@ register(STEIGER_2008)
 
 KRUMGALZ = Source(
     "Krumgalz",
-    number=14,
+    number=13,
     section="solutions",
     year=1996,
     citation="Krumgalz, B. S., Pogorelsky, R. & Pitzer, K. S., Volumetric "
@@ -474,7 +464,7 @@ register(KRUMGALZ)
 
 CLEGG_2011 = Source(
     "Clegg",
-    number=15,
+    number=14,
     section="solutions",
     year=2011,
     citation="Clegg, S. L. & Wexler, A. S., Densities and Apparent Molar "
@@ -487,7 +477,7 @@ register(CLEGG_2011)
 
 SPARROW = Source(
     "Sparrow",
-    number=16,
+    number=15,
     section="solutions",
     year=2003,
     citation="Sparrow, B. S., Empirical equations for the thermodynamic "
@@ -499,7 +489,7 @@ register(SPARROW)
 
 CRC_HANDBOOK = Source(
     "CRC Handbook",
-    number=17,
+    number=16,
     section="solutions",
     year=2023,
     citation="CRC Handbook of Chemistry and Physics: A Ready-Reference Book of "
@@ -509,7 +499,7 @@ register(CRC_HANDBOOK)
 
 DUVALL = Source(
     "Duvall",
-    number=18,
+    number=17,
     section="solutions",
     year=2001,
     citation="Duvall, K. N., Dirksen, J. A. & Ring, T. A., Ostwald-Meyers "
@@ -521,7 +511,7 @@ register(DUVALL)
 
 PATIL = Source(
     "Patil",
-    number=19,
+    number=18,
     section="solutions",
     year=1990,
     citation="Patil, K. R., Tripathi, A. D., Pathak, G. & Katti, S. S., "
@@ -534,7 +524,7 @@ register(PATIL)
 
 PITZER = Source(
     "Pitzer",
-    number=20,
+    number=19,
     section="solutions",
     year=1973,
     citation="Pitzer, K. S. & Mayorga, G., Thermodynamics of electrolytes. II. "
@@ -544,22 +534,9 @@ PITZER = Source(
 )
 register(PITZER)
 
-TANG_1997 = Source(
-    "Tang",
-    number=21,
-    section="solutions",
-    year=1997,
-    citation="Tang, I. N., Thermodynamic and optical properties of mixed-salt "
-    "aerosols of atmospheric importance. J. Geophys. Res. 102, "
-    "1883-1893 (1997).",
-    doi="10.1029/97JD01111",
-    note="refractive index.",
-)
-register(TANG_1997)
-
 ZHANG = Source(
     "Zhang",
-    number=22,
+    number=20,
     section="solutions",
     year=2022,
     citation="Zhang, L., Grace, P. M. & Sun, D.-W., An accurate water activity "
@@ -571,7 +548,7 @@ register(ZHANG)
 
 VOLK = Source(
     "Volk",
-    number=23,
+    number=21,
     section="solutions",
     year=2018,
     citation="Volk, A. & Kähler, C. J., Density model for aqueous glycerol "
@@ -582,7 +559,7 @@ register(VOLK)
 
 MAO_DUAN = Source(
     "Mao&Duan",
-    number=24,
+    number=22,
     section="solutions",
     year=2009,
     citation="Mao, S. & Duan, Z., The Viscosity of Aqueous Alkali-Chloride "
@@ -594,7 +571,7 @@ register(MAO_DUAN)
 
 TAKAMURA = Source(
     "Takamura",
-    number=25,
+    number=23,
     section="solutions",
     year=2012,
     citation="Takamura, K., Fischer, H. & Morrow, N. R., Physical properties of "
@@ -606,7 +583,7 @@ register(TAKAMURA)
 
 LASSIN = Source(
     "Lassin",
-    number=26,
+    number=24,
     section="solutions",
     year=2015,
     citation="Lassin, A., Christov, C., André, L. & Azaroual, M., A "
@@ -619,7 +596,7 @@ register(LASSIN)
 
 LALIBERTE = Source(
     "Laliberte",
-    number=27,
+    number=25,
     section="solutions",
     year=2009,
     citation="Laliberté, M., A Model for Calculating the Heat Capacity of "
@@ -631,7 +608,7 @@ register(LALIBERTE)
 
 CHENG = Source(
     "Cheng",
-    number=28,
+    number=26,
     section="solutions",
     year=2008,
     citation="Cheng, N.-S., Formula for the Viscosity of a Glycerol-Water "
@@ -642,7 +619,7 @@ register(CHENG)
 
 MARCOLLI = Source(
     "Marcolli",
-    number=29,
+    number=27,
     section="solutions",
     year=2005,
     citation="Marcolli, C. & Peter, T., Water activity in polyol/water systems: "

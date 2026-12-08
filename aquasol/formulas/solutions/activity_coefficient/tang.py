@@ -13,6 +13,7 @@ Source
 
 import numpy as np
 
+from ....sources import TANG_1986
 from ....constants import get_solute
 from ...general import SolutionFormula
 from ..ionic import ionic_strength
@@ -35,7 +36,7 @@ def ln_gamma_extended_debye_huckel(m, T, solute, coeffs):
 
 
 class ActivityCoefficient_Tang_Base(SolutionFormula):
-    source = "Tang"
+    source = TANG_1986
 
     temperature_unit = "C"
     temperature_range = (25, 25)

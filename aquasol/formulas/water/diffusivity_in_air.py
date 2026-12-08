@@ -13,11 +13,12 @@ Sources
   Journal of Physics and Chemistry Reference Data 1, 3-118 (1972)
 """
 
+from ...sources import MASSMAN, MM72
 from ..general import WaterFormula
 
 
 class DiffusivityInAir_Massman(WaterFormula):
-    source = "Massman"
+    source = MASSMAN
     temperature_unit = "K"
     temperature_range = (273.15, 373.15)
     default = True
@@ -50,7 +51,7 @@ class DiffusivityInAir_Massman(WaterFormula):
 
 
 class DiffusivityInAir_MM72(WaterFormula):
-    source = "MM72"
+    source = MM72
     temperature_unit = "K"
     temperature_range = (273.15, 373.15)
 

@@ -13,6 +13,7 @@ Source
 
 import numpy as np
 
+from ....sources import TANG_1986
 from ....constants import Mw, get_solute
 from ...general import SolutionFormula
 
@@ -41,7 +42,8 @@ def aw_extended_debye_huckel(m, solute, coeffs):
 
 
 class WaterActivity_Tang_Base(SolutionFormula):
-    source = "Tang"
+
+    source = TANG_1986
 
     temperature_unit = "C"
     temperature_range = (25, 25)
@@ -59,6 +61,7 @@ class WaterActivity_Tang_Base(SolutionFormula):
 
 
 class WaterActivity_NaCl_Tang_Base(WaterActivity_Tang_Base):
+
     solute = "NaCl"
     concentration_range = (1e-9, 14)
 

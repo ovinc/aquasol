@@ -443,33 +443,32 @@ Solutes sorted by alphabetical order. When available, the sources are written in
 |  AlCl3   |                  |                 |              |
 |  CaCl2   |       (1)        |                 |              |
 |  K2SO4   |                  |                 |              |
-|   KCl    |     (8,*13*)     |     (8,*13*)    |     (13)     |
+|   KCl    |     (8,*12*)     |     (8,*12*)    |     (12)     |
 |    KI    |                  |                 |              |
 |   KNO3   |                  |                 |              |
-|   LiBr   |    (19,*20*)     |       (20)      |     (18)     |
-|   LiCl   |  (1,19,20,*26*)  |    (20,*26*)    |  (17,*26*)   |
+|   LiBr   |    (18,*19*)     |       (19)      |     (17)     |
+|   LiCl   |  (1,18,19,*24*)  |    (19,*24*)    |  (16,*24*)   |
 |  MgCl2   |                  |                 |              |
 |  MgSO4   |                  |                 |              |
-|  Na2SO4  |   (2,12,*13*)    |    (12,*13*)    |     (13)     |
-|   NaCl   | (2,8,12,*13*,20) |  (8,12,*13*,20) | (*13*,16,17) |
-| glycerol |    (*22*,29)     |                 |              |
-
+|  Na2SO4  |   (2,11,*12*)    |    (11,*12*)    |     (12)     |
+|   NaCl   | (2,8,11,*12*,19) |  (8,11,*12*,19) | (*12*,15,16) |
+| glycerol |    (*20*,27)     |                 |              |
 
 |  Solute  |        Density        | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
 |:--------:|:---------------------:|:---------------:|:-----------:|:--------------:|:---------:|
-|  AlCl3   |          (27)         |                 |             |                |       (27)     |
-|  CaCl2   |     (1,*3*,14,27)     |     (1,*6*)     |     (7)     |                |       (27)     |
-|  K2SO4   |          (27)         |                 |             |                |       (27)     |
-|   KCl    |     (*3*,14,21,27)    |       (6)       |   (*7*,21)  |      (9)       |    (*24*,27)   |
-|    KI    |      (*3*,14,27)      |                 |             |                |       (27)     |
-|   KNO3   |          (27)         |                 |             |                |       (27)     |
-|   LiBr   |                       |                 |             |                |                |
-|   LiCl   |      (*1*,14,27)      |       (1)       |             |                |    (*24*,27)   |
-|  MgCl2   |      (*3*,14,27)      |       (6)       |             |                |       (27)     |
-|  MgSO4   |          (27)         |                 |             |                |       (27)     |
-|  Na2SO4  |    (*10*,14,15,27)    |       (6)       |     (21)    |                |       (27)     |
-|   NaCl   | (3,4,*5*,11,14,15,27) |     (*6*,11)    |   (*7*,21)  |                |    (*24*,27)   |
-| glycerol |          (23)         |                 |             |                |    (*25*,28)   |
+|  AlCl3   |          (25)         |                 |             |                |    (25)   |
+|  CaCl2   |     (1,*3*,13,25)     |     (1,*6*)     |     (7)     |                |    (25)   |
+|  K2SO4   |          (25)         |                 |             |                |    (25)   |
+|   KCl    |     (*3*,4,13,25)     |       (6)       |   (4,*7*)   |      (9)       | (*22*,25) |
+|    KI    |      (*3*,13,25)      |                 |             |                |    (25)   |
+|   KNO3   |          (25)         |                 |             |                |    (25)   |
+|   LiBr   |                       |                 |             |                |           |
+|   LiCl   |      (*1*,13,25)      |       (1)       |             |                | (*22*,25) |
+|  MgCl2   |      (*3*,13,25)      |       (6)       |             |                |    (25)   |
+|  MgSO4   |          (25)         |                 |             |                |    (25)   |
+|  Na2SO4  |     (*4*,13,14,25)    |       (6)       |     (4)     |                |    (25)   |
+|   NaCl   | (3,4,*5*,10,13,14,25) |     (*6*,10)    |   (4,*7*)   |                | (*22*,25) |
+| glycerol |          (21)         |                 |             |                | (*23*,26) |
 
 
 (*) Solutes with no density data cannot use conversion to/from molarity ('c') but all other conversions work. They are noted with - instead of X.
@@ -482,37 +481,35 @@ The solute tables above refer to the sources below by number. Quick index
 activity, γ = activity coeff., sol. = solubility, ρ = density, σ = surface
 tension, n = refractive index, κ = conductivity, η = viscosity):
 
-|  #   | `source`           | Used for     |
-|:----:|:-------------------|:-------------|
-| (1)  | `Conde`            | aw, ρ, σ     |
-| (2)  | `Clegg`            | aw, ρ        |
-| (3)  | `Al Ghafri`        | ρ            |
-| (4)  | `Tang`             | ρ            |
-| (5)  | `Simion`           | ρ            |
-| (6)  | `Dutcher`          | σ            |
-| (7)  | `Tan`              | n            |
-| (8)  | `Tang`             | aw, γ, ρ     |
-| (9)  | `McKee`            | κ            |
-| (10) | `Tang`             | ρ            |
-| (11) | `Steiger`          | ρ, σ         |
-| (12) | `Steiger 2005`     | aw, γ        |
-| (13) | `Steiger 2008`     | aw, γ, sol.  |
-| (14) | `Krumgalz`         | ρ            |
-| (15) | `Clegg`            | ρ            |
-| (16) | `Sparrow`          | sol.         |
-| (17) | `CRC Handbook`     | sol.         |
-| (18) | `Duvall`           | sol.         |
-| (19) | `Patil`            | aw           |
-| (20) | `Pitzer`           | aw, γ        |
-| (21) | `Tang`             | n            |
-| (22) | `Zhang`            | aw           |
-| (23) | `Volk`             | ρ            |
-| (24) | `Mao&Duan`         | η            |
-| (25) | `Takamura`         | η            |
-| (26) | `Lassin`           | aw, γ, sol.  |
-| (27) | `Laliberte`        | ρ, η         |
-| (28) | `Cheng`            | η            |
-| (29) | `Marcolli`         | aw           |
+|  #   | `source`       | Used for    |
+|:----:|:---------------|:------------|
+| (1)  | `Conde`        | aw, ρ, σ    |
+| (2)  | `Clegg`        | aw, ρ       |
+| (3)  | `Al Ghafri`    | ρ           |
+| (4)  | `Tang`         | ρ, n        |
+| (5)  | `Simion`       | ρ           |
+| (6)  | `Dutcher`      | σ           |
+| (7)  | `Tan`          | n           |
+| (8)  | `Tang`         | aw, γ       |
+| (9)  | `McKee`        | κ           |
+| (10) | `Steiger`      | ρ, σ        |
+| (11) | `Steiger 2005` | aw, γ       |
+| (12) | `Steiger 2008` | aw, γ, sol. |
+| (13) | `Krumgalz`     | ρ           |
+| (14) | `Clegg`        | ρ           |
+| (15) | `Sparrow`      | sol.        |
+| (16) | `CRC Handbook` | sol.        |
+| (17) | `Duvall`       | sol.        |
+| (18) | `Patil`        | aw          |
+| (19) | `Pitzer`       | aw, γ       |
+| (20) | `Zhang`        | aw          |
+| (21) | `Volk`         | ρ           |
+| (22) | `Mao&Duan`     | η           |
+| (23) | `Takamura`     | η           |
+| (24) | `Lassin`       | aw, γ, sol. |
+| (25) | `Laliberte`    | ρ, η        |
+| (26) | `Cheng`        | η           |
+| (27) | `Marcolli`     | aw          |
 
 Full citations in numerical order:
 
@@ -523,7 +520,8 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 
 (3) Al Ghafri, S., Maitland, G. C. & Trusler, J. P. M., *Densities of Aqueous MgCl 2 (aq), CaCl 2 (aq), KI(aq), NaCl(aq), KCl(aq), AlCl 3 (aq), and (0.964 NaCl + 0.136 KCl)(aq) at Temperatures Between (283 and 472) K, Pressures up to 68.5 MPa, and Molalities up to 6 mol·kg –1.* Journal of Chemical & Engineering Data 57, 1288–1304 (2012).
 
-(4) Tang, I. N., *Chemical and size effects of hygroscopic aerosols on light scattering coefficients.* Journal of Geophysical Research: Atmospheres 101, 19245–19250 (1996).
+(4) Tang, I. N., *Thermodynamic and optical properties of mixed-salt aerosols of atmospheric importance*. Journal of Geophysical Research 102, 1883-1893 (1997).
+[compilation of the density data of KCl/NaCl (orig. Tang 1996) and Na2SO4 (orig. Tang & Munkelwitz 1991), and of refractive indices]
 
 (5) Simion, A. I., Grigoras, C., Rosu, A.-M. & Gavrilă, L. *Mathematical modelling of density and viscosity of NaCl aqueous solutions.* Journal of Agroalimentary Processing and Technologies 21, 41–52 (2015).
 
@@ -535,45 +533,41 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 
 (9) McKee, C. B., *An Accurate Equation for the Electrolytic Conductivity of Potassium Chloride Solutions*. J Solution Chem 38, 1155-1172 (2009).
 
-(10) Tang, I. N. & Munkelwitz, H. R., *Simultaneous Determination of Refractive Index and Density of an Evaporating Aqueous Solution Droplet*. Aerosol Science and Technology 15, 201–207 (1991).
+(10) Talreja-Muthreja, T., Linnow, K., Enke, D. & Steiger, M., *Deliquescence of NaCl Confined in Nanoporous Silica*. Langmuir 38, 10963-10974 (2022).
 
-(11) Talreja-Muthreja, T., Linnow, K., Enke, D. & Steiger. *M. Deliquescence of NaCl Confined in Nanoporous Silica*. Langmuir 38, 10963-10974 (2022).
+(11) Steiger, M., *Crystal growth in porous materials—I: The crystallization pressure of large crystals.* Journal of Crystal Growth 282, 455-469 (2005).
 
-(12) Steiger, M., *Crystal growth in porous materials—I: The crystallization pressure of large crystals.* Journal of Crystal Growth 282, 455-469 (2005).
+(12) Steiger, M., Kiekbusch, J. & Nicolai, *An improved model incorporating Pitzer's equations for calculation of thermodynamic properties of pore solutions implemented into an efficient program code.* Construction and Building Materials 22, 1841-1850 (2008).
 
-(13) Steiger, M., Kiekbusch, J. & Nicolai, *An improved model incorporating Pitzer's equations for calculation of thermodynamic properties of pore solutions implemented into an efficient program code.* Construction and Building Materials 22, 1841-1850 (2008).
+(13) Krumgalz, B. S., Pogorelsky, R. & Pitzer, K. S., *Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation Concentration at 298.15 K Represented by Pitzer's Ion-Interaction Equations.* Journal of Physical and Chemical Reference Data 25, 663-689 (1996).
 
-(14) Krumgalz, B. S., Pogorelsky, R. & Pitzer, K. S., *Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation Concentration at 298.15 K Represented by Pitzer's Ion-Interaction Equations.* Journal of Physical and Chemical Reference Data 25, 663-689 (1996).
+(14) Clegg, S. L. & Wexler, A. S., *Densities and Apparent Molar Volumes of Atmospherically Important Electrolyte Solutions. 1. ...* J. Phys. Chem. A 115, 3393-3460 (2011).
 
-(15) Clegg, S. L. & Wexler, A. S., *Densities and Apparent Molar Volumes of Atmospherically Important Electrolyte Solutions. 1. The Solutes H2SO4, HNO3, HCl, Na2SO4, NaNO3, NaCl, (NH4)2SO4, NH4NO3, and NH4Cl from 0 to 50°C, Including Extrapolations to Very Low Temperature and to the Pure Liquid State, and NaHSO4, NaOH, and NH3 at 25°C.* J. Phys. Chem. A 115, 3393-3460 (2011).
+(15) Sparrow, B. S., *Empirical equations for the thermodynamic properties of aqueous sodium chloride*. Desalination 159, 161-170 (2003).
 
-(16) Sparrow, B. S., *Empirical equations for the thermodynamic properties of aqueous sodium chloride*. Desalination 159, 161-170 (2003).
+(16) CRC Handbook of Chemistry and Physics: A Ready-Reference Book of Chemical and Physical Data. (CRC Press, Boca Raton London New York, 2023).
 
-(17) CRC Handbook of Chemistry and Physics: A Ready-Reference Book of Chemical and Physical Data. (CRC Press, Boca Raton London New York, 2023).
+(17) Duvall, K. N., Dirksen, J. A. & Ring, T. A. *Ostwald-Meyers Metastable Region in LiBr Crystallization—Comparison of Measurements with Predictions.* Journal of Colloid and Interface Science 239, 391-398 (2001).
 
-(18) Duvall, K. N., Dirksen, J. A. & Ring, T. A. *Ostwald-Meyers Metastable Region in LiBr Crystallization—Comparison of Measurements with Predictions.* Journal of Colloid and Interface Science 239, 391-398 (2001).
+(18) Patil, K. R., Tripathi, A. D., Pathak, G. & Katti, S. S. *Thermodynamic Properties of Aqueous Electrolyte Solutions. 1. Vapor Pressure of Aqueous Solutions of LiCI, LiBr, and LiI.* J. Chem. Eng. Data 35, 166-168 (1990)
 
-(19) Patil, K. R., Tripathi, A. D., Pathak, G. & Katti, S. S. *Thermodynamic Properties of Aqueous Electrolyte Solutions. 1. Vapor Pressure of Aqueous Solutions of LiCI, LiBr, and LiI.* J. Chem. Eng. Data 35, 166-168 (1990)
+(19) Pitzer, K. S. & Mayorga, G., *Thermodynamics of electrolytes. II. Activity and osmotic coefficients for strong electrolytes with one or both ions univalent.* J. Phys. Chem. 77, 2300-2308 (1973).
 
-(20) Pitzer, K. S. & Mayorga, G., *Thermodynamics of electrolytes. II. Activity and osmotic coefficients for strong electrolytes with one or both ions univalent.* J. Phys. Chem. 77, 2300-2308 (1973).
+(20) Zhang, L., Grace, P. M. & Sun, D.-W., *An accurate water activity model for glycerol solutions and its implementation on moisture sorption isotherm determination*. Drying Technology 40, 2404–2413 (2022).
 
-(21) Tang, I. N., *Thermodynamic and optical properties of mixed-salt aerosols of atmospheric importance*. Journal of Geophysical Research 102, 1883-1893 (1997).
+(21) Volk, A. & Kähler, C. J., *Density model for aqueous glycerol solutions*. Exp Fluids 59, 75 (2018).
 
-(22) Zhang, L., Grace, P. M. & Sun, D.-W., *An accurate water activity model for glycerol solutions and its implementation on moisture sorption isotherm determination*. Drying Technology 40, 2404–2413 (2022).
+(22) Mao, S. & Duan, Z. *The Viscosity of Aqueous Alkali-Chloride Solutions up to 623 K, 1,000 bar, and High Ionic Strength*. Int J Thermophys 30, 1510–1523 (2009).
 
-(23) Volk, A. & Kähler, C. J., *Density model for aqueous glycerol solutions*. Exp Fluids 59, 75 (2018).
+(23) Takamura, K., Fischer, H. & Morrow, N. R. *Physical properties of aqueous glycerol solutions*. Journal of Petroleum Science and Engineering 98–99, 50–60 (2012).
 
-(24) Mao, S. & Duan, Z. *The Viscosity of Aqueous Alkali-Chloride Solutions up to 623 K, 1,000 bar, and High Ionic Strength*. Int J Thermophys 30, 1510–1523 (2009).
+(24) Lassin, A., Christov, C., André, L. & Azaroual, M. *A thermodynamic model of aqueous electrolyte solution behavior and solid-liquid equilibrium in the Li-H-Na-K-Cl-OH-H2O system to very high concentrations (40 molal) and from 0 to 250 °C*. American Journal of Science, 315 (2015).
 
-(25) Takamura, K., Fischer, H. & Morrow, N. R. *Physical properties of aqueous glycerol solutions*. Journal of Petroleum Science and Engineering 98–99, 50–60 (2012).
+(25) Laliberté, M., *A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data.* J. Chem. Eng. Data 54, 1725–1760 (2009).
 
-(26) Lassin, A., Christov, C., André, L. & Azaroual, M. *A thermodynamic model of aqueous electrolyte solution behavior and solid-liquid equilibrium in the Li-H-Na-K-Cl-OH-H2O system to very high concentrations (40 molal) and from 0 to 250 °C*. American Journal of Science, 315 (2015).
+(26) Cheng, N.-S., *Formula for the Viscosity of a Glycerol-Water Mixture.* Ind. Eng. Chem. Res. 47, 3285–3288 (2008).
 
-(27) Laliberté, M., *A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data.* J. Chem. Eng. Data 54, 1725–1760 (2009).
-
-(28) Cheng, N.-S., *Formula for the Viscosity of a Glycerol-Water Mixture.* Ind. Eng. Chem. Res. 47, 3285–3288 (2008).
-
-(29) Marcolli, C. and Peter, T., *Water activity in polyol/water systems: new UNIFAC parameterization.* Atmos. Chem. Phys. 5, 1545-1555 (2005).
+(27) Marcolli, C. and Peter, T., *Water activity in polyol/water systems: new UNIFAC parameterization.* Atmos. Chem. Phys. 5, 1545-1555 (2005).
 
 Info about sources can be accessed via the `aquasol.sources` module (see below).
 

@@ -37,6 +37,7 @@ Here we consider all absolute temperatures as being in Kelvin.
 
 import numpy as np
 
+from ...sources import IAPWS_95, WEXLER, BRIDGEMAN
 from ...constants import Tc, Patm, Pc, Tc
 from ..general import WaterFormula
 
@@ -44,7 +45,7 @@ from ..general import WaterFormula
 class VaporPressure_IAPWS(WaterFormula):
     """Water saturation pressure according to Wagner & Pruß, T in K."""
 
-    source = "IAPWS"
+    source = IAPWS_95
     temperature_unit = "K"
     temperature_range = (273.15, Tc)  # in fact 273.16 (triple point)
     default = True
@@ -67,7 +68,7 @@ class VaporPressure_IAPWS(WaterFormula):
 class VaporPressure_Wexler(WaterFormula):
     """Water Saturation pressure according to Wexler 1971, eq. (17). T in K."""
 
-    source = "Wexler"
+    source = WEXLER
     temperature_unit = "K"
     temperature_range = (273.15, 373.15)
 
@@ -93,7 +94,7 @@ class VaporPressure_Wexler(WaterFormula):
 class VaporPressure_Bridgeman(WaterFormula):
     """Water Saturation pressure according to Bridgeman 1964. T in C."""
 
-    source = "Bridgeman"
+    source = BRIDGEMAN
     temperature_unit = "C"
     temperature_range = (0, 374.15)
 

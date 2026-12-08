@@ -11,6 +11,7 @@ Journal of Chemical & Engineering Data 57, 1288-1304 (2012).
 
 import numpy as np
 
+from ....sources import AL_GHAFRI
 from ....constants import Tc, Patm
 from ...general import SolutionFormula
 from ...water.vapor_pressure import VaporPressure_IAPWS
@@ -177,7 +178,7 @@ def coeffs_NaCl():
 class Density_AlGhafri_Base(SolutionFormula):
     """Gathers all info common to all Al Ghafri Formulae"""
 
-    source = "Al Ghafri"
+    source = AL_GHAFRI
 
     temperature_unit = "K"
     temperature_range = (283.15, 473.15)

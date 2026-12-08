@@ -36,11 +36,13 @@ Journal of Geophysical Research 99, 18801 (1994).
 Couldn't find the info in these other papers except Tang 1997
 """
 
+from ....sources import TANG_1997
 from ...general import SolutionFormula
 
 
 class Density_Tang_Base(SolutionFormula):
-    source = "Tang"
+
+    source = TANG_1997
     solute = None  # define in subclasses
 
     temperature_unit = "C"

@@ -9,6 +9,7 @@ up to ~17 mol/kg (x ~ 0.23)
 
 import numpy as np
 
+from ....sources import CLEGG_1997
 from ....constants import get_solute
 from ...general import SolutionFormula
 from ..ionic import ion_quantities, ionic_strength
@@ -42,7 +43,7 @@ def aw_clegg(x, T, solute, coeffs):
 
 
 class WaterActivity_Clegg_Base(SolutionFormula):
-    source = "Clegg"
+    source = CLEGG_1997
 
     temperature_unit = "C"
     temperature_range = (25, 25)

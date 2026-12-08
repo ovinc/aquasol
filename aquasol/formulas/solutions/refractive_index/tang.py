@@ -38,6 +38,7 @@ Journal of Geophysical Research 99, 18801 (1994).
 Couldn't find the info in these other papers except Tang 1997
 """
 
+from ....sources import TANG_1997
 from ....constants import Mw, molar_mass, SALTS
 from ...general import SolutionFormula
 from ..density.tang import Density_KCl_Tang_Base
@@ -71,7 +72,7 @@ density_classes = {
 
 
 class RefractiveIndex_Tang_Base(SolutionFormula):
-    source = "Tang"
+    source = TANG_1997
     solute = None  # define in subclasses
 
     temperature_unit = "C"

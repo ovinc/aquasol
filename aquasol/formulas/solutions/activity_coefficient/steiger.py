@@ -22,14 +22,15 @@ Ternary System NaCH 3 COO + NaCl + H 2 O from 278 K to 323 K.
 J. Chem. Eng. Data 52, 1784-1790 (2007).)
 """
 
+from ....sources import STEIGER_2005, STEIGER_2008
 from ...general import SolutionFormula
 from ..steiger import coeffs_steiger2005_activity, coeffs_steiger2008_activity
 from ..pitzer import PitzerActivity
 
 
 steiger_coeffs = {
-    "Steiger 2005": coeffs_steiger2005_activity,
-    "Steiger 2008": coeffs_steiger2008_activity,
+    STEIGER_2005: coeffs_steiger2005_activity,
+    STEIGER_2008: coeffs_steiger2008_activity,
 }
 
 
@@ -49,7 +50,7 @@ class ActivityCoefficient_Steiger_Base(SolutionFormula):
 
 
 class ActivityCoefficient_Steiger2005_Base(ActivityCoefficient_Steiger_Base):
-    source = "Steiger 2005"
+    source = STEIGER_2005
     temperature_range = (298.15, 298.15)
 
 
@@ -67,7 +68,7 @@ class ActivityCoefficient_Na2SO4_Steiger2005_Base(ActivityCoefficient_Steiger200
 
 
 class ActivityCoefficient_Steiger2008_Base(ActivityCoefficient_Steiger_Base):
-    source = "Steiger 2008"
+    source = STEIGER_2008
     temperature_range = (273.15, 323.15)
 
 

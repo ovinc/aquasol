@@ -7,6 +7,7 @@ chlorides: formulations for use in air conditioning equipment design.
 International Journal of Thermal Sciences 43, 367-382 (2004).
 """
 
+from ....sources import CONDE
 from ....constants import Tc
 from ...general import SolutionFormula
 from .misc import sigma_iapws
@@ -49,7 +50,7 @@ def sigma_conde(w, T, coeffs):
 
 
 class SurfaceTension_Conde_Base(SolutionFormula):
-    source = "Conde"
+    source = CONDE
 
     temperature_unit = "K"
     temperature_range = (273.15, 373.15)

@@ -9,14 +9,12 @@ Sources
   https://hbcp.chemnetbase.com/documents/04_29/04_29_0001.xhtml?dswid=7662
 """
 
-import numpy as np
-
-from ....format import make_array_method
+from ....sources import CRC_HANDBOOK
 from ...general import SaturatedSolutionFormula
 
 
 class Solubility_CRCHandbook_Base(SaturatedSolutionFormula):
-    source = "CRC Handbook"
+    source = CRC_HANDBOOK
 
     concentration_unit = "m"
     temperature_unit = "C"

@@ -29,6 +29,7 @@ Sources
   doi:10.1021/je8008123
 """
 
+from ....sources import CONDE
 from ...general import SolutionFormula
 from ...water.density_atm import DensityAtm_IAPWS
 
@@ -38,7 +39,7 @@ from ..laliberte import Density_Laliberte_Base
 
 
 class Density_LiCl_Conde(SolutionFormula):
-    source = "Conde"
+    source = CONDE
     solute = "LiCl"
 
     temperature_unit = "K"

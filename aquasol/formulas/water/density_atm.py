@@ -20,12 +20,13 @@ Sources
     (1975)
 """
 
+from ...sources import IAPWS_ATM, KELL
 from ...constants import Patm
 from ..general import WaterFormula
 
 
 class DensityAtm_IAPWS(WaterFormula):
-    source = "IAPWS"
+    source = IAPWS_ATM
     temperature_unit = "K"
     temperature_range = (253.15, 383.15)
     default = True
@@ -159,7 +160,7 @@ class DensityAtm_IAPWS(WaterFormula):
 
 
 class DensityAtm_Kell(WaterFormula):
-    source = "Kell"
+    source = KELL
     temperature_unit = "C"
     temperature_range = (0, 150)
 

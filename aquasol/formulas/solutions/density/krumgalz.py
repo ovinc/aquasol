@@ -10,12 +10,13 @@ Source
 
 import numpy as np
 
+from ....sources import KRUMGALZ
 from ...general import SolutionFormula
 from .misc import density_pitzer
 
 
 class Density_Krumgalz_Base(SolutionFormula):
-    source = "Krumgalz"
+    source = KRUMGALZ
 
     temperature_unit = "C"
     temperature_range = (25, 25)

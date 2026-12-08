@@ -30,6 +30,7 @@ Equation references
 import numpy as np
 from scipy.optimize import brentq
 
+from ....sources import LASSIN
 from ....format import make_array_method
 from ...general import SaturatedSolutionFormula
 from ..lassin import speciation_model2, ln_gamma_pm, logKsp, Mw
@@ -38,7 +39,7 @@ from ..lassin import speciation_model2, ln_gamma_pm, logKsp, Mw
 class Solubility_Lassin_Base(SaturatedSolutionFormula):
     """Base: solves Ksp(T) = (alpha m gamma_pm)^2 a_w^n for m. T in C."""
 
-    source = "Lassin"
+    source = LASSIN
     solute = "LiCl"
     concentration_unit = "m"
     temperature_unit = "C"

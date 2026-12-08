@@ -9,6 +9,7 @@ Source
 
 import numpy as np
 
+from ....sources import DUTCHER
 from ...general import SolutionFormula
 from .misc import sigma_iapws
 
@@ -146,7 +147,7 @@ def coeffs_NaCl():
 
 
 class SurfaceTension_Dutcher_Base(SolutionFormula):
-    source = "Dutcher"
+    source = DUTCHER
 
     temperature_unit = "K"
     concentration_unit = "x"

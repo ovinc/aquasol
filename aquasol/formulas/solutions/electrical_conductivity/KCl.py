@@ -20,6 +20,7 @@ Sources
 
 import numpy as np
 
+from ....sources import MCKEE
 from ...general import SolutionFormula
 
 
@@ -179,7 +180,7 @@ def conductivity_KCl_McKee(m, T=25):
 
 
 class ElectricalConductivity_KCl_McKee(SolutionFormula):
-    source = "McKee"
+    source = MCKEE
     solute = "KCl"
 
     temperature_unit = "C"

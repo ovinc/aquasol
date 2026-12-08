@@ -7,6 +7,7 @@ Sources
     (September 1994)
 """
 
+from ...sources import IAPWS_SIGMA
 from ...constants import Tc
 from ..general import WaterFormula
 
@@ -14,7 +15,7 @@ from ..general import WaterFormula
 class SurfaceTension_IAPWS(WaterFormula):
     """Water surface tension as a function of temperature, from IAPWS"""
 
-    source = "IAPWS"
+    source = IAPWS_SIGMA
     temperature_unit = "K"
     temperature_range = (248.15, Tc)  # Extrapolated range included
     default = True

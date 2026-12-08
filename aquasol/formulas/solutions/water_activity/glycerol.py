@@ -15,6 +15,7 @@ Sources
     doi:10.5194/acp-5-1545-2005
 """
 
+from ....sources import ZHANG, MARCOLLI
 from ....format import make_array_method
 from ...general import SolutionFormula
 
@@ -26,7 +27,7 @@ from .marcolli import water_activity_marcolli
 
 
 class WaterActivity_Glycerol_Zhang(SolutionFormula):
-    source = "Zhang"
+    source = ZHANG
     solute = "glycerol"
 
     temperature_unit = "K"
@@ -45,7 +46,7 @@ class WaterActivity_Glycerol_Zhang(SolutionFormula):
 
 
 class WaterActivity_Glycerol_Marcolli(SolutionFormula):
-    source = "Marcolli"
+    source = MARCOLLI
     solute = "glycerol"
 
     temperature_unit = "C"

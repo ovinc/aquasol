@@ -20,6 +20,7 @@ American Journal of Science 315, 204-256
 
 import numpy as np
 
+from ....sources import LASSIN
 from ....format import make_array_method
 from ...general import SolutionFormula
 from ..lassin import alpha_assoc, ln_gamma_pm
@@ -43,7 +44,7 @@ class ActivityCoefficient_LiCl_Lassin(SolutionFormula):
     (gamma^s = 54.41 at 298.15 K).
     """
 
-    source = "Lassin"
+    source = LASSIN
     solute = "LiCl"
     temperature_unit = "C"
     concentration_unit = "m"

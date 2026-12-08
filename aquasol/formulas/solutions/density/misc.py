@@ -1,4 +1,9 @@
-"""Functions for the calculation of the density of solutions."""
+"""Functions for the calculation of the density of solutions.
+
+Notes, the corresponding sources are
+"Steiger": STEIGER_2022
+"Krumgalz": KRUMGALZ
+"""
 
 from ....constants import molar_mass
 from ...water.density_atm import DensityAtm_IAPWS
@@ -69,7 +74,7 @@ params = {"Krumgalz": params_krum, "Steiger": params_steiger}
 
 
 def apparent_molar_volume_pitzer(m, solute="NaCl", source="Krumgalz"):
-    """Determine apparente molar volume from Krumgaltz."""
+    """Determine apparent molar volume from Krumgaltz."""
     beta0, beta1, Cv = params[source][solute]
     v0 = vm0_inftys[source][solute]
     pitzer_v = PitzerVolumetric(

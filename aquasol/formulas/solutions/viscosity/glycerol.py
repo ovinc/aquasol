@@ -13,6 +13,7 @@ Sources
 
 import numpy as np
 
+from ....sources import TAKAMURA, CHENG
 from ...general import SolutionFormula
 from ...water.viscosity_atm import ViscosityAtm_IAPWS
 
@@ -54,7 +55,7 @@ class Viscosity_Glycerol_Takamura(SolutionFormula):
     default = True
     with_water_reference = True
 
-    source = "Takamura"
+    source = TAKAMURA
     solute = "glycerol"
 
     temperature_unit = "C"
@@ -137,7 +138,7 @@ def viscosity_cheng_mixture(w, T):
 class Viscosity_Glycerol_Cheng(SolutionFormula):
 
     solute = "glycerol"
-    source = "Cheng"
+    source = CHENG
     temperature_unit = "C"
     temperature_range = (0, 100)
     concentration_unit = "w"

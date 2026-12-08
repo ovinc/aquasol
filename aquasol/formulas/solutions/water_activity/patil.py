@@ -18,12 +18,13 @@ J. Chem. Eng. Data 35, 166-168
 
 import numpy as np
 
+from ....sources import PATIL
 from ...water.vapor_pressure import VaporPressure_IAPWS
 from ...general import SolutionFormula
 
 
 class WaterActivity_Patil_Base(SolutionFormula):
-    source = "Patil"
+    source = PATIL
 
     temperature_unit = "K"
     temperature_range = (298.15, 348.15)  # Extended 5°C from their meas. range

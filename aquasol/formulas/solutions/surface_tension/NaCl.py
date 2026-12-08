@@ -23,6 +23,7 @@ Sources
 
 # TODO: add data from Ali 2006
 
+from ....sources import STEIGER_2022
 from ...general import SolutionFormula
 from .dutcher import SufaceTension_NaCl_Dutcher_Base
 from .misc import sigma_iapws
@@ -35,7 +36,7 @@ class SurfaceTension_NaCl_Dutcher(SufaceTension_NaCl_Dutcher_Base):
 
 
 class SurfaceTension_NaCl_Steiger(SolutionFormula):
-    source = "Steiger"
+    source = STEIGER_2022
     solute = "NaCl"
 
     temperature_unit = "C"

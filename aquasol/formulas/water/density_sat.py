@@ -19,12 +19,13 @@ Sources
     (2004)
 """
 
+from ...sources import CONDE_WATER, IAPWS_95
 from ...constants import Tc, rhoc
 from ..general import WaterFormula
 
 
 class DensitySat_IAPWS(WaterFormula):
-    source = "IAPWS"
+    source = IAPWS_95
     temperature_unit = "K"
     temperature_range = (273.15, Tc)
     default = True
@@ -74,7 +75,7 @@ class DensitySat_IAPWS(WaterFormula):
 
 
 class DensitySat_Conde(WaterFormula):
-    source = "Conde"
+    source = CONDE_WATER
     temperature_unit = "K"
     temperature_range = (273.15, Tc)
 

@@ -9,13 +9,14 @@ Sources
     Exp Fluids 59, 75 (2018).
 """
 
+from ....sources import VOLK
 from ...general import SolutionFormula
 
 from .volk import density_water_glycerol, water_density
 
 
 class Density_Glycerol_Volk(SolutionFormula):
-    source = "Volk"
+    source = VOLK
     solute = "glycerol"
 
     temperature_unit = "C"

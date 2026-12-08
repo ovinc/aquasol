@@ -23,6 +23,7 @@ J. Chem. Eng. Data 52, 1784-1790 (2007).)
 import numpy as np
 from pynverse import inversefunc
 
+from ....sources import STEIGER_2008
 from ....format import make_array_method
 from ...general import SaturatedSolutionFormula
 from ..steiger import coeffs_steiger2008_activity
@@ -31,7 +32,7 @@ from ..pitzer import PitzerActivity
 
 
 class Solubility_Steiger_Base(SaturatedSolutionFormula):
-    source = "Steiger 2008"
+    source = STEIGER_2008
 
     concentration_unit = "m"
 

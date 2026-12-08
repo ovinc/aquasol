@@ -22,6 +22,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pynverse import inversefunc
 
+from ...sources import IAPWS_DIELECTRIC
 from ...format import make_array_method
 from ...constants import Patm
 from ..general import WaterFormula
@@ -88,7 +89,7 @@ def e(epsilon):
 
 
 class DielectricConstant_Archer(WaterFormula):
-    source = "IAPWS"
+    source = IAPWS_DIELECTRIC
     temperature_unit = "K"
     # Validity for Archer is muchwider, but the final result is limited by
     # the density formula used (here IAPWS)
@@ -117,4 +118,6 @@ class DielectricConstant_Archer(WaterFormula):
 
 # ========================== WRAP-UP OF FORMULAS =============================
 
-DielectricConstantFormulas = (DielectricConstant_Archer,)
+DielectricConstantFormulas = (
+    DielectricConstant_Archer,
+)

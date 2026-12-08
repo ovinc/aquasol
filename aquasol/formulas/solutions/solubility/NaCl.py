@@ -22,6 +22,7 @@ J. Chem. Eng. Data 52, 1784-1790 (2007).)
   (2003).
 """
 
+from ....sources import SPARROW
 from ...general import SaturatedSolutionFormula
 from .steiger import Solubility_NaCl_Steiger2008_Base
 from .steiger import Solubility_NaCl_2H2O_Steiger2008_Base
@@ -47,7 +48,7 @@ class Solubility_NaCl_CRCHandbook(Solubility_NaCl_CRCHandbook_Base):
 
 
 class Solubility_NaCl_Sparrow(SaturatedSolutionFormula):
-    source = "Sparrow"
+    source = SPARROW
     crystal = "NaCl"
 
     temperature_unit = "C"
