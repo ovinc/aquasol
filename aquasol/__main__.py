@@ -269,8 +269,8 @@ def plot_all_sources_conc(
 
     if logy:
         ax.set_yscale("log")
-    ax.legend()
     ax.grid()
+
     ax.set_xlabel(f"concentration ({ctype})")
     if relative:
         ax.set_ylabel(f"{ppty.quantity.capitalize()} relative to water [-]")
@@ -336,7 +336,17 @@ def plot_solutions(properties=None, solutes=None):
             if ppty.quantity == "electrical conductivity":
                 plot_all_sources_conc(ppty, solute, T=0, linestyle=":", **kwargs)
                 plot_all_sources_conc(ppty, solute, T=50, linestyle="--", **kwargs)
-        fig.tight_layout()
+
+        # Legend once per figure. With many entries, place it outside the
+        # axes (right) and reserve space with subplots_adjust: tight_layout
+        # would otherwise shrink the axes to a thin strip to fit the legend.
+        if len(ax.lines) > 8:
+            ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0),
+                      fontsize="small", borderaxespad=0.0)
+            fig.subplots_adjust(right=0.68)
+        else:
+            ax.legend(fontsize="small")
+            fig.tight_layout()
 
 
 def plot_solubility(solutes=None):

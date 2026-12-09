@@ -33,7 +33,7 @@ vm0_infty_krum = {
     "MgCl2": 14.083,
 }
 
-# Converted to kg·mol–1·MPa–1 (originally bar-1)
+# Converted to kg·mol-1·MPa-1 (originally bar-1)
 params_krum = {  # beta0    beta1       C
     "NaCl": (1.2335e-4, 0.43543e-4, -0.6578e-5),
     "KCl": (1.2793e-4, 0.8948e-4, -0.7131e-5),

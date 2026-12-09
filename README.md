@@ -43,7 +43,7 @@ value = property(T=25, unit='C', source=None)
 
 - `T` (int, float, array, list, or tuple): temperature
 - `unit` (str, default 'C'): 'C' for Celsius, 'K' for Kelvin
-- `source` (str, default None) : Source for the used equation, if *None* then the default source for the particular property is used.
+- `source` (str, default None) : Source for the used equation, if *None* then the default source for the particular property is used. A registered `Source` object (see *Sources* below) also works, since `Source` subclasses `str`.
 
 *Output*
 
@@ -199,6 +199,9 @@ Here is how these sources are named when calling `source=` in the aquasol functi
 | (11) | `Conde`     | ρ_sat           |
 
 Info about sources can be accessed via the `aquasol.sources` module (see below).
+These tables and citation lists are generated from that registry with
+`python scripts/generate_readme_refs.py` (see `scripts/`), so they always match the code.
+
 
 SOLUTIONS
 =========
@@ -243,7 +246,7 @@ data = solubility(crystal='NaCl', T=25, unit='C', source=None, density_source=No
 - `T` (float): temperature (default 25)
 - `unit` (str, default 'C'): 'C' for Celsius, 'K' for Kelvin
 - `source` (str, default None) : Source for the used equation, if None then
-gets the default source for the particular solute (defined in submodules).
+gets the default source for the particular solute (defined in submodules). Registered `Source` objects are accepted as well.
 - `**concentration`: kwargs with any unit that is allowed by `convert()` (see below), e.g. `property(m=5.3)` for molality.
 - when applicable: `relative` (bool, default False): True for relative density
 - for solubility, the `out` parameter is the unit in which the solubility will be expressed (see `convert()` below)
@@ -571,44 +574,83 @@ International Journal of Thermal Sciences 43, 367–382 (2004).
 (27) Marcolli, C. and Peter, T., *Water activity in polyol/water systems: new UNIFAC parameterization.* Atmos. Chem. Phys. 5, 1545-1555 (2005).
 
 Info about sources can be accessed via the `aquasol.sources` module (see below).
+These tables and citation lists are generated from that registry with
+`python scripts/generate_readme_refs.py` (see `scripts/`), so they always match the code.
 
 
 Sources
 =======
 
-The `aquasol.sources` module allows to programatically interact with the literature sources
-of the water and solution modules.
-
-Every formula's `source` string (e.g. `'Lassin'`) is registered in
-`aquasol/sources.py` as a `Source` object that also carries the full
-citation, DOI, year and README reference number:
-
-```python
-from aquasol.sources import get_source_info, references, properties_using
-from aquasol.sources import LASSIN                 # named Source object
-
-LASSIN.citation        # full reference text
-LASSIN.doi             # '10.2475/ajs.315.3.189'
-LASSIN.number          # 26 (number in the tables above)
-
-get_source_info('Tang')   # list of Source objects sharing the 'Tang' string
-references('solutions')   # all solution sources, ordered by reference number
-properties_using('Lassin')  # {'water activity': ['LiCl'], 'activity coefficient': ['LiCl'],
-                            #  'solubility': ['LiCl', 'LiCl,2H2O', 'LiCl,H2O']}
-```
-
-`properties_using()` is derived live from the property objects, so it always
-reflects the code. In formula classes, use the named objects so that e.g.
-solubility.sources['LiCl,H2O'][0].citation works directly:
+The `aquasol.sources` module allows programmatic interaction with the
+literature sources of the water and solutions modules. Every formula's
+`source` string (e.g. `'Lassin'`) is registered in `aquasol/sources.py` as a
+`Source` object carrying a structured `Citation`, the README reference
+`number` and `section`:
 
 ```python
-from ...sources import LASSIN
-class Solubility_LiCl_H2O_BRGM_Base(...):
-    source = LASSIN        # a Source, but still the string 'Lassin'
+from aquasol.sources import (
+    Source, Citation, SOURCES, BY_NAME, BY_NUMBER,
+    register, get_source_info, references, properties_using,
+    LASSIN, MARCOLLI,  # ... one named Source object per paper
+)
+
+LASSIN                        # the string 'Lassin' (Source subclasses str)
+repr(LASSIN)                  # '"Lassin" [24]Lassin2015 (A thermodynamic model of…)'
+LASSIN.number, LASSIN.section # 24, 'solutions' (separate numbering per module)
+str(LASSIN.citation)          # full plain-text citation
+LASSIN.citation.md            # markdown citation, title in italics
+LASSIN.citation.doi           # '10.2475/ajs.315.3.189'
+LASSIN.note                   # extra usage notes, if any
+
+get_source_info('Tang')       # list of Source objects sharing the 'Tang' string
+                              # -> [4] Tang 1997 (density, n), [8] Tang 1986 (aw, γ)
+references('solutions')       # all solution sources, ordered by number
+references()                  # all sources (water + solutions)
+properties_using('Lassin')    # properties/solutes using 'Lassin', derived live
+                              # from the code, e.g. {'water activity': ['LiCl'],
+                              # 'activity coefficient': ['LiCl'], 'solubility': [...]}
+BY_NUMBER[('solutions', 24)]  # Source object for solutions reference #24
+SOURCES                       # all registered Source objects, in registration order
 ```
 
-Notes: `Source` subclasses `str`, so `source = LASSIN` is fully backward-compatible with `source='Lassin'`; `properties_using` needs the package imported (it lazily imports `aquasol.water`/`aquasol.solutions` itself).
+In formula classes, use the named objects (`source = LASSIN`); since `Source`
+subclasses `str`, `source='Lassin'` keeps working, and the `source=` argument of
+all property functions accepts either form.
 
+### Source-related attributes and methods of the property objects
+
+| object | attribute / method | meaning |
+|:-------|:-------------------|:--------|
+| water property | `.sources` | list of all `source=` strings |
+| | `.default_source` | source used when `source=None` |
+| | `.get_source(source=None)` | validated source (default if None) |
+| | `.get_formula(source=None)` | formula class for that source |
+| solution property | `.solutes` | list of available solutes |
+| | `.sources` | dict solute -> tuple of sources |
+| | `.default_sources` | dict solute -> default source |
+| | `.get_solute(solute=None)` | validated solute (default if None) |
+| | `.get_source(solute=None, source=None)` | validated source for a solute |
+| | `.get_formula(solute=None, source=None)` | formula class for solute+source |
+| formula class (any) | `.source` | source string / `Source` object |
+| | `.calculate(...)` | raw calculation (T for water, c & T for solutions) |
+
+For example `density.sources['NaCl']` lists the sources of NaCl density,
+`solubility.get_formula(crystal='LiCl,H2O', source='Lassin')` returns the
+formula object, and `water_activity.sources['LiCl'][0].citation.md` gives the
+markdown citation of that source directly.
+
+The solute tables, index tables and citation lists of this README are
+generated from the registry:
+
+```bash
+python scripts/generate_readme_refs.py                          # everything, to stdout
+python scripts/generate_readme_refs.py --what all --out refs.md # everything, to refs.md
+python scripts/generate_readme_refs.py --what tables            # just the two solute tables
+python scripts/generate_readme_refs.py --what tables --out tables.md
+python scripts/generate_readme_refs.py --what index --out index.md
+python scripts/generate_readme_refs.py --what citations --out citations.md
+python scripts/generate_readme_refs.py --help                   # usage + valid --what choices
+```
 
 
 Constants
@@ -690,6 +732,24 @@ list of valid choices; `python -m aquasol --help` shows the full usage.
 
 **Tip**: plotting everything takes a few seconds; selecting a module, property or
 solute as above is much faster when you only need a specific figure.
+
+
+Scripts
+=======
+
+The `aquasol/scripts` folder contains two useful scripts:
+
+- `generate_readme_refs.py`, to generate the tables of sources and properties for the present README file (see *Sources*, above, for details)
+
+- `wrap_markdown.py`, to fit markdown files to 80 characters wide, Code blocks, markdown tables and citation entries are never wrapped (tables/citations must stay on one line).
+To wrap a file in place (preview first with `--dry-run`):
+
+  ```bash
+  python scripts/wrap_markdown.py README.md --dry-run
+  python scripts/wrap_markdown.py README.md
+  ```
+
+
 
 
 Information

@@ -15,7 +15,7 @@ from ...general import SolutionFormula
 from ...water.density_atm import DensityAtm_IAPWS
 
 
-# Parameters for A, B, C polynomials (Eqs. 3–5)
+# Parameters for A, B, C polynomials (Eqs. 3-5)
 
 PARAMS = {
     "LiCl": {
