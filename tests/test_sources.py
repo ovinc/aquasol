@@ -126,13 +126,18 @@ def test_source_repr_without_title():
 # ----------------------------- registry ------------------------------------------
 
 
-def test_registry_counts():
-    assert len(SOURCES) == 38
-    assert len(references("water")) == 11
-    assert len(references("solutions")) == 27
-    assert [s.number for s in references("water")] == list(range(1, 12))
-    assert [s.number for s in references("solutions")] == list(range(1, 28))
-    assert len(references()) == 38
+def test_registry_structure():
+    """Invariants that hold however many sources are registered:
+    numbers are contiguous from 1 and unique per section, every source has
+    a section and a citation, and BY_NUMBER covers all numbered sources."""
+    for section in ("water", "solutions"):
+        nums = [s.number for s in references(section)]
+        assert nums == list(range(1, len(nums) + 1)), section  # contiguous, unique
+    assert len(references()) == len(SOURCES)
+    assert len(BY_NUMBER) == sum(1 for s in SOURCES if s.number is not None)
+    for s in SOURCES:
+        assert s.section in ("water", "solutions")
+        assert isinstance(s.citation, Citation) and str(s.citation)
 
 
 def test_by_number_lookup():

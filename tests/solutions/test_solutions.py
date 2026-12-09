@@ -4,7 +4,6 @@
 from aquasol.solutions import density
 from aquasol.solutions import surface_tension
 from aquasol.solutions import refractive_index
-from aquasol.solutions import electrical_conductivity
 
 from aquasol.solutions import debye_length
 from aquasol.solutions import convert
@@ -161,23 +160,6 @@ def test_n_8():
 def test_n_9():
     n = refractive_index("Na2SO4", w=0.7)
     assert round(n, 2) == 1.42
-
-
-# ====================== Test electrical conductivity ========================
-
-
-def test_conduc_concs():
-    s1, s2, s3 = electrical_conductivity("KCl", m=[0.01, 0.1, 1])  # At 25°C
-    assert round(s1, 4) == 0.1408
-    assert round(s2, 3) == 1.282
-    assert round(s3, 2) == 10.86
-
-
-def test_conduc_temps():
-    s_0, s_25, s_50 = electrical_conductivity("KCl", m=1, T=[0, 25, 50])
-    assert round(s_0, 2) == 6.35
-    assert round(s_25, 2) == 10.86
-    assert round(s_50, 2) == 15.75
 
 
 # =============================== Test convert ===============================

@@ -210,6 +210,15 @@ def _default_properties():
     return water_props, sol_props
 
 
+def _source_match(name, src):
+    """True if `src` is the same source as `name` (by number+section for
+    Source objects, else by string)."""
+    if isinstance(name, Source) and name.number is not None:
+        return (isinstance(src, Source) and src.number == name.number
+                and src.section == name.section)
+    return str(name) == str(src)
+
+
 def properties_using(name, properties=None):
     """Return the properties (and solutes) that use a given source string.
 
@@ -234,11 +243,11 @@ def properties_using(name, properties=None):
     water_props, sol_props = properties
     result = {}
     for ppty in water_props:
-        if name in ppty.sources:
+        if any(_source_match(name, s) for s in ppty.sources):
             result.setdefault(ppty.quantity, []).append("(pure water)")
     for ppty in sol_props:
         for solute, srcs in ppty.sources.items():
-            if name in srcs:
+            if any(_source_match(name, s) for s in srcs):
                 result.setdefault(ppty.quantity, []).append(solute)
     return {q: sorted(set(sols)) for q, sols in result.items()}
 
@@ -810,3 +819,20 @@ MARCOLLI = Source(
     "Marcolli", number=27, section="solutions", citation=marcolli_citation
 )
 register(MARCOLLI)
+
+wadsworth_citation = Citation(
+    authors="Wadsworth, J. C.",
+    title=(
+        "The Statistical Description of Precision Conductivity Data for "
+        "Aqueous Sodium Chloride"
+    ),
+    publication="Journal of Solution Chemistry",
+    volume="41",
+    pages="715-729",
+    year=2012,
+    doi="10.1007/s10953-012-9823-6",
+)
+WADSWORTH = Source(
+    "Wadsworth", number=28, section="solutions", citation=wadsworth_citation
+)
+register(WADSWORTH)

@@ -113,7 +113,7 @@ def prop_slug(ppty):
 
 def parse_args(argv=None):
     """Parse command-line arguments for ``python -m aquasol``."""
-    property_choices = [prop_slug(p) for p in solution_properties]
+    property_choices = [prop_slug(p) for p in solution_properties] + ["solubility"]
     solute_choices = sorted({s for p in solution_properties for s in p.solutes})
 
     parser = argparse.ArgumentParser(
@@ -402,10 +402,15 @@ def main(argv=None):
 
     if module in ("solutions", "all"):
         properties = solution_properties
+        show_solubility = True
         if args.properties is not None:
-            properties = tuple(p for p in properties if prop_slug(p) in args.properties)
+            properties = tuple(
+                p for p in properties if prop_slug(p) in args.properties
+            )
+            show_solubility = "solubility" in args.properties
         plot_solutions(properties, solutes=args.solutes)
-        plot_solubility(solutes=args.solutes)
+        if show_solubility:
+            plot_solubility(solutes=args.solutes)
 
     plt.show()
 

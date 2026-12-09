@@ -35,6 +35,7 @@ ALL_PROPS = PROPS1 + PROPS2
 
 # property quantity -> short tag in the index tables
 TAGS = {
+    # solutions
     "water activity": "aw",
     "activity coefficient": "γ",
     "solubility": "sol.",
@@ -43,7 +44,10 @@ TAGS = {
     "refractive index": "n",
     "electrical conductivity": "κ",
     "viscosity": "η",
+    # water
     "saturated vapor pressure": "psat",
+    "density (sat.)": "ρ_sat",
+    "density (atm)": "ρ_atm",
     "vapor diffusivity in air": "D",
     "dielectric constant": "ε",
 }
@@ -109,9 +113,7 @@ def index_table(section):
     """'# | source | used for' table for one section ('water' or 'solutions')."""
     rows = []
     for s in references(section):
-        used = ", ".join(
-            sorted({TAGS[q] for q in properties_using(str(s)) if q in TAGS})
-        )
+        used = ", ".join(sorted({TAGS[q] for q in properties_using(s) if q in TAGS}))
         rows.append([f"({s.number})", f"`{s}`", used])
     return md_table(["#", "`source`", "Used for"], rows)
 
@@ -123,10 +125,15 @@ def citations(section):
         line = f"({s.number}) {s.citation.md}"
         if s.citation.doi:
             line += f" doi:{s.citation.doi}"
+        if section == "water" and str(s) == "IAPWS":
+            line += " [*]"
         if s.note:
             line += f" [{s.note}]"
         out.append(line)
-    return "\n\n".join(out)
+    text = "\n\n".join(out)
+    if section == "water" and any(str(s) == "IAPWS" for s in references("water")):
+        text += "\n\n[*] Recommended by IAPWS."
+    return text
 
 
 def main():

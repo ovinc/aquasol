@@ -157,46 +157,45 @@ Sources
 
 Below are the sources for water vapor pressure (1, 2, 3), density (1, 4, 5, 11), surface tension (6), diffusivity in air (7, 8), viscosity (9), dielectric constant (10)
 
-(1) Wagner, W. & Pruß, A. *The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.* Journal of Physical and Chemical Reference Data 31, 387–535 (2002). [*]
+(1) Wagner, W. & Pruß, A., *The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use*. Journal of Physical and Chemical Reference Data 31, 387-535 (2002). doi:10.1063/1.1461289 [*] [The 'IAPWS' label is also used for other IAPWS releases: Pátek 2009 (density_atm, #4), IAPWS surface tension 2014 (#6), Huber 2009 (viscosity, #9), Archer & Wang 1990 (dielectric, #10).]
 
-(2) Wexler, A. & Greenspan, L. *Vapor Pressure Equation for Water in the Range 0 to 100°C.* Journal of Research of the National Bureau of Standards - A. Physics and Chemistry 75A, 213–245 (1971).
+(2) Wexler, A. & Greenspan, L., *Vapor Pressure Equation for Water in the Range 0 to 100 °C*. Journal of Research of the National Bureau of Standards - A. Physics and Chemistry 75A, 213-245 (1971). doi:10.6028/jres.075A.026
 
-(3) Bridgeman, O. C. & Aldrich, E. W. *Vapor Pressure Tables for Water.* Journal of Heat Transfer 86, 279–286 (1964).
+(3) Bridgeman, O. C. & Aldrich, E. W., *Vapor Pressure Tables for Water*. Journal of Heat Transfer 86, 279-286 (1964). doi:10.1115/1.3446825
 
-(4) Pátek, J., Hrubý, J., Klomfar, J., Součková, M. & Harvey, A. H. *Reference Correlations for Thermophysical Properties of Liquid Water at 0.1MPa.* Journal of Physical and Chemical Reference Data 38, 21–29 (2009). [*]
+(4) Pátek, J., Hrubý, J., Klomfar, J., Součková, M. & Harvey, A. H., *Reference Correlations for Thermophysical Properties of Liquid Water at 0.1 MPa*. Journal of Physical and Chemical Reference Data 38, 21-29 (2009). doi:10.1063/1.3126689 [*] [density_atm (0.1 MPa).]
 
-(5) Kell, G. S. Density, thermal expansivity, and compressibility of liquid water from 0.deg. to 150.deg.. *Correlations and tables for atmospheric pressure and saturation reviewed and expressed on 1968 temperature scale.* J. Chem. Eng. Data 20, 97–105 (1975).
+(5) Kell, G. S., *Density, thermal expansivity, and compressibility of liquid water from 0 to 150 °C*. Journal of Chemical and Engineering Data 20, 97-105 (1975). [density_atm.]
 
-(6) IAPWS *Revised Release on Surface Tension of Ordinary Water Substance.* Moscow, Russia, June 2014. [*]
+(6) IAPWS, Revised Release on Surface Tension of Ordinary Water Substance. Moscow, Russia, June 2014. [*]
 
-(7) Massman, W. J. *A review of the molecular diffusivities of H2O, CO2, CH4, CO, O3, SO2, NH3, N2O, NO, and NO2 in air, O2 and N2 near STP.* Atmospheric Environment 32, 1111-1127 (1998).
+(7) Massman, W. J., *A review of the molecular diffusivities of H2O, CO2, CH4, CO, O3, SO2, NH3, N2O, NO, and NO2 in air, O2 and N2 near STP*. Atmospheric Environment 32, 1111-1127 (1998). doi:10.1016/S1352-2310(98)00109-7 [diffusivity_in_air (default).]
 
-(8) Marrero, T. R. and Mason E. A., *Gaseous diffusion coeffcients.* Journal of Physics and Chemistry Reference Data 1, 3-118 (1972)
+(8) Marrero, T. R. & Mason, E. A., *Gaseous diffusion coefficients*. Journal of Physical and Chemical Reference Data 1, 3-118 (1972). doi:10.1063/1.1678408 [diffusivity_in_air.]
 
-(9) Huber, M. L. et al. *New International Formulation for the Viscosity of H2O.* Journal of Physical and Chemical Reference Data 38, 101-125 (2009). [*]
+(9) Huber, M. L. et al., *New International Formulation for the Viscosity of H2O*. Journal of Physical and Chemical Reference Data 38, 101-125 (2009). doi:10.1063/1.3159641 [*] [viscosity.]
 
-(10) Archer, D. G. & Wang, P. *The Dielectric Constant of Water and Debye-Hückel Limiting Law Slopes.* Journal of Physical and Chemical Reference Data 19, 371-411 (1990).
+(10) Archer, D. G. & Wang, P., *The Dielectric Constant of Water and Debye-Hückel Limiting Law Slopes*. Journal of Physical and Chemical Reference Data 19, 371-411 (1990). doi:10.1063/1.520328 [*] [dielectric_constant.]
 
-(11) Conde, M. R., *Properties of aqueous solutions of lithium and calcium chlorides: formulations for use in air conditioning equipment design.*
-International Journal of Thermal Sciences 43, 367–382 (2004).
+(11) Conde, M. R., *Properties of aqueous solutions of lithium and calcium chlorides: formulations for use in air conditioning equipment design*. International Journal of Thermal Sciences 43, 367-382 (2004). doi:10.1016/j.ijthermalsci.2003.10.007 [density_sat only: same Wagner-Pruß form as #1 with slightly different coefficients (agrees within ~0.015%).]
 
 [*] Recommended by IAPWS.
 
 Here is how these sources are named when calling `source=` in the aquasol functions:
 
-|  #   | `source`    | Used for        |
-|:----:|:------------|:----------------|
-| (1)  | `IAPWS`     | psat, ρ_sat     |
-| (2)  | `Wexler`    | psat            |
-| (3)  | `Bridgeman` | psat            |
-| (4)  | `IAPWS`     | ρ_atm           |
-| (5)  | `Kell`      | ρ_atm           |
-| (6)  | `IAPWS`     | σ               |
-| (7)  | `Massman`   | D               |
-| (8)  | `MM72`      | D               |
-| (9)  | `IAPWS`     | η               |
-| (10) | `IAPWS`     | ε               |
-| (11) | `Conde`     | ρ_sat           |
+|  #   |   `source`  |   Used for  |
+|:----:|:-----------:|:-----------:|
+| (1)  |   `IAPWS`   | psat, ρ_sat |
+| (2)  |   `Wexler`  |     psat    |
+| (3)  | `Bridgeman` |     psat    |
+| (4)  |   `IAPWS`   |    ρ_sat    |
+| (5)  |    `Kell`   |    ρ_sat    |
+| (6)  |   `IAPWS`   |      σ      |
+| (7)  |  `Massman`  |      D      |
+| (8)  |    `MM72`   |      D      |
+| (9)  |   `IAPWS`   |      η      |
+| (10) |   `IAPWS`   |      ε      |
+| (11) |   `Conde`   |    ρ_sat    |
 
 Info about sources can be accessed via the `aquasol.sources` module (see below).
 These tables and citation lists are generated from that registry with
@@ -450,13 +449,14 @@ Solutes sorted by alphabetical order. When available, the sources are written in
 |   KCl    |     (8,*12*)     |     (8,*12*)    |     (12)     |
 |    KI    |                  |                 |              |
 |   KNO3   |                  |                 |              |
-|   LiBr   |    (18,*19*)     |       (19)      |     (17)     |
+|   LiBr   |    (*18*,19)     |       (19)      |     (17)     |
 |   LiCl   |  (1,18,19,*24*)  |    (19,*24*)    |  (16,*24*)   |
 |  MgCl2   |                  |                 |              |
 |  MgSO4   |                  |                 |              |
 |  Na2SO4  |   (2,11,*12*)    |    (11,*12*)    |     (12)     |
 |   NaCl   | (2,8,11,*12*,19) |  (8,11,*12*,19) | (*12*,15,16) |
 | glycerol |    (*20*,27)     |                 |              |
+
 
 |  Solute  |        Density        | Surface Tension | Refr. Index | Elec. Conduct. | Viscosity |
 |:--------:|:---------------------:|:---------------:|:-----------:|:--------------:|:---------:|
@@ -471,7 +471,7 @@ Solutes sorted by alphabetical order. When available, the sources are written in
 |  MgCl2   |      (*3*,13,25)      |       (6)       |             |                |    (25)   |
 |  MgSO4   |          (25)         |                 |             |                |    (25)   |
 |  Na2SO4  |     (*4*,13,14,25)    |       (6)       |     (4)     |                |    (25)   |
-|   NaCl   | (3,4,*5*,10,13,14,25) |     (*6*,10)    |   (4,*7*)   |                | (*22*,25) |
+|   NaCl   | (3,4,*5*,10,13,14,25) |     (*6*,10)    |   (4,*7*)   |      (28)      | (*22*,25) |
 | glycerol |          (21)         |                 |             |                | (*23*,26) |
 
 
@@ -485,93 +485,94 @@ The solute tables above refer to the sources below by number. Quick index
 activity, γ = activity coeff., sol. = solubility, ρ = density, σ = surface
 tension, n = refractive index, κ = conductivity, η = viscosity):
 
-|  #   | `source`       | Used for    |
-|:----:|:---------------|:------------|
-| (1)  | `Conde`        | aw, ρ, σ    |
-| (2)  | `Clegg`        | aw, ρ       |
-| (3)  | `Al Ghafri`    | ρ           |
-| (4)  | `Tang`         | ρ, n        |
-| (5)  | `Simion`       | ρ           |
-| (6)  | `Dutcher`      | σ           |
-| (7)  | `Tan`          | n           |
-| (8)  | `Tang`         | aw, γ       |
-| (9)  | `McKee`        | κ           |
-| (10) | `Steiger`      | ρ, σ        |
-| (11) | `Steiger 2005` | aw, γ       |
-| (12) | `Steiger 2008` | aw, γ, sol. |
-| (13) | `Krumgalz`     | ρ           |
-| (14) | `Clegg`        | ρ           |
-| (15) | `Sparrow`      | sol.        |
-| (16) | `CRC Handbook` | sol.        |
-| (17) | `Duvall`       | sol.        |
-| (18) | `Patil`        | aw          |
-| (19) | `Pitzer`       | aw, γ       |
-| (20) | `Zhang`        | aw          |
-| (21) | `Volk`         | ρ           |
-| (22) | `Mao&Duan`     | η           |
-| (23) | `Takamura`     | η           |
-| (24) | `Lassin`       | aw, γ, sol. |
-| (25) | `Laliberte`    | ρ, η        |
-| (26) | `Cheng`        | η           |
-| (27) | `Marcolli`     | aw          |
+|  #   |    `source`    |   Used for  |
+|:----:|:--------------:|:-----------:|
+| (1)  |    `Conde`     |   aw, ρ, σ  |
+| (2)  |    `Clegg`     |    aw, ρ    |
+| (3)  |  `Al Ghafri`   |      ρ      |
+| (4)  |     `Tang`     | aw, n, γ, ρ |
+| (5)  |    `Simion`    |      ρ      |
+| (6)  |   `Dutcher`    |      σ      |
+| (7)  |     `Tan`      |      n      |
+| (8)  |     `Tang`     | aw, n, γ, ρ |
+| (9)  |    `McKee`     |      κ      |
+| (10) |   `Steiger`    |     ρ, σ    |
+| (11) | `Steiger 2005` |    aw, γ    |
+| (12) | `Steiger 2008` | aw, sol., γ |
+| (13) |   `Krumgalz`   |      ρ      |
+| (14) |    `Clegg`     |    aw, ρ    |
+| (15) |   `Sparrow`    |     sol.    |
+| (16) | `CRC Handbook` |     sol.    |
+| (17) |    `Duvall`    |     sol.    |
+| (18) |    `Patil`     |      aw     |
+| (19) |    `Pitzer`    |    aw, γ    |
+| (20) |    `Zhang`     |      aw     |
+| (21) |     `Volk`     |      ρ      |
+| (22) |   `Mao&Duan`   |      η      |
+| (23) |   `Takamura`   |      η      |
+| (24) |    `Lassin`    | aw, sol., γ |
+| (25) |  `Laliberte`   |     η, ρ    |
+| (26) |    `Cheng`     |      η      |
+| (27) |   `Marcolli`   |      aw     |
+| (28) |  `Wadsworth`   |      κ      |
 
 Full citations in numerical order:
 
-(1) Conde, M. R., *Properties of aqueous solutions of lithium and calcium chlorides: formulations for use in air conditioning equipment design.*
-International Journal of Thermal Sciences 43, 367–382 (2004).
+(1) Conde, M. R., *Properties of aqueous solutions of lithium and calcium chlorides: formulations for use in air conditioning equipment design*. International Journal of Thermal Sciences 43, 367-382 (2004). doi:10.1016/j.ijthermalsci.2003.10.007
 
-(2) Clegg, S. L., Brimblecombe, P., Liang, Z. & Chan, C. K., *Thermodynamic Properties of Aqueous Aerosols to High Supersaturation: II — A Model of the System Na+ Cl− NO3- SO42- H2O at 298.15 K.* Aerosol Science and Technology 27, 345–366 (1997).
+(2) Clegg, S. L., Brimblecombe, P., Liang, Z. & Chan, C. K., *Thermodynamic Properties of Aqueous Aerosols to High Supersaturation: II — A Model of the System Na+ Cl− NO3− SO42− H2O at 298.15 K*. Aerosol Science and Technology 27, 345-366 (1997). doi:10.1080/02786879708964464
 
-(3) Al Ghafri, S., Maitland, G. C. & Trusler, J. P. M., *Densities of Aqueous MgCl 2 (aq), CaCl 2 (aq), KI(aq), NaCl(aq), KCl(aq), AlCl 3 (aq), and (0.964 NaCl + 0.136 KCl)(aq) at Temperatures Between (283 and 472) K, Pressures up to 68.5 MPa, and Molalities up to 6 mol·kg –1.* Journal of Chemical & Engineering Data 57, 1288–1304 (2012).
+(3) Al Ghafri, S., Maitland, G. C. & Trusler, J. P. M., *Densities of Aqueous MgCl2(aq), CaCl2(aq), KI(aq), NaCl(aq), KCl(aq), AlCl3(aq), and (0.964 NaCl + 0.136 KCl)(aq) at Temperatures Between (283 and 472) K, Pressures up to 68.5 MPa, and Molalities up to 6 mol·kg−1*. Journal of Chemical & Engineering Data 57, 1288-1304 (2012). doi:10.1021/je201687n
 
-(4) Tang, I. N., *Thermodynamic and optical properties of mixed-salt aerosols of atmospheric importance*. Journal of Geophysical Research 102, 1883-1893 (1997).
-[compilation of the density data of KCl/NaCl (orig. Tang 1996) and Na2SO4 (orig. Tang & Munkelwitz 1991), and of refractive indices]
+(4) Tang, I. N., *Thermodynamic and optical properties of mixed-salt aerosols of atmospheric importance*. Journal of Geophysical Research 102, 1883-1893 (1997). doi:10.1029/97JD01111 [Merged Tang papers: density of KCl/NaCl (orig. Tang 1996) and Na2SO4 (orig. Tang & Munkelwitz 1991), and refractive index, all from the Table I compilation of this paper. aw/gamma of KCl/NaCl use the separate Tang 1986 measurements (#8).]
 
-(5) Simion, A. I., Grigoras, C., Rosu, A.-M. & Gavrilă, L. *Mathematical modelling of density and viscosity of NaCl aqueous solutions.* Journal of Agroalimentary Processing and Technologies 21, 41–52 (2015).
+(5) Simion, A. I., Grigoras, C., Rosu, A.-M. & Gavrilă, L., *Mathematical modelling of density and viscosity of NaCl aqueous solutions*. Journal of Agroalimentary Processing and Technologies 21, 41-52 (2015).
 
-(6) Dutcher, C. S., Wexler, A. S. & Clegg, S. L. *Surface Tensions of Inorganic Multicomponent Aqueous Electrolyte Solutions and Melts.* J. Phys. Chem. A 114, 12216–12230 (2010).
+(6) Dutcher, C. S., Wexler, A. S. & Clegg, S. L., *Surface Tensions of Inorganic Multicomponent Aqueous Electrolyte Solutions and Melts*. Journal of Physical Chemistry A 114, 12216-12230 (2010). doi:10.1021/jp100606w
 
-(7) Tan, C.-Y. & Huang, Y.-X. *Dependence of Refractive Index on Concentration and Temperature in Electrolyte Solution, Polar Solution, Nonpolar Solution, and Protein Solution.* J. Chem. Eng. Data 60, 2827–2833 (2015).
+(7) Tan, C.-Y. & Huang, Y.-X., *Dependence of Refractive Index on Concentration and Temperature in Electrolyte Solution, Polar Solution, Nonpolar Solution, and Protein Solution*. Journal of Chemical and Engineering Data 60, 2827-2833 (2015). doi:10.1021/acs.jced.5b00033
 
-(8) Tang, I. N., Munkelwitz, H. R. & Wang, N. *Water activity measurements with single suspended droplets: The NaCl-H2O and KCl-H2O systems.* Journal of Colloid and Interface Science 114, 409–415 (1986).
+(8) Tang, I. N., Munkelwitz, H. R. & Wang, N., *Water activity measurements with single suspended droplets: The NaCl-H2O and KCl-H2O systems*. Journal of Colloid and Interface Science 114, 409-415 (1986). doi:10.1016/0021-9797(86)90127-7 [aw / activity coeff. measurements.]
 
-(9) McKee, C. B., *An Accurate Equation for the Electrolytic Conductivity of Potassium Chloride Solutions*. J Solution Chem 38, 1155-1172 (2009).
+(9) McKee, C. B., *An Accurate Equation for the Electrolytic Conductivity of Potassium Chloride Solutions*. Journal of Solution Chemistry 38, 1155-1172 (2009). doi:10.1007/s10765-009-0564-8
 
-(10) Talreja-Muthreja, T., Linnow, K., Enke, D. & Steiger, M., *Deliquescence of NaCl Confined in Nanoporous Silica*. Langmuir 38, 10963-10974 (2022).
+(10) Talreja-Muthreja, T., Linnow, K., Enke, D. & Steiger, M., *Deliquescence of NaCl Confined in Nanoporous Silica*. Langmuir 38, 10963-10974 (2022). doi:10.1021/acs.langmuir.2c00745 [registered under the string 'Steiger'.]
 
-(11) Steiger, M., *Crystal growth in porous materials—I: The crystallization pressure of large crystals.* Journal of Crystal Growth 282, 455-469 (2005).
+(11) Steiger, M., *Crystal growth in porous materials—I: The crystallization pressure of large crystals*. Journal of Crystal Growth 282, 455-469 (2005). doi:10.1016/j.jcrysgro.2005.04.010
 
-(12) Steiger, M., Kiekbusch, J. & Nicolai, *An improved model incorporating Pitzer's equations for calculation of thermodynamic properties of pore solutions implemented into an efficient program code.* Construction and Building Materials 22, 1841-1850 (2008).
+(12) Steiger, M., Kiekbusch, J. & Nicolai, *An improved model incorporating Pitzer's equations for calculation of thermodynamic properties of pore solutions implemented into an efficient program code*. Construction and Building Materials 22, 1841-1850 (2008). doi:10.1016/j.conbuildmat.2008.01.009
 
-(13) Krumgalz, B. S., Pogorelsky, R. & Pitzer, K. S., *Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation Concentration at 298.15 K Represented by Pitzer's Ion-Interaction Equations.* Journal of Physical and Chemical Reference Data 25, 663-689 (1996).
+(13) Krumgalz, B. S., Pogorelsky, R. & Pitzer, K. S., *Volumetric Properties of Single Aqueous Electrolytes from Zero to Saturation Concentration at 298.15 K Represented by Pitzer's Ion-Interaction Equations*. Journal of Physical and Chemical Reference Data 25, 663-689 (1996). doi:10.1063/1.694540
 
-(14) Clegg, S. L. & Wexler, A. S., *Densities and Apparent Molar Volumes of Atmospherically Important Electrolyte Solutions. 1. ...* J. Phys. Chem. A 115, 3393-3460 (2011).
+(14) Clegg, S. L. & Wexler, A. S., *Densities and Apparent Molar Volumes of Atmospherically Important Electrolyte Solutions. 1. The Solutes H2SO4, HNO3, HCl, Na2SO4, NaNO3, NaCl, (NH4)2SO4, NH4NO3, and NH4Cl from 0 to 50 °C ...*. Journal of Physical Chemistry A 115, 3393-3460 (2011). doi:10.1021/jp204806k [same 'Clegg' string as #2.]
 
-(15) Sparrow, B. S., *Empirical equations for the thermodynamic properties of aqueous sodium chloride*. Desalination 159, 161-170 (2003).
+(15) Sparrow, B. S., *Empirical equations for the thermodynamic properties of aqueous sodium chloride*. Desalination 159, 161-170 (2003). doi:10.1016/S0008-4034(03)00062-9
 
-(16) CRC Handbook of Chemistry and Physics: A Ready-Reference Book of Chemical and Physical Data. (CRC Press, Boca Raton London New York, 2023).
+(16) CRC Handbook of Chemistry and Physics: A Ready-Reference Book of Chemical and Physical Data. (CRC Press, Boca Raton, 2023).
 
-(17) Duvall, K. N., Dirksen, J. A. & Ring, T. A. *Ostwald-Meyers Metastable Region in LiBr Crystallization—Comparison of Measurements with Predictions.* Journal of Colloid and Interface Science 239, 391-398 (2001).
+(17) Duvall, K. N., Dirksen, J. A. & Ring, T. A., *Ostwald-Meyers Metastable Region in LiBr Crystallization—Comparison of Measurements with Predictions*. Journal of Colloid and Interface Science 239, 391-398 (2001). doi:10.1016/S0021-9797(01)00024-6
 
-(18) Patil, K. R., Tripathi, A. D., Pathak, G. & Katti, S. S. *Thermodynamic Properties of Aqueous Electrolyte Solutions. 1. Vapor Pressure of Aqueous Solutions of LiCI, LiBr, and LiI.* J. Chem. Eng. Data 35, 166-168 (1990)
+(18) Patil, K. R., Tripathi, A. D., Pathak, G. & Katti, S. S., *Thermodynamic Properties of Aqueous Electrolyte Solutions. 1. Vapor Pressure of Aqueous Solutions of LiCl, LiBr, and LiI*. Journal of Chemical and Engineering Data 35, 166-168 (1990). doi:10.1021/je00061a033
 
-(19) Pitzer, K. S. & Mayorga, G., *Thermodynamics of electrolytes. II. Activity and osmotic coefficients for strong electrolytes with one or both ions univalent.* J. Phys. Chem. 77, 2300-2308 (1973).
+(19) Pitzer, K. S. & Mayorga, G., *Thermodynamics of electrolytes. II. Activity and osmotic coefficients for strong electrolytes with one or both ions univalent*. Journal of Physical Chemistry 77, 2300-2308 (1973). doi:10.1021/j100352a027
 
-(20) Zhang, L., Grace, P. M. & Sun, D.-W., *An accurate water activity model for glycerol solutions and its implementation on moisture sorption isotherm determination*. Drying Technology 40, 2404–2413 (2022).
+(20) Zhang, L., Grace, P. M. & Sun, D.-W., *An accurate water activity model for glycerol solutions and its implementation on moisture sorption isotherm determination*. Drying Technology 40, 2404-2413 (2022). doi:10.1080/02786826.2021.2019884
 
-(21) Volk, A. & Kähler, C. J., *Density model for aqueous glycerol solutions*. Exp Fluids 59, 75 (2018).
+(21) Volk, A. & Kähler, C. J., *Density model for aqueous glycerol solutions*. Experiments in Fluids 59, 75 (2018). doi:10.1007/s00397-018-1081-2
 
-(22) Mao, S. & Duan, Z. *The Viscosity of Aqueous Alkali-Chloride Solutions up to 623 K, 1,000 bar, and High Ionic Strength*. Int J Thermophys 30, 1510–1523 (2009).
+(22) Mao, S. & Duan, Z., *The Viscosity of Aqueous Alkali-Chloride Solutions up to 623 K, 1,000 bar, and High Ionic Strength*. International Journal of Thermophysics 30, 1510-1523 (2009). doi:10.1007/s10765-009-0603-3
 
-(23) Takamura, K., Fischer, H. & Morrow, N. R. *Physical properties of aqueous glycerol solutions*. Journal of Petroleum Science and Engineering 98–99, 50–60 (2012).
+(23) Takamura, K., Fischer, H. & Morrow, N. R., *Physical properties of aqueous glycerol solutions*. Journal of Petroleum Science and Engineering 98-99, 50-60 (2012). doi:10.1016/j.jpetrolsci.2011.11.004
 
-(24) Lassin, A., Christov, C., André, L. & Azaroual, M. *A thermodynamic model of aqueous electrolyte solution behavior and solid-liquid equilibrium in the Li-H-Na-K-Cl-OH-H2O system to very high concentrations (40 molal) and from 0 to 250 °C*. American Journal of Science, 315 (2015).
+(24) Lassin, A., Christov, C., André, L. & Azaroual, M., *A thermodynamic model of aqueous electrolyte solution behavior and solid-liquid equilibrium in the Li-H-Na-K-Cl-OH-H2O system to very high concentrations (40 molal) and from 0 to 250 °C*. American Journal of Science 315, 189-214 (2015). doi:10.2475/ajs.315.3.189
 
-(25) Laliberté, M., *A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data.* J. Chem. Eng. Data 54, 1725–1760 (2009).
+(25) Laliberté, M., *A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data*. Journal of Chemical and Engineering Data 54, 1725-1760 (2009). doi:10.1021/je8008123
 
-(26) Cheng, N.-S., *Formula for the Viscosity of a Glycerol-Water Mixture.* Ind. Eng. Chem. Res. 47, 3285–3288 (2008).
+(26) Cheng, N.-S., *Formula for the Viscosity of a Glycerol-Water Mixture*. Industrial & Engineering Chemistry Research 47, 3285-3288 (2008). doi:10.1021/ie071349z
 
-(27) Marcolli, C. and Peter, T., *Water activity in polyol/water systems: new UNIFAC parameterization.* Atmos. Chem. Phys. 5, 1545-1555 (2005).
+(27) Marcolli, C. & Peter, T., *Water activity in polyol/water systems: new UNIFAC parameterization*. Atmospheric Chemistry and Physics 5, 1545-1555 (2005). doi:10.5194/acp-5-1545-2005
+
+(28) Wadsworth, J. C., *The Statistical Description of Precision Conductivity Data for Aqueous Sodium Chloride*. Journal of Solution Chemistry 41, 715-729 (2012). doi:10.1007/s10953-012-9823-6
 
 Info about sources can be accessed via the `aquasol.sources` module (see below).
 These tables and citation lists are generated from that registry with
