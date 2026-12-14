@@ -83,7 +83,7 @@ def w_to_molarity(w, solute, T=25, unit="C", density_source=None):
     return rho * w / M
 
 
-def _get_max_w(solute, T=25, unit="C", density_source=None, wmin=0, wmax=0.999):
+def _get_max_w(solute, T=25, unit="C", density_source=None, wmin=0, wmax=1.0):
     """Detect if density has a maximum, in which case the inversion fails.
 
     Parameters
@@ -99,7 +99,7 @@ def _get_max_w(solute, T=25, unit="C", density_source=None, wmin=0, wmax=0.999):
     wmin : float, optional
         Minimum weight fraction. Default is 0.
     wmax : float, optional
-        Maximum weight fraction. Default is 0.999.
+        Maximum weight fraction. Default is 1.0.
 
     Returns
     -------
@@ -114,7 +114,7 @@ def _get_max_w(solute, T=25, unit="C", density_source=None, wmin=0, wmax=0.999):
     return ww[imax]  # will be equal to wmax if function only increases
 
 
-def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=0.999):
+def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=1.0):
     """Calculate weight fraction of solute from molarity at temperature T in °C.
 
     Note: can be slow because of inverting the function each time.
@@ -134,7 +134,7 @@ def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=0
     wmin : float, optional
         Minimum weight fraction. Default is 0.
     wmax : float, optional
-        Maximum weight fraction. Default is 0.999.
+        Maximum weight fraction. Default is 1.0.
 
     Returns
     -------
@@ -158,6 +158,12 @@ def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=0
                 density_source=density_source,
             )
 
+    # w = 1 (pure solute) makes the w -> r/m/x conversions divide by zero, so
+    # only allow it for density formulas expressed directly in w (e.g. glycerol)
+    formula = density_basic.get_formula(solute=solute, source=density_source)
+    if formula.concentration_unit != "w":
+        wmax = min(wmax, 0.999)
+
     # replace wmax if density goes through a maximum
     # (in order to prevent function inversion to fail)
     wmax = _get_max_w(
@@ -171,20 +177,12 @@ def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=0
 
     # Also prevents inversion fail, and provides more explicit error msg -----
     cmax = molarity(wmax)
-    # Line below should always work because c is usually converted to np array
-    # if it is a list or tuple etc.
-    test = c > cmax
-
-    try:  # won't work for an array
-        cmax_exceeded = bool(test)
-    except ValueError:
-        cc = np.array(c).flatten()
-        cmax_exceeded = any(cc > cmax)
+    cmax_exceeded = bool(np.any(np.asarray(c).ravel() > cmax))
 
     if cmax_exceeded:
         src = density_basic.get_source(solute=solute, source=density_source)
         msg = (
-            f"Requested molality (c={c}) exceeds maximum available with "
+            f"Requested molarity (c={c}) exceeds maximum available with "
             f"{src}'s density formula (cmax={round(cmax):_}), "
             f"corresponding to wmax={wmax:.3f}"
         )
@@ -195,15 +193,14 @@ def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=0
     w = weight_fraction(c)
 
     # This is to give a warning if some value(s) of w out of range when
-    formula = density_basic.get_formula(solute=solute, source=density_source)
-    c = format_concentration(
+    c_check = format_concentration(
         concentration={"w": w},
         unit_out=formula.concentration_unit,
         solute=solute,
         converter=density_basic.converter,
         density_source=density_source,
     )
-    formula.check_validity_range("concentration", value=c)
+    formula.check_validity_range("concentration", value=c_check)
 
     return format_output_type(w)
 
@@ -220,7 +217,7 @@ def convert(
     unit="C",
     density_source=None,
     density_wmin=0,
-    density_wmax=0.999,
+    density_wmax=1.0,
 ):
     """Convert between different concentration units for solutions.
 
@@ -245,7 +242,7 @@ def convert(
         for iterative search (only when converting FROM molarity). Default is 0.
     density_wmax : float, optional
         Maximum mass fraction to consider when inverting molarity(w)
-        for iterative search (only when converting FROM molarity). Default is 0.999.
+        for iterative search (only when converting FROM molarity). Default is 1.0.
 
     Returns
     -------
