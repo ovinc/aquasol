@@ -85,6 +85,23 @@ def test_convert_pure_solute_w_to_x():
     assert convert(1.0, "w", "x", solute="glycerol") == pytest.approx(1.0)
 
 
+def test_convert_clegg_nacl_no_pynverse_crash():
+    # Clegg's NaCl density (w-unit) divides by (1 - w) at w=1: the inversion
+    # endpoint must not raise pynverse's "Cannot automatically calculate..."
+    x = convert(5000, "c", "x", solute="NaCl", density_source="Clegg")
+    assert np.isfinite(x) and 0 < x < 1
+
+
+def test_convert_clegg_nacl_above_max_raises_clean_error():
+    # beyond the density maximum, expect aquasol's own ValueError, not pynverse's
+    from aquasol.solutions.convert import _get_max_w, w_to_molarity
+
+    wmax = _get_max_w("NaCl", density_source="Clegg")
+    cmax = w_to_molarity(wmax, "NaCl", density_source="Clegg")
+    with pytest.raises(ValueError, match="exceeds maximum"):
+        convert(cmax * 1.01, "c", "w", solute="NaCl", density_source="Clegg")
+
+
 def test_convert_w_c_roundtrip_all_solutes():
     # w -> c -> w round trip across the full valid range of every solute with
     # density data (regression test: must work up to w=1 for w-based formulas)

@@ -107,12 +107,18 @@ def _get_max_w(solute, T=25, unit="C", density_source=None, wmin=0, wmax=1.0):
         Weight fraction at which density is maximum.
     """
     ww = np.linspace(wmin, wmax, num=200)
-    with warnings.catch_warnings():  # this is to avoid always warnings
-        warnings.simplefilter("ignore")  # which pop up due to wmax being high
-        rho = density_basic(solute=solute, T=T, unit=unit, source=density_source, w=ww)
+    rho = np.full(ww.shape, -np.inf)
+    for i, w in enumerate(ww):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            try:
+                r = density_basic(solute=solute, T=T, unit=unit, source=density_source, w=float(w))
+                if np.all(np.isfinite(r)):
+                    rho[i] = r
+            except Exception:
+                pass  # outside formula validity (e.g. w=1 dividing by 1-w)
     imax = np.argmax(rho)
-    return ww[imax]  # will be equal to wmax if function only increases
-
+    return ww[imax]
 
 def molarity_to_w(c, solute, T=25, unit="C", density_source=None, wmin=0, wmax=1.0):
     """Calculate weight fraction of solute from molarity at temperature T in °C.
